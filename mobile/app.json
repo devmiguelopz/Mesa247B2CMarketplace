@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "Mesa247",
+    "slug": "mesa247",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "mesa247",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "pe.mesa247.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FF6B35"
+      },
+      "package": "pe.mesa247.app"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
