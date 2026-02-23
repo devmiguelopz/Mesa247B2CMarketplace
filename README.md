@@ -32,7 +32,7 @@ Ambas apps consumen la misma Fake API y comparten patrones arquitectonicos, pero
 
 ### Prerrequisitos
 
-- Node.js 20+
+- Node.js 20+ (recomendado 24.x, ver `.nvmrc`)
 - npm 9+ o pnpm 8+
 - iOS Simulator (Mac) o Android Emulator para mobile
 

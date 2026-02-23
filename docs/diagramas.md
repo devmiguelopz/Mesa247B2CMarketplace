@@ -377,7 +377,7 @@ flowchart LR
     end
 
     subgraph UI["Resultados"]
-        FL["FlatList"]
+        FL["FlashList"]
         ES["EmptyState"]
     end
 
@@ -413,7 +413,7 @@ flowchart TB
         direction TB
         MR["app/_layout.tsx\nSafeAreaProvider + QueryProvider\n+ JotaiProvider + ErrorBoundary"]
         MR --> MT["app/(tabs)/_layout.tsx\nBottom Tabs"]
-        MT --> MTI["(tabs)/index.tsx\nHomeScreen — FlatList"]
+        MT --> MTI["(tabs)/index.tsx\nHomeScreen — FlashList"]
         MT --> MTS["(tabs)/search.tsx\nSearchScreen — Debounce"]
         MR --> MRD["app/restaurant/[id].tsx\nDetailScreen — expo-image"]
     end
