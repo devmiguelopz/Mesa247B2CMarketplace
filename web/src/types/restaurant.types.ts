@@ -108,4 +108,5 @@ export const SORT_OPTIONS: { value: SortCriteria; label: string }[] = [
   { value: 'price_asc', label: 'Precio: menor a mayor' },
   { value: 'price_desc', label: 'Precio: mayor a menor' },
   { value: 'name_asc', label: 'Nombre A-Z' },
+  { value: 'newest', label: 'Mas recientes' },
 ]

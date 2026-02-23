@@ -76,6 +76,8 @@ function sortRestaurants(data: Restaurant[], sort?: string): Restaurant[] {
       return result.sort((a, b) => b.priceRange - a.priceRange)
     case 'name_asc':
       return result.sort((a, b) => a.name.localeCompare(b.name))
+    case 'newest':
+      return result.sort((a, b) => b.id.localeCompare(a.id))
     default:
       return result.sort(
         (a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || b.rating - a.rating

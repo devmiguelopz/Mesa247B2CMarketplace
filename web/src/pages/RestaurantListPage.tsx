@@ -14,7 +14,7 @@ import {
   ErrorState,
 } from '@/components'
 import { useRestaurants, useTrackEvent, useTrackScreenView } from '@/hooks'
-import { searchQueryAtom, activeFiltersAtom, activeSortAtom, currentPageAtom } from '@/lib/atoms'
+import { searchQueryAtom, activeFiltersAtom, activeSortAtom } from '@/lib/atoms'
 import type { FakeApiParams } from '@/api/types'
 import type { RestaurantFilters, SortCriteria, RestaurantCategory } from '@/types/restaurant.types'
 
@@ -54,8 +54,7 @@ function parseFiltersFromUrl(searchParams: URLSearchParams): RestaurantFilters {
 function buildSearchParams(
   q: string,
   filters: RestaurantFilters,
-  sort: SortCriteria,
-  page: number
+  sort: SortCriteria
 ): URLSearchParams {
   const params = new URLSearchParams()
 
@@ -66,7 +65,6 @@ function buildSearchParams(
   if (filters.tags?.length) params.set('tags', filters.tags.join(','))
   if (filters.isOpen) params.set('isOpen', 'true')
   if (sort !== 'rating_desc') params.set('sort', sort)
-  if (page > 1) params.set('page', page.toString())
 
   return params
 }
@@ -76,7 +74,6 @@ export function RestaurantListPage() {
   const [searchQuery, setSearchQuery] = useAtom(searchQueryAtom)
   const [activeFilters, setActiveFilters] = useAtom(activeFiltersAtom)
   const [activeSort, setActiveSort] = useAtom(activeSortAtom)
-  const [currentPage, setCurrentPage] = useAtom(currentPageAtom)
   const isInitialized = useRef(false)
   const trackEvent = useTrackEvent()
   useTrackScreenView('RestaurantList')
@@ -87,58 +84,57 @@ export function RestaurantListPage() {
 
     const q = searchParams.get('q') || ''
     const sort = (searchParams.get('sort') as SortCriteria) || 'rating_desc'
-    const page = parseInt(searchParams.get('page') || '1', 10)
     const filters = parseFiltersFromUrl(searchParams)
 
     setSearchQuery(q)
     setActiveFilters(filters)
     setActiveSort(sort)
-    setCurrentPage(page)
-  }, [searchParams, setSearchQuery, setActiveFilters, setActiveSort, setCurrentPage])
+  }, [searchParams, setSearchQuery, setActiveFilters, setActiveSort])
 
   useEffect(() => {
-    const newParams = buildSearchParams(searchQuery, activeFilters, activeSort, currentPage)
+    const newParams = buildSearchParams(searchQuery, activeFilters, activeSort)
     setSearchParams(newParams, { replace: true })
-  }, [searchQuery, activeFilters, activeSort, currentPage, setSearchParams])
+  }, [searchQuery, activeFilters, activeSort, setSearchParams])
 
-  const queryParams: FakeApiParams = useMemo(
+  const queryParams: Omit<FakeApiParams, 'page'> = useMemo(
     () => ({
       q: searchQuery || undefined,
       filters: Object.keys(activeFilters).length > 0 ? activeFilters : undefined,
       sort: activeSort,
-      page: currentPage,
       pageSize: PAGE_SIZE,
     }),
-    [searchQuery, activeFilters, activeSort, currentPage]
+    [searchQuery, activeFilters, activeSort]
   )
 
-  const { data, isLoading, isError, refetch, isFetching } = useRestaurants(queryParams)
+  const { data, isLoading, isError, refetch, isFetchingNextPage, fetchNextPage, hasNextPage } =
+    useRestaurants(queryParams)
+
+  const allRestaurants = data?.pages.flatMap((p) => p.data) ?? []
+  const totalResults = data?.pages[0]?.meta.total ?? 0
 
   const prevSearchQueryRef = useRef(searchQuery)
   useEffect(() => {
     if (searchQuery.trim() && searchQuery !== prevSearchQueryRef.current && !isLoading && data) {
-      trackEvent('SearchPerformed', { query: searchQuery, resultsCount: data.meta.total })
+      trackEvent('SearchPerformed', {
+        query: searchQuery,
+        resultsCount: data.pages[0]?.meta.total,
+      })
     }
     prevSearchQueryRef.current = searchQuery
   }, [searchQuery, isLoading, data, trackEvent])
 
   const handleLoadMore = () => {
-    setCurrentPage((prev) => prev + 1)
-    trackEvent('LoadMoreClicked', { page: currentPage + 1 })
+    fetchNextPage()
+    trackEvent('LoadMoreClicked', { page: (data?.pages.length ?? 0) + 1 })
   }
 
   const handleSearchChange = (value: string) => {
     setSearchQuery(value)
-    setCurrentPage(1)
   }
 
   const handleSortChange = (value: SortCriteria) => {
     setActiveSort(value)
-    setCurrentPage(1)
   }
-
-  const totalResults = data?.meta.total ?? 0
-  const hasMore = data ? currentPage < data.meta.totalPages : false
 
   return (
     <div className="min-h-screen bg-background">
@@ -176,10 +172,8 @@ export function RestaurantListPage() {
             ) : (
               <>
                 Mostrando{' '}
-                <span className="font-medium text-foreground">
-                  {Math.min(currentPage * PAGE_SIZE, totalResults)}
-                </span>{' '}
-                de <span className="font-medium text-foreground">{totalResults}</span> restaurantes
+                <span className="font-medium text-foreground">{allRestaurants.length}</span> de{' '}
+                <span className="font-medium text-foreground">{totalResults}</span> restaurantes
               </>
             )}
           </p>
@@ -193,26 +187,26 @@ export function RestaurantListPage() {
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             <RestaurantCardSkeletonGrid count={6} />
           </div>
-        ) : data?.data.length === 0 ? (
+        ) : allRestaurants.length === 0 ? (
           <EmptyState />
         ) : (
           <>
             <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {data?.data.map((restaurant, index) => (
+              {allRestaurants.map((restaurant, index) => (
                 <RestaurantCard key={restaurant.id} restaurant={restaurant} index={index} />
               ))}
             </div>
 
-            {hasMore && (
+            {hasNextPage && (
               <div className="mt-10 flex justify-center">
                 <Button
                   variant="outline"
                   size="lg"
                   onClick={handleLoadMore}
-                  disabled={isFetching}
+                  disabled={isFetchingNextPage}
                   className="min-w-[200px]"
                 >
-                  {isFetching ? 'Cargando...' : 'Cargar mas'}
+                  {isFetchingNextPage ? 'Cargando...' : 'Cargar mas'}
                 </Button>
               </div>
             )}

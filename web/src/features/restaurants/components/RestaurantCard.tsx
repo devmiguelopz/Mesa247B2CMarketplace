@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { Badge } from '@/components/ui/badge'
@@ -195,7 +196,10 @@ function ExtendedCard({ restaurant, index = 0 }: RestaurantCardProps) {
   )
 }
 
-export function RestaurantCard({ restaurant, index = 0 }: RestaurantCardProps) {
+export const RestaurantCard = memo(function RestaurantCard({
+  restaurant,
+  index = 0,
+}: RestaurantCardProps) {
   const variant = useExperiment('restaurant_card_layout')
 
   if (variant === 'B') {
@@ -203,4 +207,4 @@ export function RestaurantCard({ restaurant, index = 0 }: RestaurantCardProps) {
   }
 
   return <CompactCard restaurant={restaurant} index={index} />
-}
+})
