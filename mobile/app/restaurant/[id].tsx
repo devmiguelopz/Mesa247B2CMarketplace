@@ -3,15 +3,24 @@ import { View, Text, ScrollView, Pressable, StyleSheet, ActivityIndicator } from
 import { useLocalSearchParams, router } from 'expo-router'
 import { Image } from 'expo-image'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { useRestaurantDetail } from '../../hooks/useRestaurantDetail'
+import { useRestaurantDetail } from '../../features/restaurants/hooks/useRestaurantDetail'
+import { CATEGORY_LABELS, DAY_LABELS, DayName } from '../../types/restaurant.types'
 import {
   formatCurrency,
   formatRating,
   formatDistance,
   formatPriceRange,
   formatReviewCount,
+  formatScheduleTime,
 } from '../../lib/format'
 import { analytics } from '../../tracking'
+
+const COUNTRY_LOCALE_MAP: Record<string, string> = {
+  PE: 'es-PE',
+  CO: 'es-CO',
+  MX: 'es-MX',
+  US: 'en-US',
+}
 
 export default function RestaurantDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
@@ -48,8 +57,8 @@ export default function RestaurantDetailScreen() {
     )
   }
 
-  const COUNTRY_LOCALE_MAP: Record<string, string> = { PE: 'es-PE', CO: 'es-CO', MX: 'es-MX' }
   const locale = COUNTRY_LOCALE_MAP[restaurant.country] ?? 'es-PE'
+  const categoryLabel = CATEGORY_LABELS[restaurant.category] ?? restaurant.category
 
   return (
     <ScrollView
@@ -58,7 +67,7 @@ export default function RestaurantDetailScreen() {
       contentInsetAdjustmentBehavior="automatic"
     >
       <Image
-        source={{ uri: restaurant.imageUrl }}
+        source={{ uri: restaurant.coverImageUrl ?? restaurant.imageUrl }}
         style={styles.heroImage}
         contentFit="cover"
         transition={300}
@@ -86,7 +95,7 @@ export default function RestaurantDetailScreen() {
               </Text>
             </View>
             <Text style={styles.separator}>-</Text>
-            <Text style={styles.category}>{restaurant.category}</Text>
+            <Text style={styles.category}>{categoryLabel}</Text>
             <Text style={styles.separator}>-</Text>
             <Text style={styles.price}>{formatPriceRange(restaurant.priceRange)}</Text>
           </View>
@@ -148,6 +157,26 @@ export default function RestaurantDetailScreen() {
               <Text style={styles.infoLabel}>Zona horaria</Text>
               <Text style={styles.infoValue}>{restaurant.timezone}</Text>
             </View>
+            {restaurant.deliveryTime && (
+              <>
+                <View style={styles.infoDivider} />
+                <View style={styles.infoRow}>
+                  <Text style={styles.infoLabel}>Tiempo de entrega</Text>
+                  <Text style={styles.infoValue}>{restaurant.deliveryTime} min</Text>
+                </View>
+              </>
+            )}
+            {restaurant.minimumOrder && (
+              <>
+                <View style={styles.infoDivider} />
+                <View style={styles.infoRow}>
+                  <Text style={styles.infoLabel}>Pedido minimo</Text>
+                  <Text style={styles.infoValue}>
+                    {formatCurrency(restaurant.minimumOrder, restaurant.currency, locale)}
+                  </Text>
+                </View>
+              </>
+            )}
           </View>
         </View>
 
@@ -156,9 +185,11 @@ export default function RestaurantDetailScreen() {
           <View style={styles.scheduleCard}>
             {restaurant.schedule.map((day) => (
               <View key={day.day} style={styles.scheduleRow}>
-                <Text style={styles.dayName}>{day.day}</Text>
+                <Text style={styles.dayName}>{DAY_LABELS[day.day as DayName] ?? day.day}</Text>
                 <Text style={[styles.dayHours, !day.isOpen && styles.dayHoursClosed]}>
-                  {day.isOpen ? `${day.open} - ${day.close}` : 'Cerrado'}
+                  {day.isOpen
+                    ? `${formatScheduleTime(day.open, restaurant.timezone, locale)} - ${formatScheduleTime(day.close, restaurant.timezone, locale)}`
+                    : 'Cerrado'}
                 </Text>
               </View>
             ))}

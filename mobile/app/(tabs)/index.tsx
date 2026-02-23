@@ -1,34 +1,25 @@
 import { useEffect, useState, useCallback } from 'react'
-import {
-  View,
-  Text,
-  FlatList,
-  RefreshControl,
-  Pressable,
-  StyleSheet,
-  ActivityIndicator,
-} from 'react-native'
-import { useAtomValue, useAtom } from 'jotai'
+import { View, Text, RefreshControl, Pressable, StyleSheet, ActivityIndicator } from 'react-native'
+import { FlashList } from '@shopify/flash-list'
+import { useAtom } from 'jotai'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { useRestaurants } from '../../hooks/useRestaurants'
-import { useFilters } from '../../hooks/useFilters'
-import { RestaurantCard } from '../../components/RestaurantCard'
-import { SearchBar } from '../../components/SearchBar'
-import { LoadingCard } from '../../components/LoadingCard'
+import { useRestaurants } from '../../features/restaurants/hooks/useRestaurants'
+import { useFilters } from '../../features/filters/hooks/useFilters'
+import { RestaurantCard } from '../../features/restaurants/components/RestaurantCard'
+import { RestaurantCardSkeleton } from '../../features/restaurants/components/RestaurantCardSkeleton'
+import { SearchBar } from '../../features/search/components/SearchBar'
 import { EmptyState } from '../../components/EmptyState'
-import { FilterSheet } from '../../components/FilterSheet'
-import { SortPicker } from '../../components/SortPicker'
-import { restaurantCardVariantAtom } from '../../experiments/atoms'
+import { FilterSheet } from '../../features/filters/components/FilterSheet'
+import { SortPicker } from '../../features/filters/components/SortPicker'
+import { useExperiment } from '../../experiments/hooks/useExperiment'
+import { RESTAURANT_CARD_EXPERIMENT } from '../../experiments/experiments.config'
 import { isFilterSheetOpenAtom } from '../../atoms/filters.atom'
 import { analytics } from '../../tracking'
 import { Restaurant } from '../../types/restaurant.types'
 
-const ITEM_HEIGHT_COMPACT = 112
-const ITEM_HEIGHT_EXTENDED = 300
-
 export default function HomeScreen() {
   const insets = useSafeAreaInsets()
-  const cardVariant = useAtomValue(restaurantCardVariantAtom)
+  const cardVariant = useExperiment(RESTAURANT_CARD_EXPERIMENT.id)
   const [isFilterSheetOpen, setIsFilterSheetOpen] = useAtom(isFilterSheetOpenAtom)
   const [isSortPickerOpen, setIsSortPickerOpen] = useState(false)
 
@@ -70,18 +61,6 @@ export default function HomeScreen() {
     }
   }, [hasNextPage, isFetchingNextPage, fetchNextPage])
 
-  const getItemLayout = useCallback(
-    (_data: ArrayLike<Restaurant> | null | undefined, index: number) => {
-      const itemHeight = cardVariant === 'B' ? ITEM_HEIGHT_EXTENDED : ITEM_HEIGHT_COMPACT
-      return {
-        length: itemHeight,
-        offset: itemHeight * index,
-        index,
-      }
-    },
-    [cardVariant]
-  )
-
   const renderItem = useCallback(
     ({ item }: { item: Restaurant }) => (
       <RestaurantCard restaurant={item} variant={cardVariant} showDistance />
@@ -108,7 +87,10 @@ export default function HomeScreen() {
   const renderLoading = () => (
     <View style={styles.loadingContainer}>
       {Array.from({ length: 5 }).map((_, index) => (
-        <LoadingCard key={index} variant={cardVariant === 'B' ? 'extended' : 'compact'} />
+        <RestaurantCardSkeleton
+          key={index}
+          variant={cardVariant === 'B' ? 'extended' : 'compact'}
+        />
       ))}
     </View>
   )
@@ -159,13 +141,13 @@ export default function HomeScreen() {
       {isLoading ? (
         renderLoading()
       ) : (
-        <FlatList
+        <FlashList
           data={restaurants}
           renderItem={renderItem}
           keyExtractor={keyExtractor}
-          getItemLayout={getItemLayout}
+          drawDistance={300}
+          getItemType={() => (cardVariant === 'B' ? 'extended' : 'compact')}
           contentContainerStyle={[styles.listContent, { paddingBottom: insets.bottom + 16 }]}
-          contentInsetAdjustmentBehavior="automatic"
           showsVerticalScrollIndicator={false}
           onEndReached={handleLoadMore}
           onEndReachedThreshold={0.5}
@@ -178,10 +160,6 @@ export default function HomeScreen() {
               tintColor="#FF6B35"
             />
           }
-          windowSize={10}
-          maxToRenderPerBatch={10}
-          initialNumToRender={10}
-          removeClippedSubviews
         />
       )}
 

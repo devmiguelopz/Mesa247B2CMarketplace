@@ -45,3 +45,19 @@ export const formatReviewCount = (count: number): string => {
 export const formatPriceRange = (priceRange: number): string => {
   return '$'.repeat(priceRange)
 }
+
+export const formatScheduleTime = (
+  time: string,
+  timezone: string,
+  locale: string = 'es-PE'
+): string => {
+  const [hours, minutes] = time.split(':').map(Number)
+  const date = new Date()
+  date.setHours(hours, minutes, 0, 0)
+  return new Intl.DateTimeFormat(locale, {
+    timeZone: timezone,
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  }).format(date)
+}

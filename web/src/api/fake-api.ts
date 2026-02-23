@@ -1,6 +1,7 @@
 import type { FakeApiParams, PaginatedResponse } from './types'
 import type { Restaurant } from '@/types/restaurant.types'
 import restaurants from './data/restaurants.json'
+import { metrics } from '@/observability'
 
 const MIN_LATENCY = 200
 const MAX_LATENCY = 600
@@ -88,6 +89,7 @@ function sortRestaurants(data: Restaurant[], sort?: string): Restaurant[] {
 export async function fetchRestaurants(
   params: FakeApiParams = {}
 ): Promise<PaginatedResponse<Restaurant>> {
+  const start = performance.now()
   const page = params.page ?? 1
   const pageSize = params.pageSize ?? 12
 
@@ -96,32 +98,43 @@ export async function fetchRestaurants(
 
   const total = filtered.length
   const totalPages = Math.ceil(total / pageSize)
-  const start = (page - 1) * pageSize
-  const data = filtered.slice(start, start + pageSize)
+  const sliceStart = (page - 1) * pageSize
+  const data = filtered.slice(sliceStart, sliceStart + pageSize)
 
-  return simulateRequest({
+  const result = await simulateRequest({
     data,
     meta: { page, pageSize, total, totalPages },
   })
+  metrics.timing('api.fetchRestaurants', performance.now() - start)
+  return result
 }
 
 export async function fetchRestaurantBySlug(slug: string): Promise<Restaurant> {
+  const start = performance.now()
   const restaurant = (restaurants as Restaurant[]).find((r) => r.slug === slug)
   if (!restaurant) {
     throw new Error(`Restaurant not found: ${slug}`)
   }
-  return simulateRequest(restaurant)
+  const result = await simulateRequest(restaurant)
+  metrics.timing('api.fetchRestaurantBySlug', performance.now() - start)
+  return result
 }
 
 export async function fetchFeaturedRestaurants(): Promise<Restaurant[]> {
+  const start = performance.now()
   const featured = (restaurants as Restaurant[]).filter((r) => r.featured)
-  return simulateRequest(featured)
+  const result = await simulateRequest(featured)
+  metrics.timing('api.fetchFeaturedRestaurants', performance.now() - start)
+  return result
 }
 
 export async function fetchAllTags(): Promise<string[]> {
+  const start = performance.now()
   const tagsSet = new Set<string>()
   ;(restaurants as Restaurant[]).forEach((r) => {
     r.tags.forEach((tag) => tagsSet.add(tag))
   })
-  return simulateRequest(Array.from(tagsSet).sort())
+  const result = await simulateRequest(Array.from(tagsSet).sort())
+  metrics.timing('api.fetchAllTags', performance.now() - start)
+  return result
 }

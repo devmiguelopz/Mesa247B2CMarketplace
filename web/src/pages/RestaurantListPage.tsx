@@ -12,8 +12,9 @@ import {
   SortSelector,
   EmptyState,
   ErrorState,
+  ThemeToggle,
 } from '@/components'
-import { useRestaurants, useTrackEvent, useTrackScreenView } from '@/hooks'
+import { useRestaurants, useFeaturedRestaurants, useTrackEvent, useTrackScreenView } from '@/hooks'
 import { searchQueryAtom, activeFiltersAtom, activeSortAtom } from '@/lib/atoms'
 import type { FakeApiParams } from '@/api/types'
 import type { RestaurantFilters, SortCriteria, RestaurantCategory } from '@/types/restaurant.types'
@@ -108,9 +109,11 @@ export function RestaurantListPage() {
 
   const { data, isLoading, isError, refetch, isFetchingNextPage, fetchNextPage, hasNextPage } =
     useRestaurants(queryParams)
+  const { data: featuredRestaurants } = useFeaturedRestaurants()
 
   const allRestaurants = data?.pages.flatMap((p) => p.data) ?? []
   const totalResults = data?.pages[0]?.meta.total ?? 0
+  const hasActiveSearch = !!(searchQuery || Object.keys(activeFilters).length > 0)
 
   const prevSearchQueryRef = useRef(searchQuery)
   useEffect(() => {
@@ -140,6 +143,9 @@ export function RestaurantListPage() {
     <div className="min-h-screen bg-background">
       <header className="relative overflow-hidden bg-gradient-to-br from-brand-500 via-brand-600 to-accent-500 pb-8 pt-12">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyIi8+PC9nPjwvZz48L3N2Zz4=')] opacity-30" />
+        <div className="absolute right-4 top-4 z-10">
+          <ThemeToggle />
+        </div>
         <div className="container relative mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
@@ -180,6 +186,21 @@ export function RestaurantListPage() {
         </div>
 
         <ActiveFiltersDisplay />
+
+        {!hasActiveSearch && featuredRestaurants && featuredRestaurants.length > 0 && (
+          <motion.section
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-8"
+          >
+            <h2 className="mb-4 text-xl font-bold">Destacados</h2>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {featuredRestaurants.slice(0, 3).map((restaurant, index) => (
+                <RestaurantCard key={restaurant.id} restaurant={restaurant} index={index} />
+              ))}
+            </div>
+          </motion.section>
+        )}
 
         {isError ? (
           <ErrorState onRetry={refetch} />

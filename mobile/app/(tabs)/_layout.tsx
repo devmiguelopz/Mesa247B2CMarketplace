@@ -1,13 +1,6 @@
 import { Tabs } from 'expo-router'
-import { Text, View, StyleSheet } from 'react-native'
-
-const TabIcon = ({ focused, label }: { focused: boolean; label: string }) => (
-  <View style={styles.tabIcon}>
-    <Text style={[styles.tabIconText, focused && styles.tabIconTextActive]}>
-      {label === 'Inicio' ? 'O' : 'Q'}
-    </Text>
-  </View>
-)
+import { Ionicons } from '@expo/vector-icons'
+import { StyleSheet } from 'react-native'
 
 export default function TabsLayout() {
   return (
@@ -24,14 +17,18 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: 'Inicio',
-          tabBarIcon: ({ focused }) => <TabIcon focused={focused} label="Inicio" />,
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="home-outline" size={size} color={color} />
+          ),
         }}
       />
       <Tabs.Screen
         name="search"
         options={{
           title: 'Buscar',
-          tabBarIcon: ({ focused }) => <TabIcon focused={focused} label="Buscar" />,
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="search-outline" size={size} color={color} />
+          ),
         }}
       />
     </Tabs>
@@ -50,20 +47,5 @@ const styles = StyleSheet.create({
   tabBarLabel: {
     fontSize: 12,
     fontWeight: '500',
-  },
-  tabIcon: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  tabIconText: {
-    fontSize: 18,
-    color: '#888',
-    fontWeight: '600',
-  },
-  tabIconTextActive: {
-    color: '#FF6B35',
   },
 })

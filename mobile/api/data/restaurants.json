@@ -4,7 +4,7 @@
     "name": "La Mar Cebicheria",
     "slug": "la-mar-cebicheria",
     "description": "Autentica cebicheria peruana con los mejores pescados y mariscos del pacifico. Ambiente moderno y elegante.",
-    "category": "Peruana",
+    "category": "peruvian",
     "tags": ["Mariscos", "Ceviche", "Pisco", "Almuerzo"],
     "priceRange": 4,
     "rating": 4.8,
@@ -15,26 +15,68 @@
     "phone": "+51 1 421 3365",
     "imageUrl": "https://picsum.photos/seed/lamar/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "12:00", "close": "17:00", "isOpen": true },
-      { "day": "Martes", "open": "12:00", "close": "17:00", "isOpen": true },
-      { "day": "Miercoles", "open": "12:00", "close": "17:00", "isOpen": true },
-      { "day": "Jueves", "open": "12:00", "close": "17:00", "isOpen": true },
-      { "day": "Viernes", "open": "12:00", "close": "22:00", "isOpen": true },
-      { "day": "Sabado", "open": "12:00", "close": "22:00", "isOpen": true },
-      { "day": "Domingo", "open": "12:00", "close": "17:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "12:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "12:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "12:00",
+        "close": "17:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.1219, "lng": -77.0307 }
+    "coordinates": {
+      "lat": -12.1219,
+      "lng": -77.0307
+    },
+    "coverImageUrl": "https://picsum.photos/seed/la-mar-cebicheria-cover/1200/600",
+    "featured": true,
+    "deliveryTime": 20,
+    "minimumOrder": 30
   },
   {
     "id": "rest-002",
     "name": "Central Restaurante",
     "slug": "central-restaurante",
     "description": "Cocina de autor que explora los ecosistemas del Peru. Experiencia gastronomica unica con ingredientes de todas las altitudes.",
-    "category": "Fusion",
+    "category": "japanese",
     "tags": ["Fine Dining", "Degustacion", "Autor", "Premium"],
     "priceRange": 4,
     "rating": 4.9,
@@ -45,26 +87,68 @@
     "phone": "+51 1 242 8515",
     "imageUrl": "https://picsum.photos/seed/central/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false },
-      { "day": "Martes", "open": "12:30", "close": "15:30", "isOpen": true },
-      { "day": "Miercoles", "open": "12:30", "close": "15:30", "isOpen": true },
-      { "day": "Jueves", "open": "12:30", "close": "15:30", "isOpen": true },
-      { "day": "Viernes", "open": "12:30", "close": "22:00", "isOpen": true },
-      { "day": "Sabado", "open": "12:30", "close": "22:00", "isOpen": true },
-      { "day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false }
+      {
+        "day": "monday",
+        "open": "00:00",
+        "close": "00:00",
+        "isOpen": false
+      },
+      {
+        "day": "tuesday",
+        "open": "12:30",
+        "close": "15:30",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:30",
+        "close": "15:30",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:30",
+        "close": "15:30",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:30",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:30",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "00:00",
+        "close": "00:00",
+        "isOpen": false
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.1463, "lng": -77.0222 }
+    "coordinates": {
+      "lat": -12.1463,
+      "lng": -77.0222
+    },
+    "coverImageUrl": "https://picsum.photos/seed/central-restaurante-cover/1200/600",
+    "featured": true,
+    "deliveryTime": 25,
+    "minimumOrder": 45
   },
   {
     "id": "rest-003",
     "name": "Maido",
     "slug": "maido",
     "description": "Fusion nikkei que combina lo mejor de la cocina japonesa y peruana. Sushi, tiraditos y platos innovadores.",
-    "category": "Japonesa",
+    "category": "japanese",
     "tags": ["Nikkei", "Sushi", "Fusion", "Premium"],
     "priceRange": 4,
     "rating": 4.7,
@@ -75,26 +159,68 @@
     "phone": "+51 1 446 2512",
     "imageUrl": "https://picsum.photos/seed/maido/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "12:30", "close": "16:00", "isOpen": true },
-      { "day": "Martes", "open": "12:30", "close": "16:00", "isOpen": true },
-      { "day": "Miercoles", "open": "12:30", "close": "16:00", "isOpen": true },
-      { "day": "Jueves", "open": "12:30", "close": "23:00", "isOpen": true },
-      { "day": "Viernes", "open": "12:30", "close": "23:00", "isOpen": true },
-      { "day": "Sabado", "open": "12:30", "close": "23:00", "isOpen": true },
-      { "day": "Domingo", "open": "12:30", "close": "16:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "12:30",
+        "close": "16:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "12:30",
+        "close": "16:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:30",
+        "close": "16:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "12:30",
+        "close": "16:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.1215, "lng": -77.0289 }
+    "coordinates": {
+      "lat": -12.1215,
+      "lng": -77.0289
+    },
+    "coverImageUrl": "https://picsum.photos/seed/maido-cover/1200/600",
+    "featured": true,
+    "deliveryTime": 31,
+    "minimumOrder": 41
   },
   {
     "id": "rest-004",
     "name": "El Mercado",
     "slug": "el-mercado",
     "description": "Pescados y mariscos frescos del dia preparados con tecnicas tradicionales peruanas. Calidad garantizada.",
-    "category": "Peruana",
+    "category": "peruvian",
     "tags": ["Mariscos", "Ceviche", "Fresco", "Casual"],
     "priceRange": 3,
     "rating": 4.5,
@@ -105,26 +231,68 @@
     "phone": "+51 1 221 1322",
     "imageUrl": "https://picsum.photos/seed/elmercado/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "12:00", "close": "17:00", "isOpen": true },
-      { "day": "Martes", "open": "12:00", "close": "17:00", "isOpen": true },
-      { "day": "Miercoles", "open": "12:00", "close": "17:00", "isOpen": true },
-      { "day": "Jueves", "open": "12:00", "close": "17:00", "isOpen": true },
-      { "day": "Viernes", "open": "12:00", "close": "17:00", "isOpen": true },
-      { "day": "Sabado", "open": "12:00", "close": "17:00", "isOpen": true },
-      { "day": "Domingo", "open": "12:00", "close": "17:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "12:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "12:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "12:00",
+        "close": "17:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.1198, "lng": -77.0312 }
+    "coordinates": {
+      "lat": -12.1198,
+      "lng": -77.0312
+    },
+    "coverImageUrl": "https://picsum.photos/seed/el-mercado-cover/1200/600",
+    "featured": false,
+    "deliveryTime": 41,
+    "minimumOrder": 31
   },
   {
     "id": "rest-005",
     "name": "Isolina Taberna",
     "slug": "isolina-taberna",
     "description": "Cocina criolla tradicional en porciones generosas. Anticuchos, cau cau y los mejores postres limenos.",
-    "category": "Criolla",
+    "category": "seafood",
     "tags": ["Tradicion", "Anticuchos", "Criollo", "Familiar"],
     "priceRange": 2,
     "rating": 4.6,
@@ -135,26 +303,68 @@
     "phone": "+51 1 247 5075",
     "imageUrl": "https://picsum.photos/seed/isolina/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false },
-      { "day": "Martes", "open": "12:30", "close": "16:30", "isOpen": true },
-      { "day": "Miercoles", "open": "12:30", "close": "16:30", "isOpen": true },
-      { "day": "Jueves", "open": "12:30", "close": "22:00", "isOpen": true },
-      { "day": "Viernes", "open": "12:30", "close": "22:00", "isOpen": true },
-      { "day": "Sabado", "open": "12:00", "close": "22:00", "isOpen": true },
-      { "day": "Domingo", "open": "12:00", "close": "17:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "00:00",
+        "close": "00:00",
+        "isOpen": false
+      },
+      {
+        "day": "tuesday",
+        "open": "12:30",
+        "close": "16:30",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:30",
+        "close": "16:30",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:30",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:30",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "12:00",
+        "close": "17:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.1452, "lng": -77.0201 }
+    "coordinates": {
+      "lat": -12.1452,
+      "lng": -77.0201
+    },
+    "coverImageUrl": "https://picsum.photos/seed/isolina-taberna-cover/1200/600",
+    "featured": false,
+    "deliveryTime": 22,
+    "minimumOrder": 32
   },
   {
     "id": "rest-006",
     "name": "Astrid y Gaston",
     "slug": "astrid-y-gaston",
     "description": "Casa Moreyra, donde Gaston Acurio presenta su vision de la cocina peruana contemporanea en un ambiente historico.",
-    "category": "Peruana",
+    "category": "peruvian",
     "tags": ["Fine Dining", "Autor", "Historico", "Premium"],
     "priceRange": 4,
     "rating": 4.8,
@@ -165,26 +375,68 @@
     "phone": "+51 1 442 2777",
     "imageUrl": "https://picsum.photos/seed/astridgaston/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "13:00", "close": "15:00", "isOpen": true },
-      { "day": "Martes", "open": "13:00", "close": "15:00", "isOpen": true },
-      { "day": "Miercoles", "open": "13:00", "close": "15:00", "isOpen": true },
-      { "day": "Jueves", "open": "13:00", "close": "23:00", "isOpen": true },
-      { "day": "Viernes", "open": "13:00", "close": "23:00", "isOpen": true },
-      { "day": "Sabado", "open": "13:00", "close": "23:00", "isOpen": true },
-      { "day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false }
+      {
+        "day": "monday",
+        "open": "13:00",
+        "close": "15:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "13:00",
+        "close": "15:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "13:00",
+        "close": "15:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "13:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "13:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "13:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "00:00",
+        "close": "00:00",
+        "isOpen": false
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.0987, "lng": -77.0365 }
+    "coordinates": {
+      "lat": -12.0987,
+      "lng": -77.0365
+    },
+    "coverImageUrl": "https://picsum.photos/seed/astrid-y-gaston-cover/1200/600",
+    "featured": true,
+    "deliveryTime": 48,
+    "minimumOrder": 28
   },
   {
     "id": "rest-007",
     "name": "Punto Azul",
     "slug": "punto-azul",
     "description": "Cebicheria popular con pescado fresco a precios accesibles. Ideal para un almuerzo rapido y delicioso.",
-    "category": "Peruana",
+    "category": "peruvian",
     "tags": ["Ceviche", "Economico", "Rapido", "Popular"],
     "priceRange": 2,
     "rating": 4.3,
@@ -195,26 +447,68 @@
     "phone": "+51 1 445 8078",
     "imageUrl": "https://picsum.photos/seed/puntoazul/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "11:00", "close": "17:00", "isOpen": true },
-      { "day": "Martes", "open": "11:00", "close": "17:00", "isOpen": true },
-      { "day": "Miercoles", "open": "11:00", "close": "17:00", "isOpen": true },
-      { "day": "Jueves", "open": "11:00", "close": "17:00", "isOpen": true },
-      { "day": "Viernes", "open": "11:00", "close": "17:00", "isOpen": true },
-      { "day": "Sabado", "open": "11:00", "close": "17:00", "isOpen": true },
-      { "day": "Domingo", "open": "11:00", "close": "17:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "11:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "11:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "11:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "11:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "11:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "11:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "11:00",
+        "close": "17:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.1225, "lng": -77.0295 }
+    "coordinates": {
+      "lat": -12.1225,
+      "lng": -77.0295
+    },
+    "coverImageUrl": "https://picsum.photos/seed/punto-azul-cover/1200/600",
+    "featured": false,
+    "deliveryTime": 33,
+    "minimumOrder": 43
   },
   {
     "id": "rest-008",
     "name": "Fiesta Gourmet",
     "slug": "fiesta-gourmet",
     "description": "Cocina chiclayanaen Lima. Arroz con pato, cabrito y todos los sabores del norte peruano.",
-    "category": "Peruana",
+    "category": "peruvian",
     "tags": ["Norte", "Chiclayo", "Arroz con pato", "Tradicion"],
     "priceRange": 3,
     "rating": 4.4,
@@ -225,26 +519,68 @@
     "phone": "+51 1 242 9009",
     "imageUrl": "https://picsum.photos/seed/fiestagourmet/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "12:00", "close": "16:00", "isOpen": true },
-      { "day": "Martes", "open": "12:00", "close": "16:00", "isOpen": true },
-      { "day": "Miercoles", "open": "12:00", "close": "16:00", "isOpen": true },
-      { "day": "Jueves", "open": "12:00", "close": "22:00", "isOpen": true },
-      { "day": "Viernes", "open": "12:00", "close": "22:00", "isOpen": true },
-      { "day": "Sabado", "open": "12:00", "close": "22:00", "isOpen": true },
-      { "day": "Domingo", "open": "12:00", "close": "16:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "12:00",
+        "close": "16:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "12:00",
+        "close": "16:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:00",
+        "close": "16:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "12:00",
+        "close": "16:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.1312, "lng": -77.0123 }
+    "coordinates": {
+      "lat": -12.1312,
+      "lng": -77.0123
+    },
+    "coverImageUrl": "https://picsum.photos/seed/fiesta-gourmet-cover/1200/600",
+    "featured": false,
+    "deliveryTime": 27,
+    "minimumOrder": 27
   },
   {
     "id": "rest-009",
     "name": "Osaka Nikkei",
     "slug": "osaka-nikkei",
     "description": "Cocina japonesa-peruana de alta calidad. Sushi rolls creativos, tiraditos y ceviches con toques orientales.",
-    "category": "Japonesa",
+    "category": "japanese",
     "tags": ["Nikkei", "Sushi", "Fusion", "Moderno"],
     "priceRange": 3,
     "rating": 4.5,
@@ -255,26 +591,68 @@
     "phone": "+51 1 222 0405",
     "imageUrl": "https://picsum.photos/seed/osaka/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "12:30", "close": "23:00", "isOpen": true },
-      { "day": "Martes", "open": "12:30", "close": "23:00", "isOpen": true },
-      { "day": "Miercoles", "open": "12:30", "close": "23:00", "isOpen": true },
-      { "day": "Jueves", "open": "12:30", "close": "23:30", "isOpen": true },
-      { "day": "Viernes", "open": "12:30", "close": "23:30", "isOpen": true },
-      { "day": "Sabado", "open": "12:30", "close": "23:30", "isOpen": true },
-      { "day": "Domingo", "open": "12:30", "close": "22:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "12:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "12:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:30",
+        "close": "23:30",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:30",
+        "close": "23:30",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:30",
+        "close": "23:30",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "12:30",
+        "close": "22:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.1089, "lng": -77.0412 }
+    "coordinates": {
+      "lat": -12.1089,
+      "lng": -77.0412
+    },
+    "coverImageUrl": "https://picsum.photos/seed/osaka-nikkei-cover/1200/600",
+    "featured": false,
+    "deliveryTime": 49,
+    "minimumOrder": 39
   },
   {
     "id": "rest-010",
     "name": "La Trattoria",
     "slug": "la-trattoria",
     "description": "Autentica cocina italiana con pastas frescas hechas en casa. Pizza al horno de lena y vinos importados.",
-    "category": "Italiana",
+    "category": "italian",
     "tags": ["Pasta", "Pizza", "Vino", "Romantico"],
     "priceRange": 3,
     "rating": 4.4,
@@ -285,26 +663,68 @@
     "phone": "+51 1 446 7002",
     "imageUrl": "https://picsum.photos/seed/latrattoria/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false },
-      { "day": "Martes", "open": "12:30", "close": "23:00", "isOpen": true },
-      { "day": "Miercoles", "open": "12:30", "close": "23:00", "isOpen": true },
-      { "day": "Jueves", "open": "12:30", "close": "23:00", "isOpen": true },
-      { "day": "Viernes", "open": "12:30", "close": "24:00", "isOpen": true },
-      { "day": "Sabado", "open": "12:30", "close": "24:00", "isOpen": true },
-      { "day": "Domingo", "open": "12:30", "close": "22:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "00:00",
+        "close": "00:00",
+        "isOpen": false
+      },
+      {
+        "day": "tuesday",
+        "open": "12:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:30",
+        "close": "24:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:30",
+        "close": "24:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "12:30",
+        "close": "22:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.1201, "lng": -77.0334 }
+    "coordinates": {
+      "lat": -12.1201,
+      "lng": -77.0334
+    },
+    "coverImageUrl": "https://picsum.photos/seed/la-trattoria-cover/1200/600",
+    "featured": false,
+    "deliveryTime": 47,
+    "minimumOrder": 47
   },
   {
     "id": "rest-011",
     "name": "Tanta",
     "slug": "tanta",
     "description": "Bistro peruano casual de Gaston Acurio. Sandwiches, ensaladas y platos criollos para todo el dia.",
-    "category": "Peruana",
+    "category": "peruvian",
     "tags": ["Casual", "Cafe", "Sandwich", "Todo el dia"],
     "priceRange": 2,
     "rating": 4.2,
@@ -315,26 +735,68 @@
     "phone": "+51 1 421 9708",
     "imageUrl": "https://picsum.photos/seed/tanta/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "08:00", "close": "23:00", "isOpen": true },
-      { "day": "Martes", "open": "08:00", "close": "23:00", "isOpen": true },
-      { "day": "Miercoles", "open": "08:00", "close": "23:00", "isOpen": true },
-      { "day": "Jueves", "open": "08:00", "close": "23:00", "isOpen": true },
-      { "day": "Viernes", "open": "08:00", "close": "24:00", "isOpen": true },
-      { "day": "Sabado", "open": "08:00", "close": "24:00", "isOpen": true },
-      { "day": "Domingo", "open": "08:00", "close": "22:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "08:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "08:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "08:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "08:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "08:00",
+        "close": "24:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "08:00",
+        "close": "24:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "08:00",
+        "close": "22:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.1234, "lng": -77.0278 }
+    "coordinates": {
+      "lat": -12.1234,
+      "lng": -77.0278
+    },
+    "coverImageUrl": "https://picsum.photos/seed/tanta-cover/1200/600",
+    "featured": false,
+    "deliveryTime": 45,
+    "minimumOrder": 45
   },
   {
     "id": "rest-012",
     "name": "Panchita",
     "slug": "panchita",
     "description": "Anticucheria gourmet con los mejores cortes y preparaciones a la parrilla. Tradicion limena renovada.",
-    "category": "Criolla",
+    "category": "seafood",
     "tags": ["Anticuchos", "Parrilla", "Criollo", "Nocturno"],
     "priceRange": 3,
     "rating": 4.5,
@@ -345,26 +807,68 @@
     "phone": "+51 1 242 5957",
     "imageUrl": "https://picsum.photos/seed/panchita/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "12:00", "close": "24:00", "isOpen": true },
-      { "day": "Martes", "open": "12:00", "close": "24:00", "isOpen": true },
-      { "day": "Miercoles", "open": "12:00", "close": "24:00", "isOpen": true },
-      { "day": "Jueves", "open": "12:00", "close": "01:00", "isOpen": true },
-      { "day": "Viernes", "open": "12:00", "close": "02:00", "isOpen": true },
-      { "day": "Sabado", "open": "12:00", "close": "02:00", "isOpen": true },
-      { "day": "Domingo", "open": "12:00", "close": "23:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "12:00",
+        "close": "24:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "12:00",
+        "close": "24:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:00",
+        "close": "24:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:00",
+        "close": "01:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:00",
+        "close": "02:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:00",
+        "close": "02:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "12:00",
+        "close": "23:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.1189, "lng": -77.0301 }
+    "coordinates": {
+      "lat": -12.1189,
+      "lng": -77.0301
+    },
+    "coverImageUrl": "https://picsum.photos/seed/panchita-cover/1200/600",
+    "featured": false,
+    "deliveryTime": 39,
+    "minimumOrder": 49
   },
   {
     "id": "rest-013",
     "name": "El Veridico de Fidel",
     "slug": "el-veridico-de-fidel",
     "description": "La verdadera anticucheria limena desde 1990. Ambiente popular y sabor autentico de la calle.",
-    "category": "Criolla",
+    "category": "peruvian",
     "tags": ["Anticuchos", "Popular", "Tradicion", "Nocturno"],
     "priceRange": 1,
     "rating": 4.1,
@@ -375,26 +879,68 @@
     "phone": "+51 1 470 2990",
     "imageUrl": "https://picsum.photos/seed/veridico/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "18:00", "close": "01:00", "isOpen": true },
-      { "day": "Martes", "open": "18:00", "close": "01:00", "isOpen": true },
-      { "day": "Miercoles", "open": "18:00", "close": "01:00", "isOpen": true },
-      { "day": "Jueves", "open": "18:00", "close": "02:00", "isOpen": true },
-      { "day": "Viernes", "open": "18:00", "close": "03:00", "isOpen": true },
-      { "day": "Sabado", "open": "18:00", "close": "03:00", "isOpen": true },
-      { "day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false }
+      {
+        "day": "monday",
+        "open": "18:00",
+        "close": "01:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "18:00",
+        "close": "01:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "18:00",
+        "close": "01:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "18:00",
+        "close": "02:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "18:00",
+        "close": "03:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "18:00",
+        "close": "03:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "00:00",
+        "close": "00:00",
+        "isOpen": false
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.0856, "lng": -77.0312 }
+    "coordinates": {
+      "lat": -12.0856,
+      "lng": -77.0312
+    },
+    "coverImageUrl": "https://picsum.photos/seed/el-veridico-de-fidel-cover/1200/600",
+    "featured": false,
+    "deliveryTime": 39,
+    "minimumOrder": 49
   },
   {
     "id": "rest-014",
     "name": "Huaca Pucllana",
     "slug": "huaca-pucllana",
     "description": "Restaurante con vista a la huaca iluminada. Cocina peruana contemporanea en un entorno arqueologico unico.",
-    "category": "Peruana",
+    "category": "peruvian",
     "tags": ["Vista", "Romantico", "Arqueologia", "Nocturno"],
     "priceRange": 4,
     "rating": 4.6,
@@ -405,26 +951,68 @@
     "phone": "+51 1 445 4042",
     "imageUrl": "https://picsum.photos/seed/huacapucllana/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "12:00", "close": "16:00", "isOpen": true },
-      { "day": "Martes", "open": "12:00", "close": "16:00", "isOpen": true },
-      { "day": "Miercoles", "open": "12:00", "close": "24:00", "isOpen": true },
-      { "day": "Jueves", "open": "12:00", "close": "24:00", "isOpen": true },
-      { "day": "Viernes", "open": "12:00", "close": "24:00", "isOpen": true },
-      { "day": "Sabado", "open": "12:00", "close": "24:00", "isOpen": true },
-      { "day": "Domingo", "open": "12:00", "close": "16:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "12:00",
+        "close": "16:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "12:00",
+        "close": "16:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:00",
+        "close": "24:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:00",
+        "close": "24:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:00",
+        "close": "24:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:00",
+        "close": "24:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "12:00",
+        "close": "16:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.1108, "lng": -77.0345 }
+    "coordinates": {
+      "lat": -12.1108,
+      "lng": -77.0345
+    },
+    "coverImageUrl": "https://picsum.photos/seed/huaca-pucllana-cover/1200/600",
+    "featured": false,
+    "deliveryTime": 49,
+    "minimumOrder": 39
   },
   {
     "id": "rest-015",
     "name": "Costanera 700",
     "slug": "costanera-700",
     "description": "Cocina nikkei de autor con vista al mar. Fusion japonesa-peruana con ingredientes premium.",
-    "category": "Japonesa",
+    "category": "japanese",
     "tags": ["Nikkei", "Vista al mar", "Premium", "Fusion"],
     "priceRange": 4,
     "rating": 4.7,
@@ -435,26 +1023,68 @@
     "phone": "+51 1 421 1111",
     "imageUrl": "https://picsum.photos/seed/costanera/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "12:30", "close": "16:00", "isOpen": true },
-      { "day": "Martes", "open": "12:30", "close": "16:00", "isOpen": true },
-      { "day": "Miercoles", "open": "12:30", "close": "16:00", "isOpen": true },
-      { "day": "Jueves", "open": "12:30", "close": "23:00", "isOpen": true },
-      { "day": "Viernes", "open": "12:30", "close": "23:00", "isOpen": true },
-      { "day": "Sabado", "open": "12:30", "close": "23:00", "isOpen": true },
-      { "day": "Domingo", "open": "12:30", "close": "16:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "12:30",
+        "close": "16:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "12:30",
+        "close": "16:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:30",
+        "close": "16:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "12:30",
+        "close": "16:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.1345, "lng": -77.0234 }
+    "coordinates": {
+      "lat": -12.1345,
+      "lng": -77.0234
+    },
+    "coverImageUrl": "https://picsum.photos/seed/costanera-700-cover/1200/600",
+    "featured": true,
+    "deliveryTime": 43,
+    "minimumOrder": 53
   },
   {
     "id": "rest-016",
     "name": "La Rosa Nautica",
     "slug": "la-rosa-nautica",
     "description": "Restaurante sobre el mar en el historico espigon. Pescados, mariscos y atardeceres inolvidables.",
-    "category": "Peruana",
+    "category": "peruvian",
     "tags": ["Vista al mar", "Romantico", "Historico", "Mariscos"],
     "priceRange": 4,
     "rating": 4.3,
@@ -465,26 +1095,68 @@
     "phone": "+51 1 445 0149",
     "imageUrl": "https://picsum.photos/seed/rosanautica/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "12:30", "close": "24:00", "isOpen": true },
-      { "day": "Martes", "open": "12:30", "close": "24:00", "isOpen": true },
-      { "day": "Miercoles", "open": "12:30", "close": "24:00", "isOpen": true },
-      { "day": "Jueves", "open": "12:30", "close": "24:00", "isOpen": true },
-      { "day": "Viernes", "open": "12:30", "close": "01:00", "isOpen": true },
-      { "day": "Sabado", "open": "12:30", "close": "01:00", "isOpen": true },
-      { "day": "Domingo", "open": "12:30", "close": "17:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "12:30",
+        "close": "24:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "12:30",
+        "close": "24:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:30",
+        "close": "24:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:30",
+        "close": "24:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:30",
+        "close": "01:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:30",
+        "close": "01:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "12:30",
+        "close": "17:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.1423, "lng": -77.0356 }
+    "coordinates": {
+      "lat": -12.1423,
+      "lng": -77.0356
+    },
+    "coverImageUrl": "https://picsum.photos/seed/la-rosa-nautica-cover/1200/600",
+    "featured": false,
+    "deliveryTime": 45,
+    "minimumOrder": 55
   },
   {
     "id": "rest-017",
     "name": "El Senorio de Sulco",
     "slug": "el-senorio-de-sulco",
     "description": "Cocina criolla de antano con recetas tradicionales limenas. Causa, ceviche y postres clasicos.",
-    "category": "Criolla",
+    "category": "peruvian",
     "tags": ["Tradicion", "Criollo", "Familiar", "Clasico"],
     "priceRange": 3,
     "rating": 4.4,
@@ -495,26 +1167,68 @@
     "phone": "+51 1 441 0183",
     "imageUrl": "https://picsum.photos/seed/senoriosulco/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "12:00", "close": "17:00", "isOpen": true },
-      { "day": "Martes", "open": "12:00", "close": "17:00", "isOpen": true },
-      { "day": "Miercoles", "open": "12:00", "close": "17:00", "isOpen": true },
-      { "day": "Jueves", "open": "12:00", "close": "22:00", "isOpen": true },
-      { "day": "Viernes", "open": "12:00", "close": "22:00", "isOpen": true },
-      { "day": "Sabado", "open": "12:00", "close": "22:00", "isOpen": true },
-      { "day": "Domingo", "open": "12:00", "close": "17:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "12:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "12:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "12:00",
+        "close": "17:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.1267, "lng": -77.0412 }
+    "coordinates": {
+      "lat": -12.1267,
+      "lng": -77.0412
+    },
+    "coverImageUrl": "https://picsum.photos/seed/el-senorio-de-sulco-cover/1200/600",
+    "featured": false,
+    "deliveryTime": 31,
+    "minimumOrder": 31
   },
   {
     "id": "rest-018",
     "name": "Kjolle",
     "slug": "kjolle",
     "description": "Cocina de Pia Leon explorando ingredientes andinos. Botanica, agricultura y gastronomia de autor.",
-    "category": "Fusion",
+    "category": "japanese",
     "tags": ["Fine Dining", "Andino", "Autor", "Botanica"],
     "priceRange": 4,
     "rating": 4.8,
@@ -525,26 +1239,68 @@
     "phone": "+51 1 242 8515",
     "imageUrl": "https://picsum.photos/seed/kjolle/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false },
-      { "day": "Martes", "open": "12:30", "close": "15:00", "isOpen": true },
-      { "day": "Miercoles", "open": "12:30", "close": "15:00", "isOpen": true },
-      { "day": "Jueves", "open": "12:30", "close": "15:00", "isOpen": true },
-      { "day": "Viernes", "open": "12:30", "close": "21:00", "isOpen": true },
-      { "day": "Sabado", "open": "12:30", "close": "21:00", "isOpen": true },
-      { "day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false }
+      {
+        "day": "monday",
+        "open": "00:00",
+        "close": "00:00",
+        "isOpen": false
+      },
+      {
+        "day": "tuesday",
+        "open": "12:30",
+        "close": "15:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:30",
+        "close": "15:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:30",
+        "close": "15:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:30",
+        "close": "21:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:30",
+        "close": "21:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "00:00",
+        "close": "00:00",
+        "isOpen": false
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.1465, "lng": -77.0225 }
+    "coordinates": {
+      "lat": -12.1465,
+      "lng": -77.0225
+    },
+    "coverImageUrl": "https://picsum.photos/seed/kjolle-cover/1200/600",
+    "featured": true,
+    "deliveryTime": 34,
+    "minimumOrder": 44
   },
   {
     "id": "rest-019",
     "name": "El Rincón que no Conoces",
     "slug": "el-rincon-que-no-conoces",
     "description": "Huarique legendario de dona Teresa. Ceviche de cangrejo, parihuelas y los secretos mejor guardados.",
-    "category": "Peruana",
+    "category": "peruvian",
     "tags": ["Huarique", "Secreto", "Mariscos", "Autentico"],
     "priceRange": 2,
     "rating": 4.5,
@@ -555,26 +1311,68 @@
     "phone": "+51 1 471 3279",
     "imageUrl": "https://picsum.photos/seed/rincon/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "10:00", "close": "17:00", "isOpen": true },
-      { "day": "Martes", "open": "10:00", "close": "17:00", "isOpen": true },
-      { "day": "Miercoles", "open": "10:00", "close": "17:00", "isOpen": true },
-      { "day": "Jueves", "open": "10:00", "close": "17:00", "isOpen": true },
-      { "day": "Viernes", "open": "10:00", "close": "17:00", "isOpen": true },
-      { "day": "Sabado", "open": "10:00", "close": "17:00", "isOpen": true },
-      { "day": "Domingo", "open": "10:00", "close": "16:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "10:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "10:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "10:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "10:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "10:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "10:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "10:00",
+        "close": "16:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.0867, "lng": -77.0298 }
+    "coordinates": {
+      "lat": -12.0867,
+      "lng": -77.0298
+    },
+    "coverImageUrl": "https://picsum.photos/seed/el-rincon-que-no-conoces-cover/1200/600",
+    "featured": false,
+    "deliveryTime": 23,
+    "minimumOrder": 53
   },
   {
     "id": "rest-020",
     "name": "Matsuei",
     "slug": "matsuei",
     "description": "Sushi tradicional japones con pescados importados. Omakase, sashimi y tepanyaki de primera.",
-    "category": "Japonesa",
+    "category": "japanese",
     "tags": ["Sushi", "Omakase", "Tradicional", "Premium"],
     "priceRange": 4,
     "rating": 4.6,
@@ -585,26 +1383,68 @@
     "phone": "+51 1 422 4323",
     "imageUrl": "https://picsum.photos/seed/matsuei/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "12:30", "close": "15:00", "isOpen": true },
-      { "day": "Martes", "open": "12:30", "close": "15:00", "isOpen": true },
-      { "day": "Miercoles", "open": "12:30", "close": "15:00", "isOpen": true },
-      { "day": "Jueves", "open": "12:30", "close": "23:00", "isOpen": true },
-      { "day": "Viernes", "open": "12:30", "close": "23:00", "isOpen": true },
-      { "day": "Sabado", "open": "12:30", "close": "23:00", "isOpen": true },
-      { "day": "Domingo", "open": "12:30", "close": "16:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "12:30",
+        "close": "15:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "12:30",
+        "close": "15:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:30",
+        "close": "15:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "12:30",
+        "close": "16:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.1198, "lng": -77.0312 }
+    "coordinates": {
+      "lat": -12.1198,
+      "lng": -77.0312
+    },
+    "coverImageUrl": "https://picsum.photos/seed/matsuei-cover/1200/600",
+    "featured": false,
+    "deliveryTime": 40,
+    "minimumOrder": 40
   },
   {
     "id": "rest-021",
     "name": "La Locanda",
     "slug": "la-locanda",
     "description": "Trattoria italiana con pastas artesanales y carnes selectas. Ambiente acogedor y vinos de la casa.",
-    "category": "Italiana",
+    "category": "italian",
     "tags": ["Pasta", "Carne", "Vino", "Acogedor"],
     "priceRange": 3,
     "rating": 4.3,
@@ -615,26 +1455,68 @@
     "phone": "+51 1 243 2300",
     "imageUrl": "https://picsum.photos/seed/lalocanda/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "12:30", "close": "23:00", "isOpen": true },
-      { "day": "Martes", "open": "12:30", "close": "23:00", "isOpen": true },
-      { "day": "Miercoles", "open": "12:30", "close": "23:00", "isOpen": true },
-      { "day": "Jueves", "open": "12:30", "close": "23:30", "isOpen": true },
-      { "day": "Viernes", "open": "12:30", "close": "24:00", "isOpen": true },
-      { "day": "Sabado", "open": "12:30", "close": "24:00", "isOpen": true },
-      { "day": "Domingo", "open": "12:30", "close": "22:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "12:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "12:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:30",
+        "close": "23:30",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:30",
+        "close": "24:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:30",
+        "close": "24:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "12:30",
+        "close": "22:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.1156, "lng": -77.0289 }
+    "coordinates": {
+      "lat": -12.1156,
+      "lng": -77.0289
+    },
+    "coverImageUrl": "https://picsum.photos/seed/la-locanda-cover/1200/600",
+    "featured": false,
+    "deliveryTime": 45,
+    "minimumOrder": 25
   },
   {
     "id": "rest-022",
     "name": "La Bodega Verde",
     "slug": "la-bodega-verde",
     "description": "Restaurante organico y vegetariano en Barranco. Opciones veganas, jugos naturales y ambiente zen.",
-    "category": "Vegetariana",
+    "category": "vegetarian",
     "tags": ["Organico", "Vegano", "Saludable", "Zen"],
     "priceRange": 2,
     "rating": 4.4,
@@ -645,26 +1527,68 @@
     "phone": "+51 1 252 5625",
     "imageUrl": "https://picsum.photos/seed/bodegaverde/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "08:00", "close": "22:00", "isOpen": true },
-      { "day": "Martes", "open": "08:00", "close": "22:00", "isOpen": true },
-      { "day": "Miercoles", "open": "08:00", "close": "22:00", "isOpen": true },
-      { "day": "Jueves", "open": "08:00", "close": "22:00", "isOpen": true },
-      { "day": "Viernes", "open": "08:00", "close": "23:00", "isOpen": true },
-      { "day": "Sabado", "open": "08:00", "close": "23:00", "isOpen": true },
-      { "day": "Domingo", "open": "09:00", "close": "18:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "08:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "08:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "08:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "08:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "08:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "08:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "09:00",
+        "close": "18:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": { "lat": -12.1478, "lng": -77.0198 }
+    "coordinates": {
+      "lat": -12.1478,
+      "lng": -77.0198
+    },
+    "coverImageUrl": "https://picsum.photos/seed/la-bodega-verde-cover/1200/600",
+    "featured": false,
+    "deliveryTime": 42,
+    "minimumOrder": 32
   },
   {
     "id": "rest-023",
     "name": "Andres Carne de Res",
     "slug": "andres-carne-de-res",
     "description": "Restaurante iconico colombiano con carnes a la brasa, musica en vivo y ambiente festivo unico.",
-    "category": "Colombiana",
+    "category": "steakhouse",
     "tags": ["Carne", "Fiesta", "Musica", "Iconico"],
     "priceRange": 3,
     "rating": 4.7,
@@ -675,26 +1599,68 @@
     "phone": "+57 1 863 7880",
     "imageUrl": "https://picsum.photos/seed/andrescarne/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false },
-      { "day": "Martes", "open": "00:00", "close": "00:00", "isOpen": false },
-      { "day": "Miercoles", "open": "12:00", "close": "01:00", "isOpen": true },
-      { "day": "Jueves", "open": "12:00", "close": "01:00", "isOpen": true },
-      { "day": "Viernes", "open": "12:00", "close": "03:00", "isOpen": true },
-      { "day": "Sabado", "open": "12:00", "close": "03:00", "isOpen": true },
-      { "day": "Domingo", "open": "12:00", "close": "22:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "00:00",
+        "close": "00:00",
+        "isOpen": false
+      },
+      {
+        "day": "tuesday",
+        "open": "00:00",
+        "close": "00:00",
+        "isOpen": false
+      },
+      {
+        "day": "wednesday",
+        "open": "12:00",
+        "close": "01:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:00",
+        "close": "01:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:00",
+        "close": "03:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:00",
+        "close": "03:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "12:00",
+        "close": "22:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-co",
     "country": "CO",
     "currency": "COP",
     "timezone": "America/Bogota",
-    "coordinates": { "lat": 4.8654, "lng": -74.0587 }
+    "coordinates": {
+      "lat": 4.8654,
+      "lng": -74.0587
+    },
+    "coverImageUrl": "https://picsum.photos/seed/andres-carne-de-res-cover/1200/600",
+    "featured": true,
+    "deliveryTime": 23,
+    "minimumOrder": 43
   },
   {
     "id": "rest-024",
     "name": "Mini-Mal",
     "slug": "mini-mal",
     "description": "Cocina colombiana contemporanea con ingredientes autoctonos. Experiencia gastronomica de alta cocina en Bogota.",
-    "category": "Colombiana",
+    "category": "steakhouse",
     "tags": ["Fine Dining", "Contemporaneo", "Autor", "Premium"],
     "priceRange": 4,
     "rating": 4.8,
@@ -705,26 +1671,68 @@
     "phone": "+57 1 347 5464",
     "imageUrl": "https://picsum.photos/seed/minimal/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false },
-      { "day": "Martes", "open": "12:30", "close": "15:00", "isOpen": true },
-      { "day": "Miercoles", "open": "12:30", "close": "15:00", "isOpen": true },
-      { "day": "Jueves", "open": "12:30", "close": "22:00", "isOpen": true },
-      { "day": "Viernes", "open": "12:30", "close": "22:30", "isOpen": true },
-      { "day": "Sabado", "open": "12:30", "close": "22:30", "isOpen": true },
-      { "day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false }
+      {
+        "day": "monday",
+        "open": "00:00",
+        "close": "00:00",
+        "isOpen": false
+      },
+      {
+        "day": "tuesday",
+        "open": "12:30",
+        "close": "15:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:30",
+        "close": "15:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:30",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:30",
+        "close": "22:30",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:30",
+        "close": "22:30",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "00:00",
+        "close": "00:00",
+        "isOpen": false
+      }
     ],
     "tenantId": "mesa247-co",
     "country": "CO",
     "currency": "COP",
     "timezone": "America/Bogota",
-    "coordinates": { "lat": 4.6543, "lng": -74.0583 }
+    "coordinates": {
+      "lat": 4.6543,
+      "lng": -74.0583
+    },
+    "coverImageUrl": "https://picsum.photos/seed/mini-mal-cover/1200/600",
+    "featured": true,
+    "deliveryTime": 49,
+    "minimumOrder": 39
   },
   {
     "id": "rest-025",
     "name": "Leo Cocina y Cava",
     "slug": "leo-cocina-y-cava",
     "description": "Restaurante de Leonor Espinosa explorando la biodiversidad colombiana. Ingredientes de comunidades locales.",
-    "category": "Colombiana",
+    "category": "cafe",
     "tags": ["Fine Dining", "Sostenible", "Biodiversidad", "Autor"],
     "priceRange": 4,
     "rating": 4.9,
@@ -735,26 +1743,68 @@
     "phone": "+57 1 286 7091",
     "imageUrl": "https://picsum.photos/seed/leo/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false },
-      { "day": "Martes", "open": "12:30", "close": "15:00", "isOpen": true },
-      { "day": "Miercoles", "open": "12:30", "close": "15:00", "isOpen": true },
-      { "day": "Jueves", "open": "12:30", "close": "22:00", "isOpen": true },
-      { "day": "Viernes", "open": "12:30", "close": "22:00", "isOpen": true },
-      { "day": "Sabado", "open": "12:30", "close": "22:00", "isOpen": true },
-      { "day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false }
+      {
+        "day": "monday",
+        "open": "00:00",
+        "close": "00:00",
+        "isOpen": false
+      },
+      {
+        "day": "tuesday",
+        "open": "12:30",
+        "close": "15:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:30",
+        "close": "15:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:30",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:30",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:30",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "00:00",
+        "close": "00:00",
+        "isOpen": false
+      }
     ],
     "tenantId": "mesa247-co",
     "country": "CO",
     "currency": "COP",
     "timezone": "America/Bogota",
-    "coordinates": { "lat": 4.6321, "lng": -74.0645 }
+    "coordinates": {
+      "lat": 4.6321,
+      "lng": -74.0645
+    },
+    "coverImageUrl": "https://picsum.photos/seed/leo-cocina-y-cava-cover/1200/600",
+    "featured": true,
+    "deliveryTime": 33,
+    "minimumOrder": 53
   },
   {
     "id": "rest-026",
     "name": "Pujol",
     "slug": "pujol",
     "description": "Restaurante de Enrique Olvera celebrando la cocina mexicana contemporanea. Mole madre, tacos y mezcal.",
-    "category": "Mexicana",
+    "category": "mexican",
     "tags": ["Fine Dining", "Mole", "Contemporaneo", "Premium"],
     "priceRange": 4,
     "rating": 4.9,
@@ -765,26 +1815,68 @@
     "phone": "+52 55 5545 4111",
     "imageUrl": "https://picsum.photos/seed/pujol/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "13:30", "close": "21:30", "isOpen": true },
-      { "day": "Martes", "open": "13:30", "close": "21:30", "isOpen": true },
-      { "day": "Miercoles", "open": "13:30", "close": "21:30", "isOpen": true },
-      { "day": "Jueves", "open": "13:30", "close": "21:30", "isOpen": true },
-      { "day": "Viernes", "open": "13:30", "close": "22:00", "isOpen": true },
-      { "day": "Sabado", "open": "13:30", "close": "22:00", "isOpen": true },
-      { "day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false }
+      {
+        "day": "monday",
+        "open": "13:30",
+        "close": "21:30",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "13:30",
+        "close": "21:30",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "13:30",
+        "close": "21:30",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "13:30",
+        "close": "21:30",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "13:30",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "13:30",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "00:00",
+        "close": "00:00",
+        "isOpen": false
+      }
     ],
     "tenantId": "mesa247-mx",
     "country": "MX",
     "currency": "MXN",
     "timezone": "America/Mexico_City",
-    "coordinates": { "lat": 19.4326, "lng": -99.191 }
+    "coordinates": {
+      "lat": 19.4326,
+      "lng": -99.191
+    },
+    "coverImageUrl": "https://picsum.photos/seed/pujol-cover/1200/600",
+    "featured": true,
+    "deliveryTime": 39,
+    "minimumOrder": 49
   },
   {
     "id": "rest-027",
     "name": "Quintonil",
     "slug": "quintonil",
     "description": "Cocina mexicana de temporada con ingredientes del mercado. Creatividad, tradicion y vanguardia.",
-    "category": "Mexicana",
+    "category": "mexican",
     "tags": ["Fine Dining", "Temporada", "Mercado", "Vanguardia"],
     "priceRange": 4,
     "rating": 4.8,
@@ -795,26 +1887,68 @@
     "phone": "+52 55 5280 1660",
     "imageUrl": "https://picsum.photos/seed/quintonil/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "13:00", "close": "17:00", "isOpen": true },
-      { "day": "Martes", "open": "13:00", "close": "22:00", "isOpen": true },
-      { "day": "Miercoles", "open": "13:00", "close": "22:00", "isOpen": true },
-      { "day": "Jueves", "open": "13:00", "close": "22:00", "isOpen": true },
-      { "day": "Viernes", "open": "13:00", "close": "22:00", "isOpen": true },
-      { "day": "Sabado", "open": "13:00", "close": "22:00", "isOpen": true },
-      { "day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false }
+      {
+        "day": "monday",
+        "open": "13:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "13:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "13:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "13:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "13:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "13:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "00:00",
+        "close": "00:00",
+        "isOpen": false
+      }
     ],
     "tenantId": "mesa247-mx",
     "country": "MX",
     "currency": "MXN",
     "timezone": "America/Mexico_City",
-    "coordinates": { "lat": 19.4321, "lng": -99.1945 }
+    "coordinates": {
+      "lat": 19.4321,
+      "lng": -99.1945
+    },
+    "coverImageUrl": "https://picsum.photos/seed/quintonil-cover/1200/600",
+    "featured": true,
+    "deliveryTime": 26,
+    "minimumOrder": 26
   },
   {
     "id": "rest-028",
     "name": "Contramar",
     "slug": "contramar",
     "description": "Mariscos mexicanos en ambiente casual chic. Tostadas de atun, pulpo al pastor y la famosa ensalada Contramar.",
-    "category": "Mexicana",
+    "category": "mexican",
     "tags": ["Mariscos", "Casual", "Tostadas", "Popular"],
     "priceRange": 3,
     "rating": 4.6,
@@ -825,26 +1959,68 @@
     "phone": "+52 55 5514 3169",
     "imageUrl": "https://picsum.photos/seed/contramar/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "11:00", "close": "18:30", "isOpen": true },
-      { "day": "Martes", "open": "11:00", "close": "18:30", "isOpen": true },
-      { "day": "Miercoles", "open": "11:00", "close": "18:30", "isOpen": true },
-      { "day": "Jueves", "open": "11:00", "close": "18:30", "isOpen": true },
-      { "day": "Viernes", "open": "11:00", "close": "18:30", "isOpen": true },
-      { "day": "Sabado", "open": "11:00", "close": "18:30", "isOpen": true },
-      { "day": "Domingo", "open": "11:00", "close": "18:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "11:00",
+        "close": "18:30",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "11:00",
+        "close": "18:30",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "11:00",
+        "close": "18:30",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "11:00",
+        "close": "18:30",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "11:00",
+        "close": "18:30",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "11:00",
+        "close": "18:30",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "11:00",
+        "close": "18:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-mx",
     "country": "MX",
     "currency": "MXN",
     "timezone": "America/Mexico_City",
-    "coordinates": { "lat": 19.4195, "lng": -99.1704 }
+    "coordinates": {
+      "lat": 19.4195,
+      "lng": -99.1704
+    },
+    "coverImageUrl": "https://picsum.photos/seed/contramar-cover/1200/600",
+    "featured": false,
+    "deliveryTime": 29,
+    "minimumOrder": 39
   },
   {
     "id": "rest-029",
     "name": "El Califa de Leon",
     "slug": "el-califa-de-leon",
     "description": "Taqueria legendaria con los mejores tacos de bistec y costilla. Tradicion desde 1968.",
-    "category": "Mexicana",
+    "category": "mexican",
     "tags": ["Tacos", "Tradicion", "Bistec", "Nocturno"],
     "priceRange": 1,
     "rating": 4.5,
@@ -855,26 +2031,68 @@
     "phone": "+52 55 5515 1254",
     "imageUrl": "https://picsum.photos/seed/califa/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "13:00", "close": "02:30", "isOpen": true },
-      { "day": "Martes", "open": "13:00", "close": "02:30", "isOpen": true },
-      { "day": "Miercoles", "open": "13:00", "close": "02:30", "isOpen": true },
-      { "day": "Jueves", "open": "13:00", "close": "02:30", "isOpen": true },
-      { "day": "Viernes", "open": "13:00", "close": "03:00", "isOpen": true },
-      { "day": "Sabado", "open": "13:00", "close": "03:00", "isOpen": true },
-      { "day": "Domingo", "open": "13:00", "close": "01:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "13:00",
+        "close": "02:30",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "13:00",
+        "close": "02:30",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "13:00",
+        "close": "02:30",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "13:00",
+        "close": "02:30",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "13:00",
+        "close": "03:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "13:00",
+        "close": "03:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "13:00",
+        "close": "01:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-mx",
     "country": "MX",
     "currency": "MXN",
     "timezone": "America/Mexico_City",
-    "coordinates": { "lat": 19.3989, "lng": -99.1812 }
+    "coordinates": {
+      "lat": 19.3989,
+      "lng": -99.1812
+    },
+    "coverImageUrl": "https://picsum.photos/seed/el-califa-de-leon-cover/1200/600",
+    "featured": false,
+    "deliveryTime": 39,
+    "minimumOrder": 59
   },
   {
     "id": "rest-030",
     "name": "Rosetta",
     "slug": "rosetta",
     "description": "Cocina italiana con toques mexicanos en una casona de la Roma. Pastas frescas, pan artesanal y postres de autor.",
-    "category": "Italiana",
+    "category": "italian",
     "tags": ["Pasta", "Panaderia", "Casona", "Brunch"],
     "priceRange": 3,
     "rating": 4.7,
@@ -885,18 +2103,780 @@
     "phone": "+52 55 5533 7804",
     "imageUrl": "https://picsum.photos/seed/rosetta/800/500",
     "schedule": [
-      { "day": "Lunes", "open": "08:00", "close": "23:00", "isOpen": true },
-      { "day": "Martes", "open": "08:00", "close": "23:00", "isOpen": true },
-      { "day": "Miercoles", "open": "08:00", "close": "23:00", "isOpen": true },
-      { "day": "Jueves", "open": "08:00", "close": "23:00", "isOpen": true },
-      { "day": "Viernes", "open": "08:00", "close": "24:00", "isOpen": true },
-      { "day": "Sabado", "open": "08:00", "close": "24:00", "isOpen": true },
-      { "day": "Domingo", "open": "08:00", "close": "18:00", "isOpen": true }
+      {
+        "day": "monday",
+        "open": "08:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "08:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "08:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "08:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "08:00",
+        "close": "24:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "08:00",
+        "close": "24:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "08:00",
+        "close": "18:00",
+        "isOpen": true
+      }
     ],
     "tenantId": "mesa247-mx",
     "country": "MX",
     "currency": "MXN",
     "timezone": "America/Mexico_City",
-    "coordinates": { "lat": 19.4189, "lng": -99.1623 }
+    "coordinates": {
+      "lat": 19.4189,
+      "lng": -99.1623
+    },
+    "coverImageUrl": "https://picsum.photos/seed/rosetta-cover/1200/600",
+    "featured": true,
+    "deliveryTime": 22,
+    "minimumOrder": 52
+  },
+  {
+    "id": "rest-031",
+    "name": "Dragon Rojo",
+    "slug": "dragon-rojo",
+    "description": "Cocina china cantonesa con mas de 20 anos de tradicion. Dim sum artesanal y pato laqueado son las especialidades de la casa.",
+    "category": "chinese",
+    "tags": ["Dim Sum", "Cantonesa", "Pato Laqueado", "Dine-in"],
+    "priceRange": 3,
+    "rating": 4.3,
+    "reviewCount": 520,
+    "distance": 3.1,
+    "isOpen": true,
+    "address": "Jr. Ucayali 720, Lima Centro",
+    "phone": "+51 1 427-5839",
+    "imageUrl": "https://picsum.photos/seed/dragonrojo/800/500",
+    "coverImageUrl": "https://picsum.photos/seed/dragonrojo-cover/1200/600",
+    "schedule": [
+      {
+        "day": "monday",
+        "open": "11:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "11:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "11:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "11:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "11:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "11:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "11:00",
+        "close": "21:00",
+        "isOpen": true
+      }
+    ],
+    "tenantId": "mesa247-pe",
+    "country": "PE",
+    "currency": "PEN",
+    "timezone": "America/Lima",
+    "coordinates": {
+      "lat": -12.053,
+      "lng": -77.0282
+    },
+    "featured": false,
+    "deliveryTime": 40,
+    "minimumOrder": 35
+  },
+  {
+    "id": "rest-032",
+    "name": "Burger Republic",
+    "slug": "burger-republic",
+    "description": "Hamburguesas artesanales con carne angus y pan brioche horneado diariamente. Papas fritas crujientes y milkshakes clasicos.",
+    "category": "fast-food",
+    "tags": ["Hamburguesas", "Papas Fritas", "Milkshakes", "Delivery"],
+    "priceRange": 2,
+    "rating": 4.1,
+    "reviewCount": 890,
+    "distance": 1.8,
+    "isOpen": true,
+    "address": "Av. Benavides 1234, Miraflores",
+    "phone": "+51 1 445-9012",
+    "imageUrl": "https://picsum.photos/seed/burgerrepublic/800/500",
+    "coverImageUrl": "https://picsum.photos/seed/burgerrepublic-cover/1200/600",
+    "schedule": [
+      {
+        "day": "monday",
+        "open": "11:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "11:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "11:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "11:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "11:00",
+        "close": "01:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "11:00",
+        "close": "01:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "12:00",
+        "close": "22:00",
+        "isOpen": true
+      }
+    ],
+    "tenantId": "mesa247-pe",
+    "country": "PE",
+    "currency": "PEN",
+    "timezone": "America/Lima",
+    "coordinates": {
+      "lat": -12.1235,
+      "lng": -77.012
+    },
+    "featured": false,
+    "deliveryTime": 25,
+    "minimumOrder": 20
+  },
+  {
+    "id": "rest-033",
+    "name": "La Baguette Doree",
+    "slug": "la-baguette-doree",
+    "description": "Panaderia artesanal francesa con croissants de mantequilla, baguettes crujientes y pasteles finos. Cafe de especialidad incluido.",
+    "category": "bakery",
+    "tags": ["Croissants", "Pan Artesanal", "Pasteles", "Cafe"],
+    "priceRange": 2,
+    "rating": 4.6,
+    "reviewCount": 340,
+    "distance": 2.0,
+    "isOpen": true,
+    "address": "Av. Pardo 620, Miraflores",
+    "phone": "+51 1 241-3456",
+    "imageUrl": "https://picsum.photos/seed/labaguette/800/500",
+    "coverImageUrl": "https://picsum.photos/seed/labaguette-cover/1200/600",
+    "schedule": [
+      {
+        "day": "monday",
+        "open": "07:00",
+        "close": "20:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "07:00",
+        "close": "20:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "07:00",
+        "close": "20:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "07:00",
+        "close": "20:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "07:00",
+        "close": "21:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "08:00",
+        "close": "21:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "08:00",
+        "close": "18:00",
+        "isOpen": true
+      }
+    ],
+    "tenantId": "mesa247-pe",
+    "country": "PE",
+    "currency": "PEN",
+    "timezone": "America/Lima",
+    "coordinates": {
+      "lat": -12.1198,
+      "lng": -77.031
+    },
+    "featured": true,
+    "deliveryTime": 30,
+    "minimumOrder": 25
+  },
+  {
+    "id": "rest-034",
+    "name": "Napoli Pizza",
+    "slug": "napoli-pizza",
+    "description": "Pizza napolitana autentica horneada en horno de lena a 450 grados. Masa madre de 72 horas y mozzarella di bufala importada.",
+    "category": "pizza",
+    "tags": ["Pizza Napolitana", "Horno de Lena", "Masa Madre", "Dine-in"],
+    "priceRange": 3,
+    "rating": 4.5,
+    "reviewCount": 678,
+    "distance": 2.8,
+    "isOpen": true,
+    "address": "Calle Berlin 290, Miraflores",
+    "phone": "+51 1 446-7890",
+    "imageUrl": "https://picsum.photos/seed/napolipizza/800/500",
+    "coverImageUrl": "https://picsum.photos/seed/napolipizza-cover/1200/600",
+    "schedule": [
+      {
+        "day": "monday",
+        "open": "00:00",
+        "close": "00:00",
+        "isOpen": false
+      },
+      {
+        "day": "tuesday",
+        "open": "12:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "12:00",
+        "close": "21:00",
+        "isOpen": true
+      }
+    ],
+    "tenantId": "mesa247-pe",
+    "country": "PE",
+    "currency": "PEN",
+    "timezone": "America/Lima",
+    "coordinates": {
+      "lat": -12.1145,
+      "lng": -77.029
+    },
+    "featured": false,
+    "deliveryTime": 35,
+    "minimumOrder": 30
+  },
+  {
+    "id": "rest-035",
+    "name": "Cafe Origen",
+    "slug": "cafe-origen",
+    "description": "Cafe de especialidad con granos de origen unico de Chanchamayo y Villa Rica. Metodos de extraccion artesanal y brunch los fines de semana.",
+    "category": "cafe",
+    "tags": ["Cafe Especialidad", "Brunch", "Postres", "Coworking"],
+    "priceRange": 2,
+    "rating": 4.4,
+    "reviewCount": 456,
+    "distance": 0.8,
+    "isOpen": true,
+    "address": "Av. Diagonal 230, Miraflores",
+    "phone": "+51 1 447-2345",
+    "imageUrl": "https://picsum.photos/seed/cafeorigen/800/500",
+    "coverImageUrl": "https://picsum.photos/seed/cafeorigen-cover/1200/600",
+    "schedule": [
+      {
+        "day": "monday",
+        "open": "07:00",
+        "close": "21:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "07:00",
+        "close": "21:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "07:00",
+        "close": "21:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "07:00",
+        "close": "21:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "07:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "08:00",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "08:00",
+        "close": "20:00",
+        "isOpen": true
+      }
+    ],
+    "tenantId": "mesa247-pe",
+    "country": "PE",
+    "currency": "PEN",
+    "timezone": "America/Lima",
+    "coordinates": {
+      "lat": -12.118,
+      "lng": -77.028
+    },
+    "featured": false,
+    "deliveryTime": 20,
+    "minimumOrder": 15
+  },
+  {
+    "id": "rest-036",
+    "name": "El Fogon Porteno",
+    "slug": "el-fogon-porteno",
+    "description": "Parrilla argentina con cortes premium importados. Bife de chorizo, entraña y vacio a las brasas. Vinos malbec seleccionados.",
+    "category": "steakhouse",
+    "tags": ["Parrilla", "Cortes Premium", "Vinos", "Dine-in"],
+    "priceRange": 4,
+    "rating": 4.7,
+    "reviewCount": 312,
+    "distance": 4.2,
+    "isOpen": true,
+    "address": "Av. Conquistadores 1050, San Isidro",
+    "phone": "+51 1 421-8901",
+    "imageUrl": "https://picsum.photos/seed/elfogon/800/500",
+    "coverImageUrl": "https://picsum.photos/seed/elfogon-cover/1200/600",
+    "schedule": [
+      {
+        "day": "monday",
+        "open": "12:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "12:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "12:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "12:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "12:00",
+        "close": "00:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "12:00",
+        "close": "00:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "12:00",
+        "close": "22:00",
+        "isOpen": true
+      }
+    ],
+    "tenantId": "mesa247-pe",
+    "country": "PE",
+    "currency": "PEN",
+    "timezone": "America/Lima",
+    "coordinates": {
+      "lat": -12.0985,
+      "lng": -77.036
+    },
+    "featured": true,
+    "deliveryTime": 45,
+    "minimumOrder": 60
+  },
+  {
+    "id": "rest-037",
+    "name": "Mar y Tierra",
+    "slug": "mar-y-tierra",
+    "description": "Especialistas en mariscos frescos y ceviches creativos. Pescados del dia traidos directamente del terminal pesquero.",
+    "category": "seafood",
+    "tags": ["Mariscos", "Ceviche", "Pescado Fresco", "Almuerzo"],
+    "priceRange": 3,
+    "rating": 4.5,
+    "reviewCount": 567,
+    "distance": 3.5,
+    "isOpen": false,
+    "address": "Calle Cantuarias 175, Miraflores",
+    "phone": "+51 1 445-1234",
+    "imageUrl": "https://picsum.photos/seed/martierra/800/500",
+    "coverImageUrl": "https://picsum.photos/seed/martierra-cover/1200/600",
+    "schedule": [
+      {
+        "day": "monday",
+        "open": "11:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "11:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "11:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "11:00",
+        "close": "17:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "11:00",
+        "close": "20:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "10:00",
+        "close": "20:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "00:00",
+        "close": "00:00",
+        "isOpen": false
+      }
+    ],
+    "tenantId": "mesa247-pe",
+    "country": "PE",
+    "currency": "PEN",
+    "timezone": "America/Lima",
+    "coordinates": {
+      "lat": -12.12,
+      "lng": -77.0305
+    },
+    "featured": false,
+    "deliveryTime": 30,
+    "minimumOrder": 40
+  },
+  {
+    "id": "rest-038",
+    "name": "Wok Express",
+    "slug": "wok-express",
+    "description": "Comida china rapida con wok de alta temperatura. Arroz chaufa, tallarin saltado y lomo saltado al estilo chifa peruano.",
+    "category": "chinese",
+    "tags": ["Chifa", "Wok", "Chaufa", "Delivery", "Rapido"],
+    "priceRange": 1,
+    "rating": 4.0,
+    "reviewCount": 1230,
+    "distance": 1.0,
+    "isOpen": true,
+    "address": "Av. Angamos 950, Surquillo",
+    "phone": "+51 1 242-5678",
+    "imageUrl": "https://picsum.photos/seed/wokexpress/800/500",
+    "coverImageUrl": "https://picsum.photos/seed/wokexpress-cover/1200/600",
+    "schedule": [
+      {
+        "day": "monday",
+        "open": "10:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "10:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "10:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "10:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "10:00",
+        "close": "00:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "10:00",
+        "close": "00:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "11:00",
+        "close": "22:00",
+        "isOpen": true
+      }
+    ],
+    "tenantId": "mesa247-pe",
+    "country": "PE",
+    "currency": "PEN",
+    "timezone": "America/Lima",
+    "coordinates": {
+      "lat": -12.111,
+      "lng": -77.022
+    },
+    "featured": false,
+    "deliveryTime": 20,
+    "minimumOrder": 15
+  },
+  {
+    "id": "rest-039",
+    "name": "Nobu Miami",
+    "slug": "nobu-miami",
+    "description": "Cocina japonesa-peruana de Nobu Matsuhisa. Sushi de clase mundial, ceviches fusion y platos signature en ambiente exclusivo.",
+    "category": "japanese",
+    "tags": ["Nikkei", "Sushi", "Fusion", "Premium", "Dine-in"],
+    "priceRange": 4,
+    "rating": 4.7,
+    "reviewCount": 1678,
+    "distance": 5.3,
+    "isOpen": true,
+    "address": "4525 Collins Ave, Miami Beach, FL 33140",
+    "phone": "+1 305 695-3232",
+    "imageUrl": "https://picsum.photos/seed/nobumia/800/500",
+    "coverImageUrl": "https://picsum.photos/seed/nobumia-cover/1200/600",
+    "schedule": [
+      {
+        "day": "monday",
+        "open": "18:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "tuesday",
+        "open": "18:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "18:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "18:00",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "18:00",
+        "close": "00:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "18:00",
+        "close": "00:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "18:00",
+        "close": "22:00",
+        "isOpen": true
+      }
+    ],
+    "tenantId": "mesa247-us",
+    "country": "US",
+    "currency": "USD",
+    "timezone": "America/New_York",
+    "coordinates": {
+      "lat": 25.8156,
+      "lng": -80.1209
+    },
+    "featured": false,
+    "deliveryTime": 50,
+    "minimumOrder": 75
+  },
+  {
+    "id": "rest-040",
+    "name": "Joe's Stone Crab",
+    "slug": "joes-stone-crab",
+    "description": "Institucion de Miami Beach desde 1913. Cangrejo de piedra fresco, key lime pie legendario y ambiente clasico americano.",
+    "category": "seafood",
+    "tags": ["Cangrejo", "Clasico", "Americano", "Historico", "Dine-in"],
+    "priceRange": 4,
+    "rating": 4.6,
+    "reviewCount": 4521,
+    "distance": 3.7,
+    "isOpen": true,
+    "address": "11 Washington Ave, Miami Beach, FL 33139",
+    "phone": "+1 305 673-0365",
+    "imageUrl": "https://picsum.photos/seed/joesstonecrab/800/500",
+    "coverImageUrl": "https://picsum.photos/seed/joesstonecrab-cover/1200/600",
+    "schedule": [
+      {
+        "day": "monday",
+        "open": "00:00",
+        "close": "00:00",
+        "isOpen": false
+      },
+      {
+        "day": "tuesday",
+        "open": "11:30",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "wednesday",
+        "open": "11:30",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "thursday",
+        "open": "11:30",
+        "close": "22:00",
+        "isOpen": true
+      },
+      {
+        "day": "friday",
+        "open": "11:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "saturday",
+        "open": "11:30",
+        "close": "23:00",
+        "isOpen": true
+      },
+      {
+        "day": "sunday",
+        "open": "11:30",
+        "close": "22:00",
+        "isOpen": true
+      }
+    ],
+    "tenantId": "mesa247-us",
+    "country": "US",
+    "currency": "USD",
+    "timezone": "America/New_York",
+    "coordinates": {
+      "lat": 25.7683,
+      "lng": -80.134
+    },
+    "featured": false,
+    "deliveryTime": 45,
+    "minimumOrder": 50
   }
 ]

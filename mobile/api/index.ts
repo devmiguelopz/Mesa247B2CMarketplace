@@ -1,4 +1,10 @@
-export { fetchRestaurants, fetchRestaurantById, getCategories, getAllTags } from './fake-api'
+export {
+  fetchRestaurants,
+  fetchRestaurantById,
+  getCategories,
+  getAllTags,
+  setForceError,
+} from './fake-api'
 export type {
   FakeApiParams,
   PaginatedResponse,

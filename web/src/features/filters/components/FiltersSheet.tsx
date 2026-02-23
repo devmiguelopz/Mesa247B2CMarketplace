@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useForm, Controller, useWatch } from 'react-hook-form'
+import { toast } from 'sonner'
 import {
   Sheet,
   SheetContent,
@@ -15,7 +16,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Slider } from '@/components/ui/slider'
 import { Separator } from '@/components/ui/separator'
 import { isFiltersSheetOpenAtom, activeFiltersAtom } from '@/lib/atoms'
-import { useTrackEvent } from '@/hooks'
+import { useTrackEvent, useTags } from '@/hooks'
 import { CATEGORY_LABELS, CATEGORY_EMOJIS, PRICE_RANGE_LABELS } from '@/types/restaurant.types'
 import type { RestaurantCategory, RestaurantFilters } from '@/types/restaurant.types'
 
@@ -34,7 +35,7 @@ const CATEGORIES: RestaurantCategory[] = [
   'mexican',
 ]
 
-const POPULAR_TAGS = [
+const FALLBACK_TAGS = [
   'ceviche',
   'sushi',
   'pizza',
@@ -88,6 +89,8 @@ export function FiltersSheet() {
   const [activeFilters, setActiveFilters] = useAtom(activeFiltersAtom)
   const activeCount = countActiveFilters(activeFilters)
   const trackEvent = useTrackEvent()
+  const { data: apiTags } = useTags()
+  const tags = apiTags ?? FALLBACK_TAGS
 
   const { setValue, handleSubmit, reset, control } = useForm<FiltersFormValues>({
     defaultValues: {
@@ -150,6 +153,13 @@ export function FiltersSheet() {
     }
 
     setActiveFilters(committed)
+
+    const filterCount = countActiveFilters(committed)
+    if (filterCount > 0) {
+      toast.success(
+        `${filterCount} filtro${filterCount > 1 ? 's' : ''} aplicado${filterCount > 1 ? 's' : ''}`
+      )
+    }
 
     data.category.forEach((value) =>
       trackEvent('FilterApplied', { filterType: 'category', filterValue: value })
@@ -264,7 +274,7 @@ export function FiltersSheet() {
             <div>
               <h4 className="mb-3 font-medium">Tags populares</h4>
               <div className="flex flex-wrap gap-2">
-                {POPULAR_TAGS.map((tag) => (
+                {tags.map((tag) => (
                   <Badge
                     key={tag}
                     variant={watchedTags.includes(tag) ? 'default' : 'outline'}

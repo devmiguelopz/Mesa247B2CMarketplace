@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useRestaurantDetail, useRestaurants, useTrackEvent, useTrackScreenView } from '@/hooks'
-import { ErrorState, RestaurantCard } from '@/components'
+import { ErrorState, RestaurantCard, ThemeToggle } from '@/components'
 import { CATEGORY_LABELS, CATEGORY_EMOJIS, PRICE_RANGE_LABELS } from '@/types/restaurant.types'
 import type { RestaurantCategory, DaySchedule } from '@/types/restaurant.types'
 
@@ -166,6 +166,9 @@ export function RestaurantDetailPage() {
           className="h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+        <div className="absolute right-4 top-4 z-10">
+          <ThemeToggle />
+        </div>
         <div className="absolute left-4 top-4">
           <Button variant="secondary" size="sm" onClick={() => navigate(-1)} className="gap-2">
             <svg

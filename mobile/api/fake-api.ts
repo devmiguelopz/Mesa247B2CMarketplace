@@ -5,11 +5,23 @@ import restaurantsData from './data/restaurants.json'
 
 const restaurants: Restaurant[] = restaurantsData as Restaurant[]
 
+let forceError = false
+
 const delay = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
 
 const getRandomLatency = (): number => Math.floor(Math.random() * 400) + 200
 
-const shouldSimulateError = (): boolean => Math.random() < 0.05
+const shouldSimulateError = (): boolean => {
+  if (forceError) {
+    forceError = false
+    return true
+  }
+  return Math.random() < 0.05
+}
+
+export function setForceError(value: boolean) {
+  forceError = value
+}
 
 const filterByQuery = (items: Restaurant[], query: string): Restaurant[] => {
   const lowerQuery = query.toLowerCase()
@@ -62,8 +74,16 @@ const sortItems = (items: Restaurant[], sort: SortCriteria): Restaurant[] => {
       return sorted.sort((a, b) => a.distance - b.distance)
     case 'price_asc':
       return sorted.sort((a, b) => a.priceRange - b.priceRange)
+    case 'price_desc':
+      return sorted.sort((a, b) => b.priceRange - a.priceRange)
     case 'name_asc':
       return sorted.sort((a, b) => a.name.localeCompare(b.name))
+    case 'newest':
+      return sorted.sort((a, b) => {
+        const numA = parseInt(a.id.replace('rest-', ''), 10)
+        const numB = parseInt(b.id.replace('rest-', ''), 10)
+        return numB - numA
+      })
     default:
       return sorted
   }
