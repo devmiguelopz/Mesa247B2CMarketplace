@@ -52,7 +52,8 @@ export const SearchBar = ({
       {localValue.length > 0 && (
         <Pressable style={styles.clearButton} onPress={handleClear}>
           <View style={styles.clearIcon}>
-            <View style={styles.clearX} />
+            <View style={[styles.clearBar, { transform: [{ rotate: '45deg' }] }]} />
+            <View style={[styles.clearBar, { position: 'absolute', transform: [{ rotate: '-45deg' }] }]} />
           </View>
         </Pressable>
       )}
@@ -106,10 +107,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  clearX: {
-    width: 8,
+  clearBar: {
+    width: 10,
     height: 2,
     backgroundColor: '#fff',
-    transform: [{ rotate: '45deg' }],
+    borderRadius: 1,
   },
 })

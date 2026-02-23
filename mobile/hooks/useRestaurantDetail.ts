@@ -12,8 +12,11 @@ export const useRestaurantDetail = (id: string) => {
     enabled: !!id,
   })
 
+  const trackedIdRef = useRef<string | null>(null)
+
   useEffect(() => {
-    if (query.data && id) {
+    if (query.data && id && trackedIdRef.current !== id) {
+      trackedIdRef.current = id
       analytics.track('RestaurantViewed', {
         restaurantId: id,
         restaurantName: query.data.name,

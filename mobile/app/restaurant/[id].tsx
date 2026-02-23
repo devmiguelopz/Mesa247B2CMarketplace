@@ -11,7 +11,7 @@ import { useLocalSearchParams, router } from 'expo-router'
 import { Image } from 'expo-image'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useRestaurantDetail } from '../../hooks/useRestaurantDetail'
-import { formatRating, formatDistance, formatPriceRange, formatReviewCount } from '../../lib/format'
+import { formatCurrency, formatRating, formatDistance, formatPriceRange, formatReviewCount } from '../../lib/format'
 import { analytics } from '../../tracking'
 
 export default function RestaurantDetailScreen() {
@@ -49,7 +49,8 @@ export default function RestaurantDetailScreen() {
     )
   }
 
-  const currencySymbol = restaurant.currency === 'PEN' ? 'S/' : restaurant.currency === 'COP' ? '$' : '$'
+  const COUNTRY_LOCALE_MAP: Record<string, string> = { PE: 'es-PE', CO: 'es-CO', MX: 'es-MX' }
+  const locale = COUNTRY_LOCALE_MAP[restaurant.country] ?? 'es-PE'
 
   return (
     <ScrollView
@@ -126,7 +127,14 @@ export default function RestaurantDetailScreen() {
             <View style={styles.infoDivider} />
             <View style={styles.infoRow}>
               <Text style={styles.infoLabel}>Moneda</Text>
-              <Text style={styles.infoValue}>{currencySymbol} ({restaurant.currency})</Text>
+              <Text style={styles.infoValue}>{restaurant.currency}</Text>
+            </View>
+            <View style={styles.infoDivider} />
+            <View style={styles.infoRow}>
+              <Text style={styles.infoLabel}>Precio aprox.</Text>
+              <Text style={styles.infoValue}>
+                {formatCurrency(restaurant.priceRange * 25, restaurant.currency, locale)}
+              </Text>
             </View>
             <View style={styles.infoDivider} />
             <View style={styles.infoRow}>

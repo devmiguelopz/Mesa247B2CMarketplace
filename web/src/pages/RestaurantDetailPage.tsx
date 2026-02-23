@@ -122,7 +122,8 @@ export function RestaurantDetailPage() {
     pageSize: 4,
   })
 
-  const similarRestaurants = similarData?.data.filter((r) => r.slug !== slug).slice(0, 3) || []
+  const similarRestaurants =
+    similarData?.pages[0]?.data.filter((r) => r.slug !== slug).slice(0, 3) ?? []
   const currentDay = getCurrentDay()
 
   useEffect(() => {

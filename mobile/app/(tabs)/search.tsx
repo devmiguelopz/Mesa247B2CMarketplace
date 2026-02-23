@@ -18,6 +18,9 @@ import { restaurantCardVariantAtom } from '../../experiments/atoms'
 import { analytics } from '../../tracking'
 import { Restaurant } from '../../types/restaurant.types'
 
+const ITEM_HEIGHT_COMPACT = 112
+const ITEM_HEIGHT_EXTENDED = 300
+
 export default function SearchScreen() {
   const insets = useSafeAreaInsets()
   const cardVariant = useAtomValue(restaurantCardVariantAtom)
@@ -53,6 +56,14 @@ export default function SearchScreen() {
   )
 
   const keyExtractor = useCallback((item: Restaurant) => item.id, [])
+
+  const getItemLayout = useCallback(
+    (_data: ArrayLike<Restaurant> | null | undefined, index: number) => {
+      const itemHeight = cardVariant === 'B' ? ITEM_HEIGHT_EXTENDED : ITEM_HEIGHT_COMPACT
+      return { length: itemHeight, offset: itemHeight * index, index }
+    },
+    [cardVariant]
+  )
 
   const renderFooter = () => {
     if (!isFetchingNextPage) return null
@@ -115,6 +126,7 @@ export default function SearchScreen() {
           data={restaurants}
           renderItem={renderItem}
           keyExtractor={keyExtractor}
+          getItemLayout={getItemLayout}
           contentContainerStyle={[
             styles.listContent,
             { paddingBottom: insets.bottom + 16 },

@@ -292,29 +292,24 @@ const keyExtractor = useCallback((item: Restaurant) => item.id, [])
 
 ### Carga de imagenes
 
-El componente `Image` de React Native no tiene cache por defecto. En produccion cada scroll recarga las imagenes.
+El componente `Image` de React Native no tiene cache por defecto: en produccion cada scroll recarga las imagenes desde la red.
 
-**Solucion actual:** `Image` con `resizeMode="cover"` y dimensiones fijas para evitar layout shifts.
-
-**En produccion:**
+**Solucion implementada:** `expo-image` con cache LRU en memoria y disco, transicion de fade y `contentFit="cover"`.
 
 ```typescript
-import FastImage from 'react-native-fast-image'
+import { Image } from 'expo-image'
 
-<FastImage
-  source={{
-    uri: restaurant.imageUrl,
-    priority: FastImage.priority.normal,
-    cache: FastImage.cacheControl.immutable,
-  }}
-  style={{ width: '100%', height: 200 }}
-  resizeMode={FastImage.resizeMode.cover}
+<Image
+  source={{ uri: restaurant.imageUrl }}
+  style={styles.cardImage}
+  contentFit="cover"
+  transition={200}
 />
 ```
 
-`react-native-fast-image` usa SDWebImage (iOS) y Glide (Android) bajo el capot: cache LRU en memoria y disco, decodificacion en background thread, y headers cache.
+`expo-image` usa SDWebImage (iOS) y Glide (Android) bajo el capot: cache en memoria y disco, decodificacion en background thread, y soporte al New Architecture de React Native. Es la opcion recomendada en el stack Expo y es compatible con Expo Go.
 
-**Alternativa con Expo:** `expo-image` con `cachePolicy="memory-disk"` es la opcion recomendada en el stack actual porque es compatible con Expo Go y el New Architecture.
+**En produccion:** agregar `cachePolicy="memory-disk"` y usar URLs de CDN con headers de cache correctos para maximo hit rate.
 
 ---
 

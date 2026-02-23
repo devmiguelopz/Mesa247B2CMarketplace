@@ -60,8 +60,8 @@ export default function HomeScreen() {
   })
 
   useEffect(() => {
-    analytics.screen('RestaurantList', { filters, sort, query: searchQuery })
-  }, [filters, sort, searchQuery])
+    analytics.screen('RestaurantList')
+  }, [])
 
   const handleLoadMore = useCallback(() => {
     if (hasNextPage && !isFetchingNextPage) {
