@@ -479,6 +479,198 @@ describe('useDebounce', () => {
 
 ---
 
+### 8. Handlers MSW para Fake API
+
+**Archivos:** `web/src/test/mocks/handlers.ts`, `web/src/test/mocks/restaurants.ts`
+
+**Que cubren:**
+- Mock de `fetchRestaurants` con paginacion y filtros
+- Mock de `fetchRestaurantBySlug` con restaurante existente y 404
+- Mock de `fetchFeaturedRestaurants`
+- Simulacion de error controlada
+
+**Datos de prueba** (`web/src/test/mocks/restaurants.ts`):
+
+```typescript
+import type { Restaurant } from '@/types/restaurant.types'
+
+export const mockRestaurants: Restaurant[] = [
+  {
+    id: 'test-001',
+    name: 'Sushi Sakura',
+    slug: 'sushi-sakura',
+    description: 'Sushi japones autentico',
+    category: 'japanese',
+    tags: ['sushi', 'japones', 'dine-in'],
+    priceRange: 3,
+    rating: 4.7,
+    reviewCount: 342,
+    distance: 1.2,
+    isOpen: true,
+    address: 'Calle Test 123',
+    phone: '+51 1 999-9999',
+    imageUrl: 'https://example.com/sushi.jpg',
+    coverImageUrl: 'https://example.com/sushi-cover.jpg',
+    schedule: [
+      { day: 'monday', open: '12:00', close: '22:00', isOpen: true },
+      { day: 'tuesday', open: '12:00', close: '22:00', isOpen: true },
+      { day: 'wednesday', open: '12:00', close: '22:00', isOpen: true },
+      { day: 'thursday', open: '12:00', close: '22:00', isOpen: true },
+      { day: 'friday', open: '12:00', close: '23:00', isOpen: true },
+      { day: 'saturday', open: '12:00', close: '23:00', isOpen: true },
+      { day: 'sunday', open: '12:00', close: '20:00', isOpen: true },
+    ],
+    tenantId: 'mesa247-pe',
+    country: 'PE',
+    currency: 'PEN',
+    timezone: 'America/Lima',
+    coordinates: { lat: -12.119, lng: -77.0298 },
+    featured: true,
+    deliveryTime: 35,
+    minimumOrder: 40,
+  },
+  {
+    id: 'test-002',
+    name: 'Taqueria El Rey',
+    slug: 'taqueria-el-rey',
+    description: 'Tacos mexicanos autenticos',
+    category: 'mexican',
+    tags: ['tacos', 'mexicano', 'delivery'],
+    priceRange: 1,
+    rating: 4.2,
+    reviewCount: 567,
+    distance: 3.5,
+    isOpen: false,
+    address: 'Av. Mexico 456',
+    phone: '+52 55 5555-5555',
+    imageUrl: 'https://example.com/tacos.jpg',
+    coverImageUrl: 'https://example.com/tacos-cover.jpg',
+    schedule: [
+      { day: 'monday', open: '10:00', close: '22:00', isOpen: true },
+      { day: 'tuesday', open: '10:00', close: '22:00', isOpen: true },
+      { day: 'wednesday', open: '10:00', close: '22:00', isOpen: true },
+      { day: 'thursday', open: '10:00', close: '22:00', isOpen: true },
+      { day: 'friday', open: '10:00', close: '23:00', isOpen: true },
+      { day: 'saturday', open: '10:00', close: '23:00', isOpen: true },
+      { day: 'sunday', open: '00:00', close: '00:00', isOpen: false },
+    ],
+    tenantId: 'mesa247-mx',
+    country: 'MX',
+    currency: 'MXN',
+    timezone: 'America/Mexico_City',
+    coordinates: { lat: 19.4326, lng: -99.1332 },
+    featured: false,
+    deliveryTime: 25,
+    minimumOrder: 150,
+  },
+]
+```
+
+**Handlers MSW** (`web/src/test/mocks/handlers.ts`):
+
+```typescript
+import { http, HttpResponse, delay } from 'msw'
+import { mockRestaurants } from './restaurants'
+import type { PaginatedResponse, Restaurant } from '@/api/types'
+
+let shouldError = false
+export const setMockError = (value: boolean) => { shouldError = value }
+
+export const handlers = [
+  http.get('/api/restaurants', async ({ request }) => {
+    await delay(50)
+
+    if (shouldError) {
+      shouldError = false
+      return HttpResponse.json(
+        { message: 'Internal Server Error' },
+        { status: 500 }
+      )
+    }
+
+    const url = new URL(request.url)
+    const q = url.searchParams.get('q') ?? ''
+    const page = Number(url.searchParams.get('page') ?? '1')
+    const pageSize = Number(url.searchParams.get('pageSize') ?? '12')
+    const category = url.searchParams.get('category')
+    const isOpen = url.searchParams.get('isOpen')
+
+    let filtered = [...mockRestaurants]
+
+    if (q) {
+      const lower = q.toLowerCase()
+      filtered = filtered.filter(
+        (r) =>
+          r.name.toLowerCase().includes(lower) ||
+          r.tags.some((t) => t.toLowerCase().includes(lower))
+      )
+    }
+
+    if (category) {
+      filtered = filtered.filter((r) => r.category === category)
+    }
+
+    if (isOpen === 'true') {
+      filtered = filtered.filter((r) => r.isOpen)
+    }
+
+    const total = filtered.length
+    const start = (page - 1) * pageSize
+    const data = filtered.slice(start, start + pageSize)
+
+    const response: PaginatedResponse<Restaurant> = {
+      data,
+      meta: {
+        page,
+        pageSize,
+        total,
+        totalPages: Math.ceil(total / pageSize),
+      },
+    }
+
+    return HttpResponse.json(response)
+  }),
+
+  http.get('/api/restaurants/:slug', async ({ params }) => {
+    await delay(50)
+    const { slug } = params
+    const restaurant = mockRestaurants.find((r) => r.slug === slug)
+
+    if (!restaurant) {
+      return HttpResponse.json(
+        { message: 'Restaurant not found' },
+        { status: 404 }
+      )
+    }
+
+    return HttpResponse.json(restaurant)
+  }),
+
+  http.get('/api/restaurants/featured', async () => {
+    await delay(50)
+    const featured = mockRestaurants.filter((r) => r.featured)
+    return HttpResponse.json({ data: featured })
+  }),
+]
+```
+
+**Setup MSW** (`web/src/test/setup.ts`):
+
+```typescript
+import '@testing-library/jest-dom/vitest'
+import { beforeAll, afterEach, afterAll } from 'vitest'
+import { setupServer } from 'msw/node'
+import { handlers } from './mocks/handlers'
+
+export const server = setupServer(...handlers)
+
+beforeAll(() => server.listen({ onUnhandledRequest: 'error' }))
+afterEach(() => server.resetHandlers())
+afterAll(() => server.close())
+```
+
+---
+
 ## Estructura de Tests
 
 ```

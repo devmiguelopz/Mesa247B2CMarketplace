@@ -8,7 +8,7 @@ Este documento registra el uso de herramientas de IA durante el desarrollo del p
 
 **Claude Code** - Modelos: claude-sonnet-4-5, claude-opus-4-5
 
-**Fecha de desarrollo:** Febrero 2025
+**Fecha de desarrollo:** Febrero 2026
 
 ---
 

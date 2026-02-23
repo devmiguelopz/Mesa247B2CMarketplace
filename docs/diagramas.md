@@ -395,6 +395,51 @@ flowchart LR
 
 ---
 
+## 6. Estructura de Routing - Web y Mobile
+
+Este diagrama muestra la estructura de rutas de ambas aplicaciones y como se mapean a las pantallas.
+
+```mermaid
+flowchart TB
+    subgraph WebRouting["Web — React Router v7"]
+        direction TB
+        WR["BrowserRouter"]
+        WR --> WRL["/ → RestaurantListPage"]
+        WR --> WRD["/restaurant/:slug → RestaurantDetailPage"]
+        WR --> WRN["* → NotFoundPage"]
+    end
+
+    subgraph MobileRouting["Mobile — Expo Router v4 (file-based)"]
+        direction TB
+        MR["app/_layout.tsx\nSafeAreaProvider + QueryProvider\n+ JotaiProvider + ErrorBoundary"]
+        MR --> MT["app/(tabs)/_layout.tsx\nBottom Tabs"]
+        MT --> MTI["(tabs)/index.tsx\nHomeScreen — FlatList"]
+        MT --> MTS["(tabs)/search.tsx\nSearchScreen — Debounce"]
+        MR --> MRD["app/restaurant/[id].tsx\nDetailScreen — expo-image"]
+    end
+
+    style WRL fill:#bbdefb
+    style WRD fill:#bbdefb
+    style WRN fill:#ffcdd2
+    style MTI fill:#c8e6c9
+    style MTS fill:#c8e6c9
+    style MRD fill:#c8e6c9
+```
+
+### Comparativa de routing
+
+| Aspecto | Web (React Router v7) | Mobile (Expo Router v4) |
+|---------|----------------------|------------------------|
+| Tipo | Declarativo con JSX | File-based (convencion de carpetas) |
+| Params | `:slug` via `useParams()` | `[id]` via `useLocalSearchParams()` |
+| Navigation | `<Link to>`, `useNavigate()` | `<Link href>`, `router.push()` |
+| Tabs | No aplica | `(tabs)/` con `_layout.tsx` |
+| Modals | `<Sheet>` de shadcn/ui | Modal nativo con `presentation: 'modal'` |
+| Not Found | Catch-all `*` route | `+not-found.tsx` |
+| URL State | `useSearchParams()` | `useLocalSearchParams()` |
+
+---
+
 ## Navegacion rapida
 
 | Diagrama | Descripcion |
@@ -404,3 +449,4 @@ flowchart LR
 | [Feature Flags](#3-feature-flags--ab-testing-flow) | Experimentos A/B con persistencia local |
 | [Arquitectura](#4-arquitectura-de-capas---web-y-mobile) | Capas del proyecto web y mobile |
 | [Busqueda](#5-busqueda-con-debounce) | Flujo de busqueda con debounce 400ms |
+| [Routing](#6-estructura-de-routing---web-y-mobile) | Estructura de rutas web y mobile |
