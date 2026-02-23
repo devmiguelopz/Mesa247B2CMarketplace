@@ -17,9 +17,7 @@
       },
       "package": "pe.mesa247.app"
     },
-    "plugins": [
-      "expo-router"
-    ],
+    "plugins": ["expo-router", "expo-asset"],
     "experiments": {
       "typedRoutes": true
     }

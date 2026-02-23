@@ -153,9 +153,7 @@ export default function HomeScreen() {
         <Pressable style={styles.sortButton} onPress={() => setIsSortPickerOpen(true)}>
           <Text style={styles.sortButtonText}>Ordenar</Text>
         </Pressable>
-        {totalCount > 0 && (
-          <Text style={styles.resultCount}>{totalCount} resultados</Text>
-        )}
+        {totalCount > 0 && <Text style={styles.resultCount}>{totalCount} resultados</Text>}
       </View>
 
       {isLoading ? (
@@ -166,10 +164,7 @@ export default function HomeScreen() {
           renderItem={renderItem}
           keyExtractor={keyExtractor}
           getItemLayout={getItemLayout}
-          contentContainerStyle={[
-            styles.listContent,
-            { paddingBottom: insets.bottom + 16 },
-          ]}
+          contentContainerStyle={[styles.listContent, { paddingBottom: insets.bottom + 16 }]}
           contentInsetAdjustmentBehavior="automatic"
           showsVerticalScrollIndicator={false}
           onEndReached={handleLoadMore}

@@ -4,139 +4,212 @@ Este documento registra el estado actual del proyecto Mesa247 B2C Marketplace: q
 
 ---
 
-## Que se implemento
+## Implementado (todo esto esta hecho y funcional)
 
-### Infraestructura
+### Web
 
-- [x] **Monorepo estructurado** — Directorios `/web` y `/mobile` independientes con estructura feature-based
-- [x] **Configuracion Vite + React 19** — Build tool, HMR, path aliases
-- [x] **Configuracion Expo SDK 52** — Expo Router, configuracion de TypeScript
-- [x] **TypeScript strict** — `strict: true`, sin `any`, sin `unknown`
-- [x] **ESLint + Prettier** — Reglas consistentes en web y mobile
-- [x] **Path aliases** — `@/` apuntando a `src/` en web
+#### Fake API (`web/src/api/`)
 
-### Fake API
+- [x] `fake-api.ts` con 4 funciones: `fetchRestaurants()`, `fetchRestaurantBySlug()`, `fetchFeaturedRestaurants()`, `fetchAllTags()`
+- [x] `setForceError()` para forzar errores en testing
+- [x] Latencia simulada 200-600ms aleatorio
+- [x] Simulacion de errores 5% probabilidad
+- [x] Filtrado por: `q` (busqueda), `category`, `priceRange`, `minRating`, `tags`, `isOpen`
+- [x] Sorting por: `rating_desc`, `distance_asc`, `price_asc`, `price_desc`, `name_asc`, `newest`
+- [x] Paginacion con `page` y `pageSize`
+- [x] `types.ts` con interfaces: `FakeApiParams`, `PaginatedMeta`, `PaginatedResponse<T>`, `RestaurantListResponse`, `RestaurantDetailResponse`
+- [x] `data/restaurants.json` con ~50 restaurantes variados
 
-- [x] **Fake API completa** (`api/fake-api.ts`) — Simula REST API
-  - [x] Paginacion (`page`, `pageSize`)
-  - [x] Busqueda (`q`) con matching en nombre, descripcion, tags
-  - [x] Filtros (`category`, `priceRange`, `isOpen`, `rating`)
-  - [x] Sorting (`sort`: rating, distance, relevance)
-  - [x] Latencia simulada (200-600ms aleatorio)
-  - [x] Simulacion de errores (5% probabilidad o flag manual)
-- [x] **Datos ficticios** (`api/data/restaurants.json`) — 50+ restaurantes con datos variados
-- [x] **Tipos estrictos** (`api/types.ts`) — Interfaces para requests y responses
+#### Features (`web/src/features/`)
 
-### Web App
+- [x] `restaurants/hooks/useRestaurants.ts` - `useInfiniteQuery` con paginacion infinita
+- [x] `restaurants/hooks/useRestaurantDetail.ts` - `useQuery` by slug, trackea `RestaurantViewed`
+- [x] `restaurants/hooks/usePrefetchRestaurant.ts` - prefetch para optimizar navegacion en hover
+- [x] `restaurants/components/RestaurantCard.tsx` - memoizado con `React.memo`, variantes A/B via `useExperiment`, trackea `RestaurantCardClicked`
+- [x] `restaurants/components/RestaurantCardSkeleton.tsx` - skeleton loading
+- [x] `search/components/SearchBar.tsx` - debounce con `useDebounce`
+- [x] `filters/components/FiltersSheet.tsx` - categoria, precio, rating, tags, abierto ahora (shadcn Sheet)
+- [x] `filters/components/SortSelector.tsx` - 5 criterios de ordenamiento
 
-- [x] **Listado de restaurantes** — Pagina principal con cards
-- [x] **Busqueda con debounce** — 300ms delay, actualiza URL
-- [x] **Panel de filtros** — Categoria, precio, abierto ahora, rating
-- [x] **Sorting** — Por rating, distancia, relevancia
-- [x] **Paginacion** — Con `keepPreviousData` para transiciones suaves
-- [x] **Detalle de restaurante** — Informacion completa, horario, mapa placeholder
-- [x] **URL state** — Filtros y busqueda reflejados en search params
-- [x] **Error handling** — Estados de error con retry
-- [x] **Loading states** — Skeletons y spinners apropiados
+#### Paginas (`web/src/pages/`)
 
-### Mobile App
+- [x] `RestaurantListPage.tsx` - infinite scroll, URL state sync con `useSearchParams`, tracking de pagina
+- [x] `RestaurantDetailPage.tsx` - con `Intl.NumberFormat` para moneda, `Intl.DateTimeFormat` para horario con timezone
+- [x] `NotFoundPage.tsx` - pagina 404
 
-- [x] **Listado de restaurantes** — FlatList optimizado con `keyExtractor`, `getItemLayout`
-- [x] **Detalle de restaurante** — Modal o pantalla push
-- [x] **Bottom sheet de filtros** — Implementado con gestos nativos
-- [x] **Busqueda con debounce** — Consistente con web
-- [x] **Pull to refresh** — Integrado con TanStack Query
-- [x] **Tabs de navegacion** — Expo Router tabs
+#### Hooks compartidos (`web/src/hooks/`)
 
-### Tracking / Analytics
+- [x] `useDebounce.ts` - debounce generico
+- [x] `useTrackEvent.ts` - hook para tracking de eventos
+- [x] `useTrackScreenView.ts` - hook para tracking de pantallas
 
-- [x] **Analytics facade** (`tracking/`) — Interfaz `AnalyticsProvider`
-- [x] **ConsoleProvider** — Implementacion de desarrollo
-- [x] **Eventos definidos:**
-  - [x] `SearchPerformed` — `{ query, resultsCount }`
-  - [x] `FilterApplied` — `{ filterType, filterValue }`
-  - [x] `RestaurantViewed` — `{ restaurantId, restaurantName }`
-  - [x] `ExperimentExposed` — `{ experimentId, variant }`
-- [x] **Tracking hooks** — `useTrackScreenView`, `useTrackEvent`
+#### Lib (`web/src/lib/`)
 
-### Feature Flags / Experimentos
+- [x] `query-keys.ts` - factory: `restaurantKeys.all`, `.lists()`, `.list(params)`, `.details()`, `.detail(slug)`, `.featured()`, `.tags()`
+- [x] `query-client.ts` - `staleTime: 5min`, `gcTime: 30min`, `refetchOnWindowFocus: false`
+- [x] `atoms.ts` - `searchQueryAtom`, `activeFiltersAtom`, `activeSortAtom`, `isFiltersSheetOpenAtom`
+- [x] `utils.ts` - `cn()` para clsx/tailwind merge
 
-- [x] **FeatureFlagService** (`experiments/`) — Asignacion y persistencia
-- [x] **Persistencia** — localStorage (web) / AsyncStorage (mobile)
-- [x] **Consistencia de variantes** — Una vez asignada, no cambia
-- [x] **Experimento concreto** — `restaurant_card_layout` (compact vs detailed)
-- [x] **Tracking de exposicion** — Se trackea cuando el usuario ve la variante
+#### Tipos (`web/src/types/`)
 
-### Observabilidad
+- [x] `Restaurant`, `DaySchedule`, `RestaurantCategory` (12 tipos)
+- [x] `SortCriteria`, `RestaurantFilters`
+- [x] Constantes: `CATEGORY_LABELS`, `CATEGORY_EMOJIS`, `PRICE_RANGE_LABELS`, `SORT_OPTIONS`
 
-- [x] **Interfaces definidas** (`observability/`):
-  - [x] `Logger` — info, warn, error
-  - [x] `Metrics` — timing, increment
-  - [x] `ErrorReporter` — captureException, captureMessage
-- [x] **Implementaciones console** — Para desarrollo
-- [x] **Error Boundaries** — En root y features principales
-- [x] **Preparado para Sentry** (web) — Interfaces compatibles
-- [x] **Preparado para Crashlytics** (mobile) — Interfaces compatibles
+#### Tracking (`web/src/tracking/`)
 
-### Documentacion
+- [x] `analytics.ts` - facade: `track()`, `identify()`, `screen()`, `setAnalyticsProvider()`
+- [x] `types.ts` - `AnalyticsProvider` interface, `TrackEventName` union type
+- [x] `providers/console.provider.ts` - `ConsoleProvider` para desarrollo
+- [x] Eventos: `SearchPerformed`, `FilterApplied`, `SortChanged`, `RestaurantCardClicked`, `LoadMoreClicked`, `RestaurantViewed`, `ExperimentExposed`, `PageViewed`
 
-- [x] **ADR-001** — Estructura del proyecto y capas
-- [x] **ADR-002** — Server state + caching + estado global
-- [x] **ADR-003** — Observabilidad + tracking + feature flags
-- [x] **Diagramas Mermaid** — Data flow, tracking, arquitectura, feature flags
-- [x] **Testing plan** — Niveles, herramientas, casos criticos
-- [x] **README completo** — Setup, arquitectura, decisiones
+#### Experiments (`web/src/experiments/`)
+
+- [x] `experiment-service.ts` - `getVariant()`, `clearExperiments()` con localStorage
+- [x] `experiments.config.ts` - `RESTAURANT_CARD_EXPERIMENT` (A/B), `EXPERIMENTS[]`, `DEFAULT_FEATURE_FLAGS`
+- [x] `types.ts` - `ExperimentName`, `ExperimentVariant`, `ExperimentAssignment`, `ExperimentConfig`
+- [x] `hooks/useExperiment.ts` - hook para obtener variante
+
+#### Observabilidad (`web/src/observability/`)
+
+- [x] `logger.ts` - `Logger` interface + console implementation
+- [x] `metrics.ts` - `Metrics` interface + console implementation
+- [x] `error-reporter.ts` - `ErrorReporter` interface + console implementation (preparado para Sentry)
+- [x] `error-boundary.tsx` - React Error Boundary con `errorReporter`
+
+#### Componentes (`web/src/components/`)
+
+- [x] shadcn/ui instalados: `badge`, `button`, `card`, `checkbox`, `dialog`, `input`, `select`, `slider`, `sheet`, `popover`, `separator`, `skeleton`, `sonner`
+- [x] `EmptyState.tsx` - estado vacio generico
+- [x] `ErrorState.tsx` - estado de error con retry
+
+#### Stack
+
+- [x] React 19, TanStack Query 5.90.21, React Router v7, Jotai 2.18.0, React Hook Form 7.71.2
+- [x] Tailwind CSS v4, Motion 12.34.3, Sonner 2.0.7
 
 ---
 
-## Que quedo pendiente (limitaciones de tiempo)
+### Mobile
+
+#### App (Expo Router file-based) (`mobile/app/`)
+
+- [x] `_layout.tsx` - `SafeAreaProvider`, `QueryClientProvider`, `JotaiProvider`, `ErrorBoundary`, `AppInitializer`
+  - [x] Init experiments con `initExperiments()`
+  - [x] Feature flags con `getFeatureFlags()` -> atom
+  - [x] `analytics.identify()` al iniciar
+  - [x] Trackea `AppOpened` con timestamp
+  - [x] Header styling: `headerBackTitle: 'Volver'`, `headerTintColor: '#FF6B35'`
+- [x] `(tabs)/_layout.tsx` - 2 tabs: "Inicio" + "Buscar", color activo `#FF6B35`
+- [x] `(tabs)/index.tsx` - HomeScreen
+  - [x] `FlatList` con `windowSize=10`, `maxToRenderPerBatch=10`, `removeClippedSubviews`, `getItemLayout()`
+  - [x] Integra `SearchBar`, `FilterSheet`, `SortPicker`, `RestaurantCard` A/B
+  - [x] Trackea `PageChanged` en load more
+- [x] `(tabs)/search.tsx` - SearchScreen
+  - [x] Debounce 400ms
+  - [x] Empty states diferenciados (sin busqueda vs sin resultados)
+  - [x] Trackea `SearchScreen`
+- [x] `restaurant/[id].tsx` - DetailScreen
+  - [x] Hero con `expo-image`
+  - [x] Secciones: nombre, badge abierto/cerrado, rating, categoria, precio, distancia, descripcion, tags
+  - [x] Info card: direccion, telefono, pais, moneda con `Intl.NumberFormat`
+  - [x] Horario con `Intl.DateTimeFormat`
+  - [x] Coordenadas
+  - [x] Trackea `RestaurantDetail`
+
+#### Componentes (`mobile/components/`)
+
+- [x] `SearchBar.tsx` - TextInput nativo, debounce interno, boton clear, icono search, color `#f5f5f5`
+- [x] `RestaurantCard.tsx` - memoizado con `React.memo`, variante A (compacta 112px) / B (extendida 300px), `Link` a `/restaurant/${id}`
+- [x] `FilterSheet.tsx` - Modal: categoria (single), priceRange (picker), minRating (slider), tags (multi-select). Apply/Clear
+- [x] `SortPicker.tsx` - Modal: `rating_desc`, `distance_asc`, `price_asc`, `price_desc`, `name_asc`
+- [x] `LoadingCard.tsx` - Skeleton 2 variantes (compact/extended)
+- [x] `EmptyState.tsx` - props: `title`, `message`
+- [x] `ErrorBoundary.tsx`
+
+#### Hooks (`mobile/hooks/`)
+
+- [x] `useRestaurants.ts` - `useInfiniteQuery`, retorna `restaurants`, `totalCount`, `isLoading`, `isFetching`, `isFetchingNextPage`, `hasNextPage`, `fetchNextPage`, `refetch`, `error`, `isError`. Trackea `SearchPerformed`
+- [x] `useRestaurantDetail.ts` - `useQuery` by id, `staleTime: 10min`. Trackea `RestaurantViewed` con `restaurantId`, `name`, `category`
+- [x] `useDebounce.ts` - generico `useDebounce<T>(value, delay)`
+- [x] `useFilters.ts` - `filters`, `sort`, `searchQuery`, `activeFiltersCount`. Acciones: `applyFilters()`, `applySort()`, `clearFilters()`, `setSearchQuery()`. Usa Jotai atoms
+
+#### Atoms (`mobile/atoms/`)
+
+- [x] `isFilterSheetOpenAtom`
+- [x] `featureFlagsAtom` (en experiments)
+- [x] `restaurantCardVariantAtom` ('A' | 'B')
+
+#### Lib (`mobile/lib/`)
+
+- [x] `query-client.ts` - configuracion QueryClient
+- [x] `query-keys.ts` - `restaurantKeys.all`, `.list(params)`, `.detail(id)`
+- [x] `format.ts` - `formatCurrency` (Intl.NumberFormat), `formatRating()`, `formatDistance()`, `formatPriceRange()`, `formatReviewCount()`
+
+#### Tracking (`mobile/tracking/`)
+
+- [x] Analytics facade identico a web
+- [x] `ConsoleProvider`
+
+#### Experiments (`mobile/experiments/`)
+
+- [x] AsyncStorage persistencia
+- [x] `initExperiments()` en `_layout.tsx`
+- [x] `getVariant()`, `getFeatureFlags()`
+- [x] Atoms: `featureFlagsAtom`, `restaurantCardVariantAtom`
+
+#### Observabilidad (`mobile/observability/`)
+
+- [x] `ConsoleLogger`, `ConsoleMetrics`, `ConsoleErrorReporter` como singletons
+- [x] Exports: `logger`, `metrics`, `errorReporter`
+
+#### Stack
+
+- [x] Expo SDK 52, React Native 0.76.5, Expo Router v4
+- [x] TanStack Query 5.62.7, Jotai 2.10.3, React Hook Form 7.54.2
+- [x] AsyncStorage 2.1.0, Expo Image
+
+---
+
+## Pendiente (no implementado, limitaciones de tiempo)
 
 ### Testing
 
-- [ ] **Tests unitarios** — Solo plan documentado, no implementados
-- [ ] **Tests de integracion** — Solo plan documentado
-- [ ] **Tests E2E** — Solo plan documentado
-- [ ] **Configuracion Vitest** — Solo archivo ejemplo
-- [ ] **Configuracion Playwright** — No configurado
-- [ ] **Configuracion Detox** — No configurado
-
-**Justificacion:** El scope priorizo la arquitectura funcional y documentacion. Los tests estan disenados en el plan pero no implementados. El tiempo requerido seria ~16-24 horas adicionales.
+- [ ] Tests unitarios (Vitest web / Jest mobile) - solo el plan documentado en `testing-plan.md`
+- [ ] Tests de integracion (Testing Library) - solo ejemplos en documentacion
+- [ ] Tests E2E (Playwright web / Detox mobile) - no configurado
+- [ ] Configuracion `vitest.config.ts` - no existe
+- [ ] Configuracion `playwright.config.ts` - no existe
+- [ ] Configuracion Jest mobile - existe basica de Expo
 
 ### Integraciones reales
 
-- [ ] **Sentry conectado** — Interfaces listas, SDK no instalado
-- [ ] **Crashlytics conectado** — Interfaces listas, SDK no instalado
-- [ ] **Plataforma de feature flags** — Sistema local funciona, no LaunchDarkly/Statsig
-- [ ] **Analytics real** — ConsoleProvider funcional, no Segment/Amplitude
+- [ ] Sentry web (`@sentry/react`) - solo interfaz `ErrorReporter` preparada
+- [ ] Crashlytics mobile (`@react-native-firebase/crashlytics`) - solo interfaz preparada
+- [ ] Plataforma de feature flags (LaunchDarkly/Statsig) - solo sistema local con storage
+- [ ] Analytics real (Segment/Amplitude) - solo `ConsoleProvider`
 
-**Justificacion:** Conectar servicios reales requiere cuentas, API keys, configuracion de source maps (Sentry), y tiempo de validacion. Las interfaces estan disenadas para que la integracion sea directa.
+### i18n
+
+- [ ] i18n completo con react-i18next - solo formatters `Intl` implementados
+- [ ] Archivos de traduccion en namespaces - estructura disenada pero no creada
+- [ ] Cambio de idioma en runtime
 
 ### Performance avanzada
 
-- [ ] **Virtualizacion en web** — Listas largas sin react-window/react-virtuoso
-- [ ] **FlashList mobile** — Usando FlatList estandar
-- [ ] **Image caching** — Sin expo-image ni react-native-fast-image
-- [ ] **Bundle analysis** — Sin rollup-plugin-visualizer configurado
+- [ ] Virtualizacion web (TanStack Virtual / react-virtuoso) - HTML nativo
+- [ ] FlashList mobile (`@shopify/flash-list`) - usando FlatList estandar
+- [ ] Image caching avanzado - expo-image soporta pero no configurado explicitamente
+- [ ] Bundle analysis - sin `rollup-plugin-visualizer`
 
-**Justificacion:** Para 50-100 restaurantes, FlatList y listas normales funcionan bien. La optimizacion se justificaria con miles de items.
+### Funcionalidades adicionales
 
-### i18n completo
-
-- [ ] **i18next configurado** — Solo estructura disenada
-- [ ] **Archivos de traduccion** — No creados
-- [ ] **Hook useTranslation** — No implementado
-- [ ] **Cambio de idioma runtime** — No implementado
-
-**Justificacion:** El proyecto es solo para Peru actualmente. i18n se agregaria cuando haya expansion a otros paises.
-
-### Accesibilidad
-
-- [ ] **Auditoria axe-core** — No ejecutada
-- [ ] **Labels ARIA completos** — Parcial
-- [ ] **Testing con screen readers** — No realizado
-- [ ] **Keyboard navigation** — Basica, no completa
-
-**Justificacion:** La accesibilidad base esta presente (semantica HTML, roles basicos), pero una auditoria completa WCAG 2.2 AA requiere revision dedicada.
+- [ ] Offline support mobile (NetInfo + persistQueryClient)
+- [ ] Deep linking configurado
+- [ ] Push notifications
+- [ ] Dark mode completo
+- [ ] PWA (service worker, manifest)
+- [ ] CI/CD pipeline (GitHub Actions configurado)
 
 ---
 
@@ -144,48 +217,35 @@ Este documento registra el estado actual del proyecto Mesa247 B2C Marketplace: q
 
 ### Prioridad Alta (antes de lanzar)
 
-| Tarea | Esfuerzo | Descripcion |
-|-------|----------|-------------|
-| **Conectar API real** | 8-16h | Reemplazar Fake API con endpoints reales, ajustar tipos |
-| **Integrar Sentry** | 4h | Instalar SDK, configurar source maps, conectar ErrorReporter |
-| **Integrar Crashlytics** | 4h | Instalar @react-native-firebase/crashlytics, conectar |
-| **Tests criticos** | 16h | Implementar tests del plan: paginacion, filtros, cache |
-| **CI/CD pipeline** | 8h | GitHub Actions: typecheck, lint, test, build, deploy |
-| **Revision de seguridad** | 4h | Validar inputs, sanitizar datos, headers de seguridad |
+| Tarea | Esfuerzo | Que hacer |
+|-------|----------|-----------|
+| **Conectar API real** | 8-16h | Reemplazar `fake-api.ts` con llamadas reales. Solo cambiar `fetchRestaurants()` etc. Los hooks y componentes no cambian. |
+| **Integrar Sentry** | 4h | `npm i @sentry/react @sentry/vite-plugin`. Crear `SentryErrorReporter` que implemente la interfaz existente. |
+| **Integrar Crashlytics** | 4h | `npm i @react-native-firebase/crashlytics`. Crear `CrashlyticsErrorReporter`. |
+| **Tests criticos** | 16h | Implementar tests del `testing-plan.md`: `useRestaurants`, `experiment-service`, `useDebounce`, `ErrorBoundary`. |
+| **CI/CD pipeline** | 8h | GitHub Actions: `typecheck` -> `lint` -> `test` -> `build` -> deploy Vercel/Expo EAS. |
+| **Revision de seguridad** | 4h | Validar inputs, sanitizar datos, headers de seguridad, HTTPS. |
 
 ### Prioridad Media (primer mes)
 
-| Tarea | Esfuerzo | Descripcion |
-|-------|----------|-------------|
-| **Analytics real** | 4h | Conectar Segment o Amplitude |
-| **Feature flags externos** | 8h | Migrar a LaunchDarkly o Statsig |
-| **Image optimization** | 4h | CDN con transformaciones, lazy loading, blur placeholders |
-| **E2E tests** | 8h | Playwright para flujos criticos |
-| **Monitoring APM** | 4h | DataDog o NewRelic para metricas de performance |
+| Tarea | Esfuerzo | Que hacer |
+|-------|----------|-----------|
+| **Analytics real** | 4h | Instalar Segment SDK. Crear `SegmentProvider`. Llamar `setAnalyticsProvider()`. |
+| **Feature flags externos** | 8h | Instalar LaunchDarkly/Statsig SDK. Reemplazar `getVariant()` con SDK. |
+| **Image optimization** | 4h | CDN con transformaciones (Cloudinary, imgix). Headers de cache. |
+| **E2E tests** | 8h | Playwright para web: busqueda, filtros, detalle. |
+| **Monitoring APM** | 4h | DataDog o NewRelic para metricas de performance. |
 
 ### Prioridad Baja (backlog)
 
-| Tarea | Esfuerzo | Descripcion |
-|-------|----------|-------------|
-| **i18n completo** | 16h | Cuando haya expansion a otros paises |
-| **Offline support mobile** | 16h | Persistencia local, sync, conflict resolution |
-| **PWA web** | 8h | Service worker, manifest, offline |
-| **Virtualizacion web** | 4h | react-virtuoso para listas muy largas |
-| **FlashList mobile** | 2h | Reemplazar FlatList por FlashList |
-| **Dark mode** | 8h | Tema oscuro completo en ambas apps |
-
----
-
-## Metricas de exito
-
-| Metrica | Objetivo | Como medir |
-|---------|----------|------------|
-| **Tiempo de carga inicial (web)** | < 2s en 3G rapido | Lighthouse, WebPageTest |
-| **Time to Interactive (web)** | < 3s | Lighthouse |
-| **Crash-free rate (mobile)** | > 99.5% | Crashlytics |
-| **API latency P95** | < 500ms | DataDog, NewRelic |
-| **Test coverage** | > 70% lineas | Vitest/Jest coverage |
-| **Lighthouse score** | > 90 performance | Lighthouse CI |
+| Tarea | Esfuerzo | Que hacer |
+|-------|----------|-----------|
+| **i18n completo** | 16h | react-i18next, archivos de traduccion, cambio de idioma. |
+| **Offline support mobile** | 16h | NetInfo, persistQueryClient con AsyncStorage, UI de sync. |
+| **PWA web** | 8h | Service worker, manifest, instalacion. |
+| **FlashList mobile** | 2h | `npm i @shopify/flash-list`. Reemplazar FlatList. |
+| **Virtualizacion web** | 4h | TanStack Virtual o react-virtuoso para listas largas. |
+| **Dark mode** | 8h | CSS variables, toggle, persistencia de preferencia. |
 
 ---
 
@@ -193,10 +253,40 @@ Este documento registra el estado actual del proyecto Mesa247 B2C Marketplace: q
 
 Para quien continue el proyecto:
 
-1. **Leer ADRs primero** — Contexto de todas las decisiones arquitectonicas
-2. **Revisar diagramas.md** — Entender el flujo de datos visualmente
-3. **Fake API es el punto de entrada** — Todo pasa por `api/fake-api.ts`
-4. **TanStack Query es central** — Cache, refetching, estados, todo ahi
-5. **Feature flags son locales** — localStorage web, AsyncStorage mobile
-6. **Tracking es console.log** — Solo sustituir el provider para produccion
-7. **Los tests estan disenados pero no implementados** — Usar `testing-plan.md` como guia
+1. **Leer ADRs primero** (`docs/adr/`) - Contexto de todas las decisiones arquitectonicas
+2. **Revisar diagramas.md** - Entender el flujo de datos visualmente con Mermaid
+3. **Fake API es el punto de entrada** - Todo pasa por `api/fake-api.ts`. Cambiar esos 4 funciones para conectar API real.
+4. **TanStack Query es central** - Cache, refetching, estados, infinite scroll. No reinventar.
+5. **Feature flags son locales** - localStorage web, AsyncStorage mobile. Facil migrar a LaunchDarkly.
+6. **Tracking es console.log** - Solo sustituir el provider con `setAnalyticsProvider(segmentProvider)`.
+7. **Los tests estan disenados pero no implementados** - Usar `testing-plan.md` como guia.
+8. **Observabilidad es interfaces** - `Logger`, `Metrics`, `ErrorReporter` ya definidas. Solo crear implementaciones reales.
+
+---
+
+## Versiones de dependencias principales
+
+### Web
+
+| Dependencia | Version |
+|-------------|---------|
+| React | 19.x |
+| TanStack Query | 5.90.21 |
+| React Router | 7.x |
+| Jotai | 2.18.0 |
+| React Hook Form | 7.71.2 |
+| Tailwind CSS | 4.x |
+| Motion | 12.34.3 |
+
+### Mobile
+
+| Dependencia | Version |
+|-------------|---------|
+| Expo SDK | 52 |
+| React Native | 0.76.5 |
+| Expo Router | 4.x |
+| TanStack Query | 5.62.7 |
+| Jotai | 2.10.3 |
+| React Hook Form | 7.54.2 |
+| AsyncStorage | 2.1.0 |
+| Expo Image | latest |

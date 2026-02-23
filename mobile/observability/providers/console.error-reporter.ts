@@ -8,7 +8,8 @@ export class ConsoleErrorReporter implements ErrorReporter {
   }
 
   captureMessage(message: string, level: 'info' | 'warning' | 'error' = 'info'): void {
-    const logMethod = level === 'error' ? console.error : level === 'warning' ? console.warn : console.log
+    const logMethod =
+      level === 'error' ? console.error : level === 'warning' ? console.warn : console.log
     logMethod(this.prefix, level.toUpperCase(), message)
   }
 }

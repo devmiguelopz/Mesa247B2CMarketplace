@@ -37,7 +37,11 @@ export const getVariant = async (experimentId: string): Promise<ExperimentVarian
     }
 
     await AsyncStorage.setItem(key, JSON.stringify(assignment))
-    analytics.track('ExperimentExposed', { experimentId, variant, assignedAt: assignment.assignedAt })
+    analytics.track('ExperimentExposed', {
+      experimentId,
+      variant,
+      assignedAt: assignment.assignedAt,
+    })
     return variant
   } catch {
     return 'A'

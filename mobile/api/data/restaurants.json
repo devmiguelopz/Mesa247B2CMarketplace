@@ -15,19 +15,19 @@
     "phone": "+51 1 421 3365",
     "imageUrl": "https://picsum.photos/seed/lamar/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "12:00", "close": "17:00", "isOpen": true},
-      {"day": "Martes", "open": "12:00", "close": "17:00", "isOpen": true},
-      {"day": "Miercoles", "open": "12:00", "close": "17:00", "isOpen": true},
-      {"day": "Jueves", "open": "12:00", "close": "17:00", "isOpen": true},
-      {"day": "Viernes", "open": "12:00", "close": "22:00", "isOpen": true},
-      {"day": "Sabado", "open": "12:00", "close": "22:00", "isOpen": true},
-      {"day": "Domingo", "open": "12:00", "close": "17:00", "isOpen": true}
+      { "day": "Lunes", "open": "12:00", "close": "17:00", "isOpen": true },
+      { "day": "Martes", "open": "12:00", "close": "17:00", "isOpen": true },
+      { "day": "Miercoles", "open": "12:00", "close": "17:00", "isOpen": true },
+      { "day": "Jueves", "open": "12:00", "close": "17:00", "isOpen": true },
+      { "day": "Viernes", "open": "12:00", "close": "22:00", "isOpen": true },
+      { "day": "Sabado", "open": "12:00", "close": "22:00", "isOpen": true },
+      { "day": "Domingo", "open": "12:00", "close": "17:00", "isOpen": true }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.1219, "lng": -77.0307}
+    "coordinates": { "lat": -12.1219, "lng": -77.0307 }
   },
   {
     "id": "rest-002",
@@ -45,19 +45,19 @@
     "phone": "+51 1 242 8515",
     "imageUrl": "https://picsum.photos/seed/central/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false},
-      {"day": "Martes", "open": "12:30", "close": "15:30", "isOpen": true},
-      {"day": "Miercoles", "open": "12:30", "close": "15:30", "isOpen": true},
-      {"day": "Jueves", "open": "12:30", "close": "15:30", "isOpen": true},
-      {"day": "Viernes", "open": "12:30", "close": "22:00", "isOpen": true},
-      {"day": "Sabado", "open": "12:30", "close": "22:00", "isOpen": true},
-      {"day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false}
+      { "day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false },
+      { "day": "Martes", "open": "12:30", "close": "15:30", "isOpen": true },
+      { "day": "Miercoles", "open": "12:30", "close": "15:30", "isOpen": true },
+      { "day": "Jueves", "open": "12:30", "close": "15:30", "isOpen": true },
+      { "day": "Viernes", "open": "12:30", "close": "22:00", "isOpen": true },
+      { "day": "Sabado", "open": "12:30", "close": "22:00", "isOpen": true },
+      { "day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.1463, "lng": -77.0222}
+    "coordinates": { "lat": -12.1463, "lng": -77.0222 }
   },
   {
     "id": "rest-003",
@@ -75,19 +75,19 @@
     "phone": "+51 1 446 2512",
     "imageUrl": "https://picsum.photos/seed/maido/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "12:30", "close": "16:00", "isOpen": true},
-      {"day": "Martes", "open": "12:30", "close": "16:00", "isOpen": true},
-      {"day": "Miercoles", "open": "12:30", "close": "16:00", "isOpen": true},
-      {"day": "Jueves", "open": "12:30", "close": "23:00", "isOpen": true},
-      {"day": "Viernes", "open": "12:30", "close": "23:00", "isOpen": true},
-      {"day": "Sabado", "open": "12:30", "close": "23:00", "isOpen": true},
-      {"day": "Domingo", "open": "12:30", "close": "16:00", "isOpen": true}
+      { "day": "Lunes", "open": "12:30", "close": "16:00", "isOpen": true },
+      { "day": "Martes", "open": "12:30", "close": "16:00", "isOpen": true },
+      { "day": "Miercoles", "open": "12:30", "close": "16:00", "isOpen": true },
+      { "day": "Jueves", "open": "12:30", "close": "23:00", "isOpen": true },
+      { "day": "Viernes", "open": "12:30", "close": "23:00", "isOpen": true },
+      { "day": "Sabado", "open": "12:30", "close": "23:00", "isOpen": true },
+      { "day": "Domingo", "open": "12:30", "close": "16:00", "isOpen": true }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.1215, "lng": -77.0289}
+    "coordinates": { "lat": -12.1215, "lng": -77.0289 }
   },
   {
     "id": "rest-004",
@@ -105,19 +105,19 @@
     "phone": "+51 1 221 1322",
     "imageUrl": "https://picsum.photos/seed/elmercado/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "12:00", "close": "17:00", "isOpen": true},
-      {"day": "Martes", "open": "12:00", "close": "17:00", "isOpen": true},
-      {"day": "Miercoles", "open": "12:00", "close": "17:00", "isOpen": true},
-      {"day": "Jueves", "open": "12:00", "close": "17:00", "isOpen": true},
-      {"day": "Viernes", "open": "12:00", "close": "17:00", "isOpen": true},
-      {"day": "Sabado", "open": "12:00", "close": "17:00", "isOpen": true},
-      {"day": "Domingo", "open": "12:00", "close": "17:00", "isOpen": true}
+      { "day": "Lunes", "open": "12:00", "close": "17:00", "isOpen": true },
+      { "day": "Martes", "open": "12:00", "close": "17:00", "isOpen": true },
+      { "day": "Miercoles", "open": "12:00", "close": "17:00", "isOpen": true },
+      { "day": "Jueves", "open": "12:00", "close": "17:00", "isOpen": true },
+      { "day": "Viernes", "open": "12:00", "close": "17:00", "isOpen": true },
+      { "day": "Sabado", "open": "12:00", "close": "17:00", "isOpen": true },
+      { "day": "Domingo", "open": "12:00", "close": "17:00", "isOpen": true }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.1198, "lng": -77.0312}
+    "coordinates": { "lat": -12.1198, "lng": -77.0312 }
   },
   {
     "id": "rest-005",
@@ -135,19 +135,19 @@
     "phone": "+51 1 247 5075",
     "imageUrl": "https://picsum.photos/seed/isolina/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false},
-      {"day": "Martes", "open": "12:30", "close": "16:30", "isOpen": true},
-      {"day": "Miercoles", "open": "12:30", "close": "16:30", "isOpen": true},
-      {"day": "Jueves", "open": "12:30", "close": "22:00", "isOpen": true},
-      {"day": "Viernes", "open": "12:30", "close": "22:00", "isOpen": true},
-      {"day": "Sabado", "open": "12:00", "close": "22:00", "isOpen": true},
-      {"day": "Domingo", "open": "12:00", "close": "17:00", "isOpen": true}
+      { "day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false },
+      { "day": "Martes", "open": "12:30", "close": "16:30", "isOpen": true },
+      { "day": "Miercoles", "open": "12:30", "close": "16:30", "isOpen": true },
+      { "day": "Jueves", "open": "12:30", "close": "22:00", "isOpen": true },
+      { "day": "Viernes", "open": "12:30", "close": "22:00", "isOpen": true },
+      { "day": "Sabado", "open": "12:00", "close": "22:00", "isOpen": true },
+      { "day": "Domingo", "open": "12:00", "close": "17:00", "isOpen": true }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.1452, "lng": -77.0201}
+    "coordinates": { "lat": -12.1452, "lng": -77.0201 }
   },
   {
     "id": "rest-006",
@@ -165,19 +165,19 @@
     "phone": "+51 1 442 2777",
     "imageUrl": "https://picsum.photos/seed/astridgaston/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "13:00", "close": "15:00", "isOpen": true},
-      {"day": "Martes", "open": "13:00", "close": "15:00", "isOpen": true},
-      {"day": "Miercoles", "open": "13:00", "close": "15:00", "isOpen": true},
-      {"day": "Jueves", "open": "13:00", "close": "23:00", "isOpen": true},
-      {"day": "Viernes", "open": "13:00", "close": "23:00", "isOpen": true},
-      {"day": "Sabado", "open": "13:00", "close": "23:00", "isOpen": true},
-      {"day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false}
+      { "day": "Lunes", "open": "13:00", "close": "15:00", "isOpen": true },
+      { "day": "Martes", "open": "13:00", "close": "15:00", "isOpen": true },
+      { "day": "Miercoles", "open": "13:00", "close": "15:00", "isOpen": true },
+      { "day": "Jueves", "open": "13:00", "close": "23:00", "isOpen": true },
+      { "day": "Viernes", "open": "13:00", "close": "23:00", "isOpen": true },
+      { "day": "Sabado", "open": "13:00", "close": "23:00", "isOpen": true },
+      { "day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.0987, "lng": -77.0365}
+    "coordinates": { "lat": -12.0987, "lng": -77.0365 }
   },
   {
     "id": "rest-007",
@@ -195,19 +195,19 @@
     "phone": "+51 1 445 8078",
     "imageUrl": "https://picsum.photos/seed/puntoazul/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "11:00", "close": "17:00", "isOpen": true},
-      {"day": "Martes", "open": "11:00", "close": "17:00", "isOpen": true},
-      {"day": "Miercoles", "open": "11:00", "close": "17:00", "isOpen": true},
-      {"day": "Jueves", "open": "11:00", "close": "17:00", "isOpen": true},
-      {"day": "Viernes", "open": "11:00", "close": "17:00", "isOpen": true},
-      {"day": "Sabado", "open": "11:00", "close": "17:00", "isOpen": true},
-      {"day": "Domingo", "open": "11:00", "close": "17:00", "isOpen": true}
+      { "day": "Lunes", "open": "11:00", "close": "17:00", "isOpen": true },
+      { "day": "Martes", "open": "11:00", "close": "17:00", "isOpen": true },
+      { "day": "Miercoles", "open": "11:00", "close": "17:00", "isOpen": true },
+      { "day": "Jueves", "open": "11:00", "close": "17:00", "isOpen": true },
+      { "day": "Viernes", "open": "11:00", "close": "17:00", "isOpen": true },
+      { "day": "Sabado", "open": "11:00", "close": "17:00", "isOpen": true },
+      { "day": "Domingo", "open": "11:00", "close": "17:00", "isOpen": true }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.1225, "lng": -77.0295}
+    "coordinates": { "lat": -12.1225, "lng": -77.0295 }
   },
   {
     "id": "rest-008",
@@ -225,19 +225,19 @@
     "phone": "+51 1 242 9009",
     "imageUrl": "https://picsum.photos/seed/fiestagourmet/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "12:00", "close": "16:00", "isOpen": true},
-      {"day": "Martes", "open": "12:00", "close": "16:00", "isOpen": true},
-      {"day": "Miercoles", "open": "12:00", "close": "16:00", "isOpen": true},
-      {"day": "Jueves", "open": "12:00", "close": "22:00", "isOpen": true},
-      {"day": "Viernes", "open": "12:00", "close": "22:00", "isOpen": true},
-      {"day": "Sabado", "open": "12:00", "close": "22:00", "isOpen": true},
-      {"day": "Domingo", "open": "12:00", "close": "16:00", "isOpen": true}
+      { "day": "Lunes", "open": "12:00", "close": "16:00", "isOpen": true },
+      { "day": "Martes", "open": "12:00", "close": "16:00", "isOpen": true },
+      { "day": "Miercoles", "open": "12:00", "close": "16:00", "isOpen": true },
+      { "day": "Jueves", "open": "12:00", "close": "22:00", "isOpen": true },
+      { "day": "Viernes", "open": "12:00", "close": "22:00", "isOpen": true },
+      { "day": "Sabado", "open": "12:00", "close": "22:00", "isOpen": true },
+      { "day": "Domingo", "open": "12:00", "close": "16:00", "isOpen": true }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.1312, "lng": -77.0123}
+    "coordinates": { "lat": -12.1312, "lng": -77.0123 }
   },
   {
     "id": "rest-009",
@@ -255,19 +255,19 @@
     "phone": "+51 1 222 0405",
     "imageUrl": "https://picsum.photos/seed/osaka/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "12:30", "close": "23:00", "isOpen": true},
-      {"day": "Martes", "open": "12:30", "close": "23:00", "isOpen": true},
-      {"day": "Miercoles", "open": "12:30", "close": "23:00", "isOpen": true},
-      {"day": "Jueves", "open": "12:30", "close": "23:30", "isOpen": true},
-      {"day": "Viernes", "open": "12:30", "close": "23:30", "isOpen": true},
-      {"day": "Sabado", "open": "12:30", "close": "23:30", "isOpen": true},
-      {"day": "Domingo", "open": "12:30", "close": "22:00", "isOpen": true}
+      { "day": "Lunes", "open": "12:30", "close": "23:00", "isOpen": true },
+      { "day": "Martes", "open": "12:30", "close": "23:00", "isOpen": true },
+      { "day": "Miercoles", "open": "12:30", "close": "23:00", "isOpen": true },
+      { "day": "Jueves", "open": "12:30", "close": "23:30", "isOpen": true },
+      { "day": "Viernes", "open": "12:30", "close": "23:30", "isOpen": true },
+      { "day": "Sabado", "open": "12:30", "close": "23:30", "isOpen": true },
+      { "day": "Domingo", "open": "12:30", "close": "22:00", "isOpen": true }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.1089, "lng": -77.0412}
+    "coordinates": { "lat": -12.1089, "lng": -77.0412 }
   },
   {
     "id": "rest-010",
@@ -285,19 +285,19 @@
     "phone": "+51 1 446 7002",
     "imageUrl": "https://picsum.photos/seed/latrattoria/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false},
-      {"day": "Martes", "open": "12:30", "close": "23:00", "isOpen": true},
-      {"day": "Miercoles", "open": "12:30", "close": "23:00", "isOpen": true},
-      {"day": "Jueves", "open": "12:30", "close": "23:00", "isOpen": true},
-      {"day": "Viernes", "open": "12:30", "close": "24:00", "isOpen": true},
-      {"day": "Sabado", "open": "12:30", "close": "24:00", "isOpen": true},
-      {"day": "Domingo", "open": "12:30", "close": "22:00", "isOpen": true}
+      { "day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false },
+      { "day": "Martes", "open": "12:30", "close": "23:00", "isOpen": true },
+      { "day": "Miercoles", "open": "12:30", "close": "23:00", "isOpen": true },
+      { "day": "Jueves", "open": "12:30", "close": "23:00", "isOpen": true },
+      { "day": "Viernes", "open": "12:30", "close": "24:00", "isOpen": true },
+      { "day": "Sabado", "open": "12:30", "close": "24:00", "isOpen": true },
+      { "day": "Domingo", "open": "12:30", "close": "22:00", "isOpen": true }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.1201, "lng": -77.0334}
+    "coordinates": { "lat": -12.1201, "lng": -77.0334 }
   },
   {
     "id": "rest-011",
@@ -315,19 +315,19 @@
     "phone": "+51 1 421 9708",
     "imageUrl": "https://picsum.photos/seed/tanta/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "08:00", "close": "23:00", "isOpen": true},
-      {"day": "Martes", "open": "08:00", "close": "23:00", "isOpen": true},
-      {"day": "Miercoles", "open": "08:00", "close": "23:00", "isOpen": true},
-      {"day": "Jueves", "open": "08:00", "close": "23:00", "isOpen": true},
-      {"day": "Viernes", "open": "08:00", "close": "24:00", "isOpen": true},
-      {"day": "Sabado", "open": "08:00", "close": "24:00", "isOpen": true},
-      {"day": "Domingo", "open": "08:00", "close": "22:00", "isOpen": true}
+      { "day": "Lunes", "open": "08:00", "close": "23:00", "isOpen": true },
+      { "day": "Martes", "open": "08:00", "close": "23:00", "isOpen": true },
+      { "day": "Miercoles", "open": "08:00", "close": "23:00", "isOpen": true },
+      { "day": "Jueves", "open": "08:00", "close": "23:00", "isOpen": true },
+      { "day": "Viernes", "open": "08:00", "close": "24:00", "isOpen": true },
+      { "day": "Sabado", "open": "08:00", "close": "24:00", "isOpen": true },
+      { "day": "Domingo", "open": "08:00", "close": "22:00", "isOpen": true }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.1234, "lng": -77.0278}
+    "coordinates": { "lat": -12.1234, "lng": -77.0278 }
   },
   {
     "id": "rest-012",
@@ -345,19 +345,19 @@
     "phone": "+51 1 242 5957",
     "imageUrl": "https://picsum.photos/seed/panchita/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "12:00", "close": "24:00", "isOpen": true},
-      {"day": "Martes", "open": "12:00", "close": "24:00", "isOpen": true},
-      {"day": "Miercoles", "open": "12:00", "close": "24:00", "isOpen": true},
-      {"day": "Jueves", "open": "12:00", "close": "01:00", "isOpen": true},
-      {"day": "Viernes", "open": "12:00", "close": "02:00", "isOpen": true},
-      {"day": "Sabado", "open": "12:00", "close": "02:00", "isOpen": true},
-      {"day": "Domingo", "open": "12:00", "close": "23:00", "isOpen": true}
+      { "day": "Lunes", "open": "12:00", "close": "24:00", "isOpen": true },
+      { "day": "Martes", "open": "12:00", "close": "24:00", "isOpen": true },
+      { "day": "Miercoles", "open": "12:00", "close": "24:00", "isOpen": true },
+      { "day": "Jueves", "open": "12:00", "close": "01:00", "isOpen": true },
+      { "day": "Viernes", "open": "12:00", "close": "02:00", "isOpen": true },
+      { "day": "Sabado", "open": "12:00", "close": "02:00", "isOpen": true },
+      { "day": "Domingo", "open": "12:00", "close": "23:00", "isOpen": true }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.1189, "lng": -77.0301}
+    "coordinates": { "lat": -12.1189, "lng": -77.0301 }
   },
   {
     "id": "rest-013",
@@ -375,19 +375,19 @@
     "phone": "+51 1 470 2990",
     "imageUrl": "https://picsum.photos/seed/veridico/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "18:00", "close": "01:00", "isOpen": true},
-      {"day": "Martes", "open": "18:00", "close": "01:00", "isOpen": true},
-      {"day": "Miercoles", "open": "18:00", "close": "01:00", "isOpen": true},
-      {"day": "Jueves", "open": "18:00", "close": "02:00", "isOpen": true},
-      {"day": "Viernes", "open": "18:00", "close": "03:00", "isOpen": true},
-      {"day": "Sabado", "open": "18:00", "close": "03:00", "isOpen": true},
-      {"day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false}
+      { "day": "Lunes", "open": "18:00", "close": "01:00", "isOpen": true },
+      { "day": "Martes", "open": "18:00", "close": "01:00", "isOpen": true },
+      { "day": "Miercoles", "open": "18:00", "close": "01:00", "isOpen": true },
+      { "day": "Jueves", "open": "18:00", "close": "02:00", "isOpen": true },
+      { "day": "Viernes", "open": "18:00", "close": "03:00", "isOpen": true },
+      { "day": "Sabado", "open": "18:00", "close": "03:00", "isOpen": true },
+      { "day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.0856, "lng": -77.0312}
+    "coordinates": { "lat": -12.0856, "lng": -77.0312 }
   },
   {
     "id": "rest-014",
@@ -405,19 +405,19 @@
     "phone": "+51 1 445 4042",
     "imageUrl": "https://picsum.photos/seed/huacapucllana/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "12:00", "close": "16:00", "isOpen": true},
-      {"day": "Martes", "open": "12:00", "close": "16:00", "isOpen": true},
-      {"day": "Miercoles", "open": "12:00", "close": "24:00", "isOpen": true},
-      {"day": "Jueves", "open": "12:00", "close": "24:00", "isOpen": true},
-      {"day": "Viernes", "open": "12:00", "close": "24:00", "isOpen": true},
-      {"day": "Sabado", "open": "12:00", "close": "24:00", "isOpen": true},
-      {"day": "Domingo", "open": "12:00", "close": "16:00", "isOpen": true}
+      { "day": "Lunes", "open": "12:00", "close": "16:00", "isOpen": true },
+      { "day": "Martes", "open": "12:00", "close": "16:00", "isOpen": true },
+      { "day": "Miercoles", "open": "12:00", "close": "24:00", "isOpen": true },
+      { "day": "Jueves", "open": "12:00", "close": "24:00", "isOpen": true },
+      { "day": "Viernes", "open": "12:00", "close": "24:00", "isOpen": true },
+      { "day": "Sabado", "open": "12:00", "close": "24:00", "isOpen": true },
+      { "day": "Domingo", "open": "12:00", "close": "16:00", "isOpen": true }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.1108, "lng": -77.0345}
+    "coordinates": { "lat": -12.1108, "lng": -77.0345 }
   },
   {
     "id": "rest-015",
@@ -435,19 +435,19 @@
     "phone": "+51 1 421 1111",
     "imageUrl": "https://picsum.photos/seed/costanera/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "12:30", "close": "16:00", "isOpen": true},
-      {"day": "Martes", "open": "12:30", "close": "16:00", "isOpen": true},
-      {"day": "Miercoles", "open": "12:30", "close": "16:00", "isOpen": true},
-      {"day": "Jueves", "open": "12:30", "close": "23:00", "isOpen": true},
-      {"day": "Viernes", "open": "12:30", "close": "23:00", "isOpen": true},
-      {"day": "Sabado", "open": "12:30", "close": "23:00", "isOpen": true},
-      {"day": "Domingo", "open": "12:30", "close": "16:00", "isOpen": true}
+      { "day": "Lunes", "open": "12:30", "close": "16:00", "isOpen": true },
+      { "day": "Martes", "open": "12:30", "close": "16:00", "isOpen": true },
+      { "day": "Miercoles", "open": "12:30", "close": "16:00", "isOpen": true },
+      { "day": "Jueves", "open": "12:30", "close": "23:00", "isOpen": true },
+      { "day": "Viernes", "open": "12:30", "close": "23:00", "isOpen": true },
+      { "day": "Sabado", "open": "12:30", "close": "23:00", "isOpen": true },
+      { "day": "Domingo", "open": "12:30", "close": "16:00", "isOpen": true }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.1345, "lng": -77.0234}
+    "coordinates": { "lat": -12.1345, "lng": -77.0234 }
   },
   {
     "id": "rest-016",
@@ -465,19 +465,19 @@
     "phone": "+51 1 445 0149",
     "imageUrl": "https://picsum.photos/seed/rosanautica/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "12:30", "close": "24:00", "isOpen": true},
-      {"day": "Martes", "open": "12:30", "close": "24:00", "isOpen": true},
-      {"day": "Miercoles", "open": "12:30", "close": "24:00", "isOpen": true},
-      {"day": "Jueves", "open": "12:30", "close": "24:00", "isOpen": true},
-      {"day": "Viernes", "open": "12:30", "close": "01:00", "isOpen": true},
-      {"day": "Sabado", "open": "12:30", "close": "01:00", "isOpen": true},
-      {"day": "Domingo", "open": "12:30", "close": "17:00", "isOpen": true}
+      { "day": "Lunes", "open": "12:30", "close": "24:00", "isOpen": true },
+      { "day": "Martes", "open": "12:30", "close": "24:00", "isOpen": true },
+      { "day": "Miercoles", "open": "12:30", "close": "24:00", "isOpen": true },
+      { "day": "Jueves", "open": "12:30", "close": "24:00", "isOpen": true },
+      { "day": "Viernes", "open": "12:30", "close": "01:00", "isOpen": true },
+      { "day": "Sabado", "open": "12:30", "close": "01:00", "isOpen": true },
+      { "day": "Domingo", "open": "12:30", "close": "17:00", "isOpen": true }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.1423, "lng": -77.0356}
+    "coordinates": { "lat": -12.1423, "lng": -77.0356 }
   },
   {
     "id": "rest-017",
@@ -495,19 +495,19 @@
     "phone": "+51 1 441 0183",
     "imageUrl": "https://picsum.photos/seed/senoriosulco/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "12:00", "close": "17:00", "isOpen": true},
-      {"day": "Martes", "open": "12:00", "close": "17:00", "isOpen": true},
-      {"day": "Miercoles", "open": "12:00", "close": "17:00", "isOpen": true},
-      {"day": "Jueves", "open": "12:00", "close": "22:00", "isOpen": true},
-      {"day": "Viernes", "open": "12:00", "close": "22:00", "isOpen": true},
-      {"day": "Sabado", "open": "12:00", "close": "22:00", "isOpen": true},
-      {"day": "Domingo", "open": "12:00", "close": "17:00", "isOpen": true}
+      { "day": "Lunes", "open": "12:00", "close": "17:00", "isOpen": true },
+      { "day": "Martes", "open": "12:00", "close": "17:00", "isOpen": true },
+      { "day": "Miercoles", "open": "12:00", "close": "17:00", "isOpen": true },
+      { "day": "Jueves", "open": "12:00", "close": "22:00", "isOpen": true },
+      { "day": "Viernes", "open": "12:00", "close": "22:00", "isOpen": true },
+      { "day": "Sabado", "open": "12:00", "close": "22:00", "isOpen": true },
+      { "day": "Domingo", "open": "12:00", "close": "17:00", "isOpen": true }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.1267, "lng": -77.0412}
+    "coordinates": { "lat": -12.1267, "lng": -77.0412 }
   },
   {
     "id": "rest-018",
@@ -525,19 +525,19 @@
     "phone": "+51 1 242 8515",
     "imageUrl": "https://picsum.photos/seed/kjolle/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false},
-      {"day": "Martes", "open": "12:30", "close": "15:00", "isOpen": true},
-      {"day": "Miercoles", "open": "12:30", "close": "15:00", "isOpen": true},
-      {"day": "Jueves", "open": "12:30", "close": "15:00", "isOpen": true},
-      {"day": "Viernes", "open": "12:30", "close": "21:00", "isOpen": true},
-      {"day": "Sabado", "open": "12:30", "close": "21:00", "isOpen": true},
-      {"day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false}
+      { "day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false },
+      { "day": "Martes", "open": "12:30", "close": "15:00", "isOpen": true },
+      { "day": "Miercoles", "open": "12:30", "close": "15:00", "isOpen": true },
+      { "day": "Jueves", "open": "12:30", "close": "15:00", "isOpen": true },
+      { "day": "Viernes", "open": "12:30", "close": "21:00", "isOpen": true },
+      { "day": "Sabado", "open": "12:30", "close": "21:00", "isOpen": true },
+      { "day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.1465, "lng": -77.0225}
+    "coordinates": { "lat": -12.1465, "lng": -77.0225 }
   },
   {
     "id": "rest-019",
@@ -555,19 +555,19 @@
     "phone": "+51 1 471 3279",
     "imageUrl": "https://picsum.photos/seed/rincon/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "10:00", "close": "17:00", "isOpen": true},
-      {"day": "Martes", "open": "10:00", "close": "17:00", "isOpen": true},
-      {"day": "Miercoles", "open": "10:00", "close": "17:00", "isOpen": true},
-      {"day": "Jueves", "open": "10:00", "close": "17:00", "isOpen": true},
-      {"day": "Viernes", "open": "10:00", "close": "17:00", "isOpen": true},
-      {"day": "Sabado", "open": "10:00", "close": "17:00", "isOpen": true},
-      {"day": "Domingo", "open": "10:00", "close": "16:00", "isOpen": true}
+      { "day": "Lunes", "open": "10:00", "close": "17:00", "isOpen": true },
+      { "day": "Martes", "open": "10:00", "close": "17:00", "isOpen": true },
+      { "day": "Miercoles", "open": "10:00", "close": "17:00", "isOpen": true },
+      { "day": "Jueves", "open": "10:00", "close": "17:00", "isOpen": true },
+      { "day": "Viernes", "open": "10:00", "close": "17:00", "isOpen": true },
+      { "day": "Sabado", "open": "10:00", "close": "17:00", "isOpen": true },
+      { "day": "Domingo", "open": "10:00", "close": "16:00", "isOpen": true }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.0867, "lng": -77.0298}
+    "coordinates": { "lat": -12.0867, "lng": -77.0298 }
   },
   {
     "id": "rest-020",
@@ -585,19 +585,19 @@
     "phone": "+51 1 422 4323",
     "imageUrl": "https://picsum.photos/seed/matsuei/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "12:30", "close": "15:00", "isOpen": true},
-      {"day": "Martes", "open": "12:30", "close": "15:00", "isOpen": true},
-      {"day": "Miercoles", "open": "12:30", "close": "15:00", "isOpen": true},
-      {"day": "Jueves", "open": "12:30", "close": "23:00", "isOpen": true},
-      {"day": "Viernes", "open": "12:30", "close": "23:00", "isOpen": true},
-      {"day": "Sabado", "open": "12:30", "close": "23:00", "isOpen": true},
-      {"day": "Domingo", "open": "12:30", "close": "16:00", "isOpen": true}
+      { "day": "Lunes", "open": "12:30", "close": "15:00", "isOpen": true },
+      { "day": "Martes", "open": "12:30", "close": "15:00", "isOpen": true },
+      { "day": "Miercoles", "open": "12:30", "close": "15:00", "isOpen": true },
+      { "day": "Jueves", "open": "12:30", "close": "23:00", "isOpen": true },
+      { "day": "Viernes", "open": "12:30", "close": "23:00", "isOpen": true },
+      { "day": "Sabado", "open": "12:30", "close": "23:00", "isOpen": true },
+      { "day": "Domingo", "open": "12:30", "close": "16:00", "isOpen": true }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.1198, "lng": -77.0312}
+    "coordinates": { "lat": -12.1198, "lng": -77.0312 }
   },
   {
     "id": "rest-021",
@@ -615,19 +615,19 @@
     "phone": "+51 1 243 2300",
     "imageUrl": "https://picsum.photos/seed/lalocanda/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "12:30", "close": "23:00", "isOpen": true},
-      {"day": "Martes", "open": "12:30", "close": "23:00", "isOpen": true},
-      {"day": "Miercoles", "open": "12:30", "close": "23:00", "isOpen": true},
-      {"day": "Jueves", "open": "12:30", "close": "23:30", "isOpen": true},
-      {"day": "Viernes", "open": "12:30", "close": "24:00", "isOpen": true},
-      {"day": "Sabado", "open": "12:30", "close": "24:00", "isOpen": true},
-      {"day": "Domingo", "open": "12:30", "close": "22:00", "isOpen": true}
+      { "day": "Lunes", "open": "12:30", "close": "23:00", "isOpen": true },
+      { "day": "Martes", "open": "12:30", "close": "23:00", "isOpen": true },
+      { "day": "Miercoles", "open": "12:30", "close": "23:00", "isOpen": true },
+      { "day": "Jueves", "open": "12:30", "close": "23:30", "isOpen": true },
+      { "day": "Viernes", "open": "12:30", "close": "24:00", "isOpen": true },
+      { "day": "Sabado", "open": "12:30", "close": "24:00", "isOpen": true },
+      { "day": "Domingo", "open": "12:30", "close": "22:00", "isOpen": true }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.1156, "lng": -77.0289}
+    "coordinates": { "lat": -12.1156, "lng": -77.0289 }
   },
   {
     "id": "rest-022",
@@ -645,19 +645,19 @@
     "phone": "+51 1 252 5625",
     "imageUrl": "https://picsum.photos/seed/bodegaverde/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "08:00", "close": "22:00", "isOpen": true},
-      {"day": "Martes", "open": "08:00", "close": "22:00", "isOpen": true},
-      {"day": "Miercoles", "open": "08:00", "close": "22:00", "isOpen": true},
-      {"day": "Jueves", "open": "08:00", "close": "22:00", "isOpen": true},
-      {"day": "Viernes", "open": "08:00", "close": "23:00", "isOpen": true},
-      {"day": "Sabado", "open": "08:00", "close": "23:00", "isOpen": true},
-      {"day": "Domingo", "open": "09:00", "close": "18:00", "isOpen": true}
+      { "day": "Lunes", "open": "08:00", "close": "22:00", "isOpen": true },
+      { "day": "Martes", "open": "08:00", "close": "22:00", "isOpen": true },
+      { "day": "Miercoles", "open": "08:00", "close": "22:00", "isOpen": true },
+      { "day": "Jueves", "open": "08:00", "close": "22:00", "isOpen": true },
+      { "day": "Viernes", "open": "08:00", "close": "23:00", "isOpen": true },
+      { "day": "Sabado", "open": "08:00", "close": "23:00", "isOpen": true },
+      { "day": "Domingo", "open": "09:00", "close": "18:00", "isOpen": true }
     ],
     "tenantId": "mesa247-pe",
     "country": "PE",
     "currency": "PEN",
     "timezone": "America/Lima",
-    "coordinates": {"lat": -12.1478, "lng": -77.0198}
+    "coordinates": { "lat": -12.1478, "lng": -77.0198 }
   },
   {
     "id": "rest-023",
@@ -675,19 +675,19 @@
     "phone": "+57 1 863 7880",
     "imageUrl": "https://picsum.photos/seed/andrescarne/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false},
-      {"day": "Martes", "open": "00:00", "close": "00:00", "isOpen": false},
-      {"day": "Miercoles", "open": "12:00", "close": "01:00", "isOpen": true},
-      {"day": "Jueves", "open": "12:00", "close": "01:00", "isOpen": true},
-      {"day": "Viernes", "open": "12:00", "close": "03:00", "isOpen": true},
-      {"day": "Sabado", "open": "12:00", "close": "03:00", "isOpen": true},
-      {"day": "Domingo", "open": "12:00", "close": "22:00", "isOpen": true}
+      { "day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false },
+      { "day": "Martes", "open": "00:00", "close": "00:00", "isOpen": false },
+      { "day": "Miercoles", "open": "12:00", "close": "01:00", "isOpen": true },
+      { "day": "Jueves", "open": "12:00", "close": "01:00", "isOpen": true },
+      { "day": "Viernes", "open": "12:00", "close": "03:00", "isOpen": true },
+      { "day": "Sabado", "open": "12:00", "close": "03:00", "isOpen": true },
+      { "day": "Domingo", "open": "12:00", "close": "22:00", "isOpen": true }
     ],
     "tenantId": "mesa247-co",
     "country": "CO",
     "currency": "COP",
     "timezone": "America/Bogota",
-    "coordinates": {"lat": 4.8654, "lng": -74.0587}
+    "coordinates": { "lat": 4.8654, "lng": -74.0587 }
   },
   {
     "id": "rest-024",
@@ -705,19 +705,19 @@
     "phone": "+57 1 347 5464",
     "imageUrl": "https://picsum.photos/seed/minimal/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false},
-      {"day": "Martes", "open": "12:30", "close": "15:00", "isOpen": true},
-      {"day": "Miercoles", "open": "12:30", "close": "15:00", "isOpen": true},
-      {"day": "Jueves", "open": "12:30", "close": "22:00", "isOpen": true},
-      {"day": "Viernes", "open": "12:30", "close": "22:30", "isOpen": true},
-      {"day": "Sabado", "open": "12:30", "close": "22:30", "isOpen": true},
-      {"day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false}
+      { "day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false },
+      { "day": "Martes", "open": "12:30", "close": "15:00", "isOpen": true },
+      { "day": "Miercoles", "open": "12:30", "close": "15:00", "isOpen": true },
+      { "day": "Jueves", "open": "12:30", "close": "22:00", "isOpen": true },
+      { "day": "Viernes", "open": "12:30", "close": "22:30", "isOpen": true },
+      { "day": "Sabado", "open": "12:30", "close": "22:30", "isOpen": true },
+      { "day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false }
     ],
     "tenantId": "mesa247-co",
     "country": "CO",
     "currency": "COP",
     "timezone": "America/Bogota",
-    "coordinates": {"lat": 4.6543, "lng": -74.0583}
+    "coordinates": { "lat": 4.6543, "lng": -74.0583 }
   },
   {
     "id": "rest-025",
@@ -735,19 +735,19 @@
     "phone": "+57 1 286 7091",
     "imageUrl": "https://picsum.photos/seed/leo/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false},
-      {"day": "Martes", "open": "12:30", "close": "15:00", "isOpen": true},
-      {"day": "Miercoles", "open": "12:30", "close": "15:00", "isOpen": true},
-      {"day": "Jueves", "open": "12:30", "close": "22:00", "isOpen": true},
-      {"day": "Viernes", "open": "12:30", "close": "22:00", "isOpen": true},
-      {"day": "Sabado", "open": "12:30", "close": "22:00", "isOpen": true},
-      {"day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false}
+      { "day": "Lunes", "open": "00:00", "close": "00:00", "isOpen": false },
+      { "day": "Martes", "open": "12:30", "close": "15:00", "isOpen": true },
+      { "day": "Miercoles", "open": "12:30", "close": "15:00", "isOpen": true },
+      { "day": "Jueves", "open": "12:30", "close": "22:00", "isOpen": true },
+      { "day": "Viernes", "open": "12:30", "close": "22:00", "isOpen": true },
+      { "day": "Sabado", "open": "12:30", "close": "22:00", "isOpen": true },
+      { "day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false }
     ],
     "tenantId": "mesa247-co",
     "country": "CO",
     "currency": "COP",
     "timezone": "America/Bogota",
-    "coordinates": {"lat": 4.6321, "lng": -74.0645}
+    "coordinates": { "lat": 4.6321, "lng": -74.0645 }
   },
   {
     "id": "rest-026",
@@ -765,19 +765,19 @@
     "phone": "+52 55 5545 4111",
     "imageUrl": "https://picsum.photos/seed/pujol/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "13:30", "close": "21:30", "isOpen": true},
-      {"day": "Martes", "open": "13:30", "close": "21:30", "isOpen": true},
-      {"day": "Miercoles", "open": "13:30", "close": "21:30", "isOpen": true},
-      {"day": "Jueves", "open": "13:30", "close": "21:30", "isOpen": true},
-      {"day": "Viernes", "open": "13:30", "close": "22:00", "isOpen": true},
-      {"day": "Sabado", "open": "13:30", "close": "22:00", "isOpen": true},
-      {"day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false}
+      { "day": "Lunes", "open": "13:30", "close": "21:30", "isOpen": true },
+      { "day": "Martes", "open": "13:30", "close": "21:30", "isOpen": true },
+      { "day": "Miercoles", "open": "13:30", "close": "21:30", "isOpen": true },
+      { "day": "Jueves", "open": "13:30", "close": "21:30", "isOpen": true },
+      { "day": "Viernes", "open": "13:30", "close": "22:00", "isOpen": true },
+      { "day": "Sabado", "open": "13:30", "close": "22:00", "isOpen": true },
+      { "day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false }
     ],
     "tenantId": "mesa247-mx",
     "country": "MX",
     "currency": "MXN",
     "timezone": "America/Mexico_City",
-    "coordinates": {"lat": 19.4326, "lng": -99.1910}
+    "coordinates": { "lat": 19.4326, "lng": -99.191 }
   },
   {
     "id": "rest-027",
@@ -795,19 +795,19 @@
     "phone": "+52 55 5280 1660",
     "imageUrl": "https://picsum.photos/seed/quintonil/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "13:00", "close": "17:00", "isOpen": true},
-      {"day": "Martes", "open": "13:00", "close": "22:00", "isOpen": true},
-      {"day": "Miercoles", "open": "13:00", "close": "22:00", "isOpen": true},
-      {"day": "Jueves", "open": "13:00", "close": "22:00", "isOpen": true},
-      {"day": "Viernes", "open": "13:00", "close": "22:00", "isOpen": true},
-      {"day": "Sabado", "open": "13:00", "close": "22:00", "isOpen": true},
-      {"day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false}
+      { "day": "Lunes", "open": "13:00", "close": "17:00", "isOpen": true },
+      { "day": "Martes", "open": "13:00", "close": "22:00", "isOpen": true },
+      { "day": "Miercoles", "open": "13:00", "close": "22:00", "isOpen": true },
+      { "day": "Jueves", "open": "13:00", "close": "22:00", "isOpen": true },
+      { "day": "Viernes", "open": "13:00", "close": "22:00", "isOpen": true },
+      { "day": "Sabado", "open": "13:00", "close": "22:00", "isOpen": true },
+      { "day": "Domingo", "open": "00:00", "close": "00:00", "isOpen": false }
     ],
     "tenantId": "mesa247-mx",
     "country": "MX",
     "currency": "MXN",
     "timezone": "America/Mexico_City",
-    "coordinates": {"lat": 19.4321, "lng": -99.1945}
+    "coordinates": { "lat": 19.4321, "lng": -99.1945 }
   },
   {
     "id": "rest-028",
@@ -825,19 +825,19 @@
     "phone": "+52 55 5514 3169",
     "imageUrl": "https://picsum.photos/seed/contramar/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "11:00", "close": "18:30", "isOpen": true},
-      {"day": "Martes", "open": "11:00", "close": "18:30", "isOpen": true},
-      {"day": "Miercoles", "open": "11:00", "close": "18:30", "isOpen": true},
-      {"day": "Jueves", "open": "11:00", "close": "18:30", "isOpen": true},
-      {"day": "Viernes", "open": "11:00", "close": "18:30", "isOpen": true},
-      {"day": "Sabado", "open": "11:00", "close": "18:30", "isOpen": true},
-      {"day": "Domingo", "open": "11:00", "close": "18:00", "isOpen": true}
+      { "day": "Lunes", "open": "11:00", "close": "18:30", "isOpen": true },
+      { "day": "Martes", "open": "11:00", "close": "18:30", "isOpen": true },
+      { "day": "Miercoles", "open": "11:00", "close": "18:30", "isOpen": true },
+      { "day": "Jueves", "open": "11:00", "close": "18:30", "isOpen": true },
+      { "day": "Viernes", "open": "11:00", "close": "18:30", "isOpen": true },
+      { "day": "Sabado", "open": "11:00", "close": "18:30", "isOpen": true },
+      { "day": "Domingo", "open": "11:00", "close": "18:00", "isOpen": true }
     ],
     "tenantId": "mesa247-mx",
     "country": "MX",
     "currency": "MXN",
     "timezone": "America/Mexico_City",
-    "coordinates": {"lat": 19.4195, "lng": -99.1704}
+    "coordinates": { "lat": 19.4195, "lng": -99.1704 }
   },
   {
     "id": "rest-029",
@@ -855,19 +855,19 @@
     "phone": "+52 55 5515 1254",
     "imageUrl": "https://picsum.photos/seed/califa/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "13:00", "close": "02:30", "isOpen": true},
-      {"day": "Martes", "open": "13:00", "close": "02:30", "isOpen": true},
-      {"day": "Miercoles", "open": "13:00", "close": "02:30", "isOpen": true},
-      {"day": "Jueves", "open": "13:00", "close": "02:30", "isOpen": true},
-      {"day": "Viernes", "open": "13:00", "close": "03:00", "isOpen": true},
-      {"day": "Sabado", "open": "13:00", "close": "03:00", "isOpen": true},
-      {"day": "Domingo", "open": "13:00", "close": "01:00", "isOpen": true}
+      { "day": "Lunes", "open": "13:00", "close": "02:30", "isOpen": true },
+      { "day": "Martes", "open": "13:00", "close": "02:30", "isOpen": true },
+      { "day": "Miercoles", "open": "13:00", "close": "02:30", "isOpen": true },
+      { "day": "Jueves", "open": "13:00", "close": "02:30", "isOpen": true },
+      { "day": "Viernes", "open": "13:00", "close": "03:00", "isOpen": true },
+      { "day": "Sabado", "open": "13:00", "close": "03:00", "isOpen": true },
+      { "day": "Domingo", "open": "13:00", "close": "01:00", "isOpen": true }
     ],
     "tenantId": "mesa247-mx",
     "country": "MX",
     "currency": "MXN",
     "timezone": "America/Mexico_City",
-    "coordinates": {"lat": 19.3989, "lng": -99.1812}
+    "coordinates": { "lat": 19.3989, "lng": -99.1812 }
   },
   {
     "id": "rest-030",
@@ -885,18 +885,18 @@
     "phone": "+52 55 5533 7804",
     "imageUrl": "https://picsum.photos/seed/rosetta/800/500",
     "schedule": [
-      {"day": "Lunes", "open": "08:00", "close": "23:00", "isOpen": true},
-      {"day": "Martes", "open": "08:00", "close": "23:00", "isOpen": true},
-      {"day": "Miercoles", "open": "08:00", "close": "23:00", "isOpen": true},
-      {"day": "Jueves", "open": "08:00", "close": "23:00", "isOpen": true},
-      {"day": "Viernes", "open": "08:00", "close": "24:00", "isOpen": true},
-      {"day": "Sabado", "open": "08:00", "close": "24:00", "isOpen": true},
-      {"day": "Domingo", "open": "08:00", "close": "18:00", "isOpen": true}
+      { "day": "Lunes", "open": "08:00", "close": "23:00", "isOpen": true },
+      { "day": "Martes", "open": "08:00", "close": "23:00", "isOpen": true },
+      { "day": "Miercoles", "open": "08:00", "close": "23:00", "isOpen": true },
+      { "day": "Jueves", "open": "08:00", "close": "23:00", "isOpen": true },
+      { "day": "Viernes", "open": "08:00", "close": "24:00", "isOpen": true },
+      { "day": "Sabado", "open": "08:00", "close": "24:00", "isOpen": true },
+      { "day": "Domingo", "open": "08:00", "close": "18:00", "isOpen": true }
     ],
     "tenantId": "mesa247-mx",
     "country": "MX",
     "currency": "MXN",
     "timezone": "America/Mexico_City",
-    "coordinates": {"lat": 19.4189, "lng": -99.1623}
+    "coordinates": { "lat": 19.4189, "lng": -99.1623 }
   }
 ]

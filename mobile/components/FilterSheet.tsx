@@ -1,12 +1,5 @@
 import React, { useEffect } from 'react'
-import {
-  View,
-  Text,
-  Modal,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-} from 'react-native'
+import { View, Text, Modal, Pressable, ScrollView, StyleSheet } from 'react-native'
 import { useForm, Controller } from 'react-hook-form'
 import { RestaurantFilters } from '../types/restaurant.types'
 import { getCategories, getAllTags } from '../api/fake-api'
@@ -24,13 +17,7 @@ const RATING_OPTIONS = [3, 3.5, 4, 4.5]
 const CATEGORIES = getCategories()
 const ALL_TAGS = getAllTags().slice(0, 12)
 
-export const FilterSheet = ({
-  visible,
-  onClose,
-  filters,
-  onApply,
-  onClear,
-}: FilterSheetProps) => {
+export const FilterSheet = ({ visible, onClose, filters, onApply, onClear }: FilterSheetProps) => {
   const { control, handleSubmit, reset } = useForm<RestaurantFilters>({
     defaultValues: filters,
   })
@@ -75,10 +62,7 @@ export const FilterSheet = ({
                   {CATEGORIES.map((category) => (
                     <Pressable
                       key={category}
-                      style={[
-                        styles.optionChip,
-                        value === category && styles.optionChipActive,
-                      ]}
+                      style={[styles.optionChip, value === category && styles.optionChipActive]}
                       onPress={() => onChange(value === category ? undefined : category)}
                     >
                       <Text
@@ -118,10 +102,7 @@ export const FilterSheet = ({
                         }}
                       >
                         <Text
-                          style={[
-                            styles.optionChipText,
-                            isActive && styles.optionChipTextActive,
-                          ]}
+                          style={[styles.optionChipText, isActive && styles.optionChipTextActive]}
                         >
                           {tag}
                         </Text>
@@ -143,10 +124,7 @@ export const FilterSheet = ({
                   {PRICE_RANGES.map((price) => (
                     <Pressable
                       key={price}
-                      style={[
-                        styles.priceChip,
-                        value === price && styles.optionChipActive,
-                      ]}
+                      style={[styles.priceChip, value === price && styles.optionChipActive]}
                       onPress={() => onChange(value === price ? undefined : price)}
                     >
                       <Text
@@ -174,10 +152,7 @@ export const FilterSheet = ({
                   {RATING_OPTIONS.map((rating) => (
                     <Pressable
                       key={rating}
-                      style={[
-                        styles.ratingChip,
-                        value === rating && styles.optionChipActive,
-                      ]}
+                      style={[styles.ratingChip, value === rating && styles.optionChipActive]}
                       onPress={() => onChange(value === rating ? undefined : rating)}
                     >
                       <Text

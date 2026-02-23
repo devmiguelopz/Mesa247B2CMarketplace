@@ -13,120 +13,133 @@ interface RestaurantCardProps {
   showDistance?: boolean
 }
 
-const RestaurantCardCompact = memo(({ restaurant, showDistance }: Omit<RestaurantCardProps, 'variant'>) => {
-  const handlePress = () => {
-    analytics.track('CardTapped', {
-      restaurantId: restaurant.id,
-      restaurantName: restaurant.name,
-      variant: 'A',
-    })
-  }
+const RestaurantCardCompact = memo(
+  ({ restaurant, showDistance }: Omit<RestaurantCardProps, 'variant'>) => {
+    const handlePress = () => {
+      analytics.track('CardTapped', {
+        restaurantId: restaurant.id,
+        restaurantName: restaurant.name,
+        variant: 'A',
+      })
+    }
 
-  return (
-    <Link href={`/restaurant/${restaurant.id}`} asChild>
-      <Pressable style={styles.cardCompact} onPress={handlePress}>
-        <Image
-          source={{ uri: restaurant.imageUrl }}
-          style={styles.imageCompact}
-          contentFit="cover"
-          transition={200}
-        />
-        <View style={styles.contentCompact}>
-          <View style={styles.headerRow}>
-            <Text style={styles.name} numberOfLines={1}>
-              {restaurant.name}
-            </Text>
-            <View style={styles.ratingBadge}>
-              <Text style={styles.star}>*</Text>
-              <Text style={styles.ratingText}>{formatRating(restaurant.rating)}</Text>
+    return (
+      <Link href={`/restaurant/${restaurant.id}`} asChild>
+        <Pressable style={styles.cardCompact} onPress={handlePress}>
+          <Image
+            source={{ uri: restaurant.imageUrl }}
+            style={styles.imageCompact}
+            contentFit="cover"
+            transition={200}
+          />
+          <View style={styles.contentCompact}>
+            <View style={styles.headerRow}>
+              <Text style={styles.name} numberOfLines={1}>
+                {restaurant.name}
+              </Text>
+              <View style={styles.ratingBadge}>
+                <Text style={styles.star}>*</Text>
+                <Text style={styles.ratingText}>{formatRating(restaurant.rating)}</Text>
+              </View>
             </View>
-          </View>
-          <View style={styles.metaRow}>
-            <Text style={styles.category}>{restaurant.category}</Text>
-            <Text style={styles.dot}>-</Text>
-            <Text style={styles.price}>{formatPriceRange(restaurant.priceRange)}</Text>
-            {showDistance && (
-              <>
-                <Text style={styles.dot}>-</Text>
-                <Text style={styles.distance}>{formatDistance(restaurant.distance)}</Text>
-              </>
-            )}
-          </View>
-          <View style={styles.statusRow}>
-            <View style={[styles.statusDot, restaurant.isOpen ? styles.open : styles.closed]} />
-            <Text style={[styles.statusText, restaurant.isOpen ? styles.openText : styles.closedText]}>
-              {restaurant.isOpen ? 'Abierto' : 'Cerrado'}
-            </Text>
-          </View>
-        </View>
-      </Pressable>
-    </Link>
-  )
-})
-
-const RestaurantCardExtended = memo(({ restaurant, showDistance }: Omit<RestaurantCardProps, 'variant'>) => {
-  const handlePress = () => {
-    analytics.track('CardTapped', {
-      restaurantId: restaurant.id,
-      restaurantName: restaurant.name,
-      variant: 'B',
-    })
-  }
-
-  return (
-    <Link href={`/restaurant/${restaurant.id}`} asChild>
-      <Pressable style={styles.cardExtended} onPress={handlePress}>
-        <Image
-          source={{ uri: restaurant.imageUrl }}
-          style={styles.imageExtended}
-          contentFit="cover"
-          transition={200}
-        />
-        <View style={styles.contentExtended}>
-          <View style={styles.headerRowExtended}>
-            <Text style={styles.nameExtended} numberOfLines={1}>
-              {restaurant.name}
-            </Text>
-            <View style={styles.statusRowExtended}>
+            <View style={styles.metaRow}>
+              <Text style={styles.category}>{restaurant.category}</Text>
+              <Text style={styles.dot}>-</Text>
+              <Text style={styles.price}>{formatPriceRange(restaurant.priceRange)}</Text>
+              {showDistance && (
+                <>
+                  <Text style={styles.dot}>-</Text>
+                  <Text style={styles.distance}>{formatDistance(restaurant.distance)}</Text>
+                </>
+              )}
+            </View>
+            <View style={styles.statusRow}>
               <View style={[styles.statusDot, restaurant.isOpen ? styles.open : styles.closed]} />
-              <Text style={[styles.statusText, restaurant.isOpen ? styles.openText : styles.closedText]}>
+              <Text
+                style={[styles.statusText, restaurant.isOpen ? styles.openText : styles.closedText]}
+              >
                 {restaurant.isOpen ? 'Abierto' : 'Cerrado'}
               </Text>
             </View>
           </View>
-          <Text style={styles.descriptionExtended} numberOfLines={2}>
-            {restaurant.description}
-          </Text>
-          <View style={styles.tagsRow}>
-            {restaurant.tags.slice(0, 3).map((tag) => (
-              <View key={tag} style={styles.tag}>
-                <Text style={styles.tagText}>{tag}</Text>
-              </View>
-            ))}
-          </View>
-          <View style={styles.footerRow}>
-            <View style={styles.ratingBadgeExtended}>
-              <Text style={styles.star}>*</Text>
-              <Text style={styles.ratingTextExtended}>{formatRating(restaurant.rating)}</Text>
-              <Text style={styles.reviewCount}>({restaurant.reviewCount})</Text>
-            </View>
-            <Text style={styles.priceExtended}>{formatPriceRange(restaurant.priceRange)}</Text>
-            {showDistance && (
-              <Text style={styles.distanceExtended}>{formatDistance(restaurant.distance)}</Text>
-            )}
-          </View>
-        </View>
-      </Pressable>
-    </Link>
-  )
-})
-
-export const RestaurantCard = memo(({ restaurant, variant, showDistance = true }: RestaurantCardProps) => {
-  if (variant === 'B') {
-    return <RestaurantCardExtended restaurant={restaurant} showDistance={showDistance} />
+        </Pressable>
+      </Link>
+    )
   }
-  return <RestaurantCardCompact restaurant={restaurant} showDistance={showDistance} />
-})
+)
+
+const RestaurantCardExtended = memo(
+  ({ restaurant, showDistance }: Omit<RestaurantCardProps, 'variant'>) => {
+    const handlePress = () => {
+      analytics.track('CardTapped', {
+        restaurantId: restaurant.id,
+        restaurantName: restaurant.name,
+        variant: 'B',
+      })
+    }
+
+    return (
+      <Link href={`/restaurant/${restaurant.id}`} asChild>
+        <Pressable style={styles.cardExtended} onPress={handlePress}>
+          <Image
+            source={{ uri: restaurant.imageUrl }}
+            style={styles.imageExtended}
+            contentFit="cover"
+            transition={200}
+          />
+          <View style={styles.contentExtended}>
+            <View style={styles.headerRowExtended}>
+              <Text style={styles.nameExtended} numberOfLines={1}>
+                {restaurant.name}
+              </Text>
+              <View style={styles.statusRowExtended}>
+                <View style={[styles.statusDot, restaurant.isOpen ? styles.open : styles.closed]} />
+                <Text
+                  style={[
+                    styles.statusText,
+                    restaurant.isOpen ? styles.openText : styles.closedText,
+                  ]}
+                >
+                  {restaurant.isOpen ? 'Abierto' : 'Cerrado'}
+                </Text>
+              </View>
+            </View>
+            <Text style={styles.descriptionExtended} numberOfLines={2}>
+              {restaurant.description}
+            </Text>
+            <View style={styles.tagsRow}>
+              {restaurant.tags.slice(0, 3).map((tag) => (
+                <View key={tag} style={styles.tag}>
+                  <Text style={styles.tagText}>{tag}</Text>
+                </View>
+              ))}
+            </View>
+            <View style={styles.footerRow}>
+              <View style={styles.ratingBadgeExtended}>
+                <Text style={styles.star}>*</Text>
+                <Text style={styles.ratingTextExtended}>{formatRating(restaurant.rating)}</Text>
+                <Text style={styles.reviewCount}>({restaurant.reviewCount})</Text>
+              </View>
+              <Text style={styles.priceExtended}>{formatPriceRange(restaurant.priceRange)}</Text>
+              {showDistance && (
+                <Text style={styles.distanceExtended}>{formatDistance(restaurant.distance)}</Text>
+              )}
+            </View>
+          </View>
+        </Pressable>
+      </Link>
+    )
+  }
+)
+
+export const RestaurantCard = memo(
+  ({ restaurant, variant, showDistance = true }: RestaurantCardProps) => {
+    if (variant === 'B') {
+      return <RestaurantCardExtended restaurant={restaurant} showDistance={showDistance} />
+    }
+    return <RestaurantCardCompact restaurant={restaurant} showDistance={showDistance} />
+  }
+)
 
 RestaurantCardCompact.displayName = 'RestaurantCardCompact'
 RestaurantCardExtended.displayName = 'RestaurantCardExtended'

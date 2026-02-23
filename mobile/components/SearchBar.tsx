@@ -53,7 +53,9 @@ export const SearchBar = ({
         <Pressable style={styles.clearButton} onPress={handleClear}>
           <View style={styles.clearIcon}>
             <View style={[styles.clearBar, { transform: [{ rotate: '45deg' }] }]} />
-            <View style={[styles.clearBar, { position: 'absolute', transform: [{ rotate: '-45deg' }] }]} />
+            <View
+              style={[styles.clearBar, { position: 'absolute', transform: [{ rotate: '-45deg' }] }]}
+            />
           </View>
         </Pressable>
       )}

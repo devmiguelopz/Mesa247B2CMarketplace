@@ -1,11 +1,5 @@
 import { useEffect, useState, useCallback } from 'react'
-import {
-  View,
-  Text,
-  FlatList,
-  StyleSheet,
-  ActivityIndicator,
-} from 'react-native'
+import { View, Text, FlatList, StyleSheet, ActivityIndicator } from 'react-native'
 import { useAtomValue } from 'jotai'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useRestaurants } from '../../hooks/useRestaurants'
@@ -27,16 +21,10 @@ export default function SearchScreen() {
   const [searchInput, setSearchInput] = useState('')
   const debouncedQuery = useDebounce(searchInput, 400)
 
-  const {
-    restaurants,
-    totalCount,
-    isLoading,
-    isFetchingNextPage,
-    hasNextPage,
-    fetchNextPage,
-  } = useRestaurants({
-    q: debouncedQuery,
-  })
+  const { restaurants, totalCount, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
+    useRestaurants({
+      q: debouncedQuery,
+    })
 
   useEffect(() => {
     analytics.screen('SearchScreen')
@@ -127,10 +115,7 @@ export default function SearchScreen() {
           renderItem={renderItem}
           keyExtractor={keyExtractor}
           getItemLayout={getItemLayout}
-          contentContainerStyle={[
-            styles.listContent,
-            { paddingBottom: insets.bottom + 16 },
-          ]}
+          contentContainerStyle={[styles.listContent, { paddingBottom: insets.bottom + 16 }]}
           contentInsetAdjustmentBehavior="automatic"
           showsVerticalScrollIndicator={false}
           onEndReached={handleLoadMore}

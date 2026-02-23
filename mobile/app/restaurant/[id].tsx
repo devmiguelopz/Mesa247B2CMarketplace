@@ -1,17 +1,16 @@
 import { useEffect } from 'react'
-import {
-  View,
-  Text,
-  ScrollView,
-  Pressable,
-  StyleSheet,
-  ActivityIndicator,
-} from 'react-native'
+import { View, Text, ScrollView, Pressable, StyleSheet, ActivityIndicator } from 'react-native'
 import { useLocalSearchParams, router } from 'expo-router'
 import { Image } from 'expo-image'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useRestaurantDetail } from '../../hooks/useRestaurantDetail'
-import { formatCurrency, formatRating, formatDistance, formatPriceRange, formatReviewCount } from '../../lib/format'
+import {
+  formatCurrency,
+  formatRating,
+  formatDistance,
+  formatPriceRange,
+  formatReviewCount,
+} from '../../lib/format'
 import { analytics } from '../../tracking'
 
 export default function RestaurantDetailScreen() {
@@ -70,7 +69,9 @@ export default function RestaurantDetailScreen() {
           <View style={styles.titleRow}>
             <Text style={styles.name}>{restaurant.name}</Text>
             <View style={[styles.statusBadge, restaurant.isOpen ? styles.open : styles.closed]}>
-              <Text style={[styles.statusText, restaurant.isOpen ? styles.openText : styles.closedText]}>
+              <Text
+                style={[styles.statusText, restaurant.isOpen ? styles.openText : styles.closedText]}
+              >
                 {restaurant.isOpen ? 'Abierto' : 'Cerrado'}
               </Text>
             </View>
@@ -80,7 +81,9 @@ export default function RestaurantDetailScreen() {
             <View style={styles.ratingContainer}>
               <Text style={styles.star}>*</Text>
               <Text style={styles.rating}>{formatRating(restaurant.rating)}</Text>
-              <Text style={styles.reviewCount}>({formatReviewCount(restaurant.reviewCount)} resenas)</Text>
+              <Text style={styles.reviewCount}>
+                ({formatReviewCount(restaurant.reviewCount)} resenas)
+              </Text>
             </View>
             <Text style={styles.separator}>-</Text>
             <Text style={styles.category}>{restaurant.category}</Text>
@@ -112,12 +115,16 @@ export default function RestaurantDetailScreen() {
           <View style={styles.infoCard}>
             <View style={styles.infoRow}>
               <Text style={styles.infoLabel}>Direccion</Text>
-              <Text style={styles.infoValue} selectable>{restaurant.address}</Text>
+              <Text style={styles.infoValue} selectable>
+                {restaurant.address}
+              </Text>
             </View>
             <View style={styles.infoDivider} />
             <View style={styles.infoRow}>
               <Text style={styles.infoLabel}>Telefono</Text>
-              <Text style={styles.infoValue} selectable>{restaurant.phone}</Text>
+              <Text style={styles.infoValue} selectable>
+                {restaurant.phone}
+              </Text>
             </View>
             <View style={styles.infoDivider} />
             <View style={styles.infoRow}>
@@ -162,7 +169,8 @@ export default function RestaurantDetailScreen() {
           <Text style={styles.sectionTitle}>Ubicacion</Text>
           <View style={styles.locationCard}>
             <Text style={styles.coordinates} selectable>
-              Lat: {restaurant.coordinates.lat.toFixed(4)}, Lng: {restaurant.coordinates.lng.toFixed(4)}
+              Lat: {restaurant.coordinates.lat.toFixed(4)}, Lng:{' '}
+              {restaurant.coordinates.lng.toFixed(4)}
             </Text>
           </View>
         </View>

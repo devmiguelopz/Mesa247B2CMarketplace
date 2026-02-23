@@ -2,38 +2,39 @@
 
 Este documento contiene los diagramas de arquitectura del proyecto Mesa247 B2C Marketplace en formato Mermaid.
 
-## 1. Data Flow: Componente UI a Fake API
+## 1. Data Flow: useInfiniteQuery a Fake API (Web)
 
-Este diagrama muestra el flujo completo de datos desde un componente de UI hasta la Fake API y de regreso, pasando por TanStack Query.
+Este diagrama muestra el flujo completo de datos desde la UI hasta la Fake API, pasando por TanStack Query v5 con `useInfiniteQuery`.
 
 ```mermaid
 flowchart TB
-    subgraph UI["Componente UI"]
+    subgraph UI["Componentes UI"]
+        RLP[RestaurantListPage]
         RC[RestaurantCard]
-        RL[RestaurantList]
+        SK[RestaurantCardSkeleton]
     end
 
     subgraph Hooks["Custom Hooks"]
-        UR[useRestaurants]
-        URD[useRestaurantDetail]
+        UR["useRestaurants()"]
+        UIQ["useInfiniteQuery"]
     end
 
-    subgraph TQ["TanStack Query"]
-        UQ[useQuery]
-        QC[Query Cache]
-        QK["Query Keys Factory<br/>restaurantKeys.list(params)"]
+    subgraph TQ["TanStack Query v5"]
+        QK["restaurantKeys.list(params)"]
+        QC[(Query Cache)]
+        FNP["fetchNextPage()"]
     end
 
     subgraph API["Fake API Layer"]
-        FA[fakeApi.getRestaurants]
-        LS["Latency Simulation<br/>(200-600ms)"]
-        ES["Error Simulation<br/>(5% probability)"]
+        FA["fetchRestaurants(params)"]
+        LS["Latencia: 200-600ms"]
+        ES["Error: 5% prob"]
         JSON[(restaurants.json)]
     end
 
-    RL --> UR
-    UR --> UQ
-    UQ --> QK
+    RLP --> UR
+    UR --> UIQ
+    UIQ --> QK
     QK --> QC
 
     QC -->|cache miss| FA
@@ -41,137 +42,219 @@ flowchart TB
     LS --> ES
     ES --> JSON
     JSON --> ES
-    ES -->|response/error| LS
+    ES --> LS
     LS --> FA
-    FA --> QC
-    QC -->|cache hit| UQ
+    FA -->|PaginatedResponse| QC
+    QC -->|cache hit| UIQ
 
-    UQ -->|data/isLoading/error| UR
-    UR --> RL
-    RL --> RC
+    UIQ -->|data, isLoading, fetchNextPage| UR
+    UR --> RLP
+    RLP -->|isLoading| SK
+    RLP -->|data| RC
+
+    RLP -->|onEndReached| FNP
+    FNP -->|pageParam + 1| FA
 
     style QC fill:#e1f5fe
     style JSON fill:#fff3e0
+    style FNP fill:#c8e6c9
 ```
 
 ### Flujo detallado
 
-1. **RestaurantList** llama al hook `useRestaurants(params)`
-2. El hook usa `useQuery` con una key factory: `restaurantKeys.list(params)`
+1. `RestaurantListPage` llama al hook `useRestaurants(params)`
+2. El hook usa `useInfiniteQuery` con key factory: `restaurantKeys.list(params)`
 3. TanStack Query verifica el cache:
    - **Cache hit + fresh:** Retorna datos inmediatamente
    - **Cache hit + stale:** Retorna datos y refetcha en background
    - **Cache miss:** Ejecuta queryFn
-4. La queryFn llama a `fakeApi.getRestaurants(params)`
+4. La queryFn llama a `fetchRestaurants({ ...params, page: pageParam })`
 5. Fake API simula latencia (200-600ms) y errores (5%)
-6. La respuesta se guarda en cache y se retorna al componente
-7. El componente re-renderiza con los nuevos datos
+6. La respuesta (`PaginatedResponse<Restaurant>`) se guarda en cache
+7. Cuando el usuario hace scroll, `fetchNextPage()` carga la siguiente pagina
+8. Todas las paginas se acumulan en `data.pages[]`
 
 ---
 
-## 2. Tracking / Telemetry Pipeline
+## 2. Tracking Pipeline con Eventos Reales
 
-Este diagrama muestra como los eventos de usuario fluyen a traves de la capa de analytics hasta los providers concretos.
+Este diagrama muestra el flujo de eventos de analytics desde las acciones del usuario hasta el provider concreto.
 
 ```mermaid
 flowchart LR
-    subgraph UserActions["Acciones de Usuario"]
-        SA[Buscar restaurante]
-        FA[Aplicar filtro]
-        VR[Ver detalle]
-        EX[Ver variante A/B]
+    subgraph Actions["Acciones de Usuario"]
+        A1[Buscar restaurante]
+        A2[Aplicar filtro]
+        A3[Cambiar sort]
+        A4[Click en card]
+        A5[Ver detalle]
+        A6[Cargar mas]
+    end
+
+    subgraph Events["Eventos Tipados"]
+        E1["SearchPerformed\n{query, resultsCount}"]
+        E2["FilterApplied\n{filterType, filterValue}"]
+        E3["SortChanged\n{sort}"]
+        E4["RestaurantCardClicked\n{restaurantId, name}"]
+        E5["RestaurantViewed\n{restaurantId, name, slug}"]
+        E6["LoadMoreClicked\n{page}"]
+        E7["ExperimentExposed\n{experiment, variant}"]
     end
 
     subgraph Facade["Analytics Facade"]
-        T["track(event, payload)"]
+        T["track(eventName, payload)"]
         I["identify(userId)"]
-        S["screen(name)"]
+        S["screen(screenName)"]
     end
 
-    subgraph Interface["AnalyticsProvider Interface"]
-        AP["{ track, identify, screen }"]
+    subgraph Provider["AnalyticsProvider"]
+        CP["ConsoleProvider\nconsole.log()"]
+        SP["SegmentProvider\nanalytics.track()"]
     end
 
-    subgraph Providers["Providers Concretos"]
-        CP["ConsoleProvider<br/>(desarrollo)"]
-        SP["SegmentProvider<br/>(produccion)"]
-        AMP["AmplitudeProvider<br/>(alternativa)"]
-        MP["MixpanelProvider<br/>(alternativa)"]
-    end
+    A1 --> E1
+    A2 --> E2
+    A3 --> E3
+    A4 --> E4
+    A5 --> E5
+    A6 --> E6
 
-    subgraph Events["Eventos Definidos"]
-        E1["SearchPerformed<br/>{query, resultsCount}"]
-        E2["FilterApplied<br/>{filterType, value}"]
-        E3["RestaurantViewed<br/>{restaurantId, name}"]
-        E4["ExperimentExposed<br/>{experimentId, variant}"]
-    end
+    E1 --> T
+    E2 --> T
+    E3 --> T
+    E4 --> T
+    E5 --> T
+    E6 --> T
+    E7 --> T
 
-    SA --> T
-    FA --> T
-    VR --> T
-    EX --> T
-
-    T --> AP
-    I --> AP
-    S --> AP
-
-    AP --> CP
-    AP -.-> SP
-    AP -.-> AMP
-    AP -.-> MP
-
-    E1 -.-> T
-    E2 -.-> T
-    E3 -.-> T
-    E4 -.-> T
+    T --> CP
+    T -.->|produccion| SP
 
     style CP fill:#c8e6c9
     style SP fill:#e0e0e0
-    style AMP fill:#e0e0e0
-    style MP fill:#e0e0e0
 ```
 
-### Componentes
+### Eventos implementados
 
-| Componente | Responsabilidad |
-|------------|-----------------|
-| **Analytics Facade** | API publica que usan los features. Siempre la misma independiente del provider. |
-| **AnalyticsProvider Interface** | Contrato que deben implementar todos los providers. |
-| **ConsoleProvider** | Implementacion de desarrollo: `console.log` de eventos. |
-| **SegmentProvider** | Implementacion de produccion: envia a Segment.io. |
+| Evento | Payload | Ubicacion |
+|--------|---------|-----------|
+| `SearchPerformed` | `{ query, resultsCount }` | `useRestaurants` (mobile), `RestaurantListPage` (web) |
+| `FilterApplied` | `{ filterType, filterValue }` | `FiltersSheet`, `FilterSheet` |
+| `SortChanged` | `{ sort }` | `SortSelector`, `SortPicker` |
+| `RestaurantCardClicked` | `{ restaurantId, restaurantName }` | `RestaurantCard` |
+| `RestaurantViewed` | `{ restaurantId, restaurantName, slug }` | `useRestaurantDetail` |
+| `LoadMoreClicked` | `{ page }` | `RestaurantListPage` |
+| `ExperimentExposed` | `{ experiment, variant }` | `getVariant()` |
+| `AppOpened` | `{ timestamp }` | `_layout.tsx` (mobile) |
+| `PageChanged` | `{ action: 'load_more' }` | `HomeScreen` (mobile) |
 
 ---
 
-## 3. Arquitectura de Capas - Web y Mobile
+## 3. Feature Flags / A/B Testing Flow
 
-Este diagrama muestra la estructura de capas de ambas aplicaciones y sus responsabilidades.
+Este diagrama muestra el flujo de asignacion y persistencia de variantes para el experimento `restaurant_card_layout`.
+
+```mermaid
+stateDiagram-v2
+    [*] --> CheckStorage: getVariant(experimentId)
+
+    CheckStorage --> StorageHit: Variante guardada
+    CheckStorage --> StorageMiss: No existe
+
+    StorageHit --> ReturnVariant: Leer de storage
+
+    StorageMiss --> RandomAssign: Math.random() < 0.5
+    RandomAssign --> VariantA: true
+    RandomAssign --> VariantB: false
+    VariantA --> Persist: variant = A
+    VariantB --> Persist: variant = B
+    Persist --> TrackExposure: track ExperimentExposed
+    TrackExposure --> ReturnVariant
+
+    ReturnVariant --> RenderCard: Renderizar UI
+
+    RenderCard --> CardCompact: variant A (112px)
+    RenderCard --> CardExpanded: variant B (300px)
+
+    CardCompact --> [*]
+    CardExpanded --> [*]
+
+    note right of CheckStorage
+        Web: localStorage
+        Mobile: AsyncStorage
+    end note
+
+    note right of TrackExposure
+        Solo en primera asignacion
+    end note
+```
+
+### Secuencia detallada
+
+```mermaid
+sequenceDiagram
+    participant C as RestaurantCard
+    participant FF as experiment-service
+    participant S as Storage
+    participant A as Analytics
+
+    C->>FF: getVariant('restaurant_card_layout')
+    FF->>S: get('mesa247_experiments')
+
+    alt Variante existe
+        S-->>FF: {variant: 'A', assignedAt: ...}
+        FF-->>C: 'A'
+    else Primera visita
+        S-->>FF: null
+        FF->>FF: Math.random() < 0.5 ? 'A' : 'B'
+        FF->>S: set('mesa247_experiments', {variant, timestamp})
+        FF->>A: track('ExperimentExposed', {experiment, variant})
+        FF-->>C: 'A' o 'B'
+    end
+
+    C->>C: Renderizar variante A (112px) o B (300px)
+```
+
+### Garantias del sistema
+
+| Garantia | Como se logra |
+|----------|---------------|
+| **Consistencia** | Una vez asignada, la variante se guarda y nunca cambia |
+| **Persistencia** | localStorage (web) / AsyncStorage (mobile) sobreviven cierres |
+| **Tracking** | Cada exposicion se trackea para analisis posterior |
+| **Sin sesgo** | Asignacion aleatoria 50/50 |
+
+---
+
+## 4. Arquitectura de Capas - Web y Mobile
+
+Este diagrama muestra la estructura de capas de ambas aplicaciones y sus dependencias.
 
 ```mermaid
 flowchart TB
-    subgraph Web["Web (Vite + React)"]
+    subgraph Web["Web (Vite + React 19)"]
         direction TB
-        WP["pages/<br/>Rutas y composicion"]
-        WF["features/<br/>Logica de negocio + UI"]
-        WC["components/<br/>UI reutilizable"]
-        WH["hooks/<br/>Hooks compartidos"]
-        WL["lib/<br/>Utilidades"]
-        WA["api/<br/>Fake API"]
-        WT["tracking/<br/>Analytics"]
-        WE["experiments/<br/>Feature flags"]
-        WO["observability/<br/>Logger, metrics"]
+        WP["pages/\nRestaurantListPage\nRestaurantDetailPage\nNotFoundPage"]
+        WF["features/\nrestaurants/ search/ filters/"]
+        WC["components/\nshadcn/ui (13+) + EmptyState + ErrorState"]
+        WH["hooks/\nuseDebounce\nuseTrackEvent\nuseTrackScreenView"]
+        WL["lib/\nquery-keys query-client atoms utils"]
+        WA["api/\nfake-api.ts (4 funciones)"]
+        WT["tracking/\nanalytics facade + ConsoleProvider"]
+        WE["experiments/\ngetVariant() + useExperiment"]
+        WO["observability/\nlogger metrics error-reporter error-boundary"]
     end
 
-    subgraph Mobile["Mobile (Expo + RN)"]
+    subgraph Mobile["Mobile (Expo SDK 52 + RN)"]
         direction TB
-        MP["app/<br/>Rutas (file-based)"]
-        MF["features/<br/>Logica de negocio + UI"]
-        MC["components/<br/>UI nativa"]
-        MH["hooks/<br/>Hooks compartidos"]
-        ML["lib/<br/>Utilidades"]
-        MA["api/<br/>Fake API"]
-        MT["tracking/<br/>Analytics"]
-        ME["experiments/<br/>Feature flags"]
-        MO["observability/<br/>Logger, metrics"]
+        MA["app/\n_layout (tabs) restaurant/[id]"]
+        MC["components/\nRestaurantCard FilterSheet SortPicker SearchBar"]
+        MH["hooks/\nuseRestaurants useRestaurantDetail useFilters useDebounce"]
+        ML["lib/\nquery-client query-keys format"]
+        MAI["api/\nfake-api.ts"]
+        MT["tracking/\nanalytics + ConsoleProvider"]
+        ME["experiments/\ninitExperiments getVariant atoms"]
+        MO["observability/\nConsoleLogger ConsoleMetrics ConsoleErrorReporter"]
     end
 
     WP --> WF
@@ -183,156 +266,131 @@ flowchart TB
     WH --> WL
     WF --> WO
 
-    MP --> MF
-    MF --> MC
-    MF --> MH
-    MF --> MA
-    MF --> MT
-    MF --> ME
+    MA --> MC
+    MC --> MH
+    MH --> MAI
+    MH --> MT
+    MH --> ME
     MH --> ML
-    MF --> MO
+    MA --> MO
 
     style WP fill:#bbdefb
-    style MP fill:#bbdefb
+    style MA fill:#bbdefb
     style WA fill:#fff3e0
-    style MA fill:#fff3e0
+    style MAI fill:#fff3e0
     style WT fill:#e1bee7
     style MT fill:#e1bee7
+    style WE fill:#c8e6c9
+    style ME fill:#c8e6c9
 ```
 
 ### Capas y responsabilidades
 
-| Capa | Responsabilidad | Dependencias |
-|------|-----------------|--------------|
-| **pages/app** | Rutas, composicion de features | features |
-| **features** | Logica de dominio + UI especifica | components, hooks, api, tracking, experiments |
-| **components** | UI generica reutilizable | lib |
-| **hooks** | Logica compartida entre features | lib, api |
-| **lib** | Utilidades puras (formatters, validators) | ninguna |
-| **api** | Acceso a datos (Fake API hoy, real manana) | types |
-| **tracking** | Analytics facade con providers | ninguna |
-| **experiments** | Feature flags y A/B testing | tracking (para exposures) |
-| **observability** | Logging, metricas, error reporting | ninguna |
+| Capa | Web | Mobile | Responsabilidad |
+|------|-----|--------|-----------------|
+| **Rutas** | `pages/` | `app/` | Composicion de features, navigation |
+| **Features** | `features/` | `components/` + `hooks/` | Logica de negocio + UI especifica |
+| **UI** | `components/ui/` shadcn | `components/` nativo | UI reutilizable |
+| **Hooks** | `hooks/` | `hooks/` | Logica compartida |
+| **Lib** | `lib/` | `lib/` | Utilidades puras |
+| **API** | `api/` | `api/` | Acceso a datos |
+| **Tracking** | `tracking/` | `tracking/` | Analytics facade |
+| **Experiments** | `experiments/` | `experiments/` | Feature flags A/B |
+| **Observability** | `observability/` | `observability/` | Logging, errors |
 
 ---
 
-## 4. Feature Flags Flow
+## 5. Busqueda con Debounce
 
-Este diagrama muestra el flujo de asignacion y persistencia de variantes para experimentos A/B.
-
-```mermaid
-stateDiagram-v2
-    [*] --> CheckStorage: getVariant(experimentId)
-
-    CheckStorage --> StorageHit: Existe variante guardada
-    CheckStorage --> StorageMiss: No existe variante
-
-    StorageHit --> ReturnVariant: Leer variante de storage
-
-    StorageMiss --> RandomAssign: Asignar variante aleatoria
-    RandomAssign --> PersistVariant: Guardar en storage
-    PersistVariant --> ReturnVariant
-
-    ReturnVariant --> TrackExposure: track('ExperimentExposed')
-    TrackExposure --> RenderVariant: Renderizar UI
-
-    RenderVariant --> [*]
-
-    note right of CheckStorage
-        Web: localStorage
-        Mobile: AsyncStorage
-    end note
-
-    note right of RandomAssign
-        Math.random() < 0.5
-        ? 'compact' : 'detailed'
-    end note
-
-    note right of TrackExposure
-        {experimentId, variant}
-    end note
-```
-
-### Secuencia detallada
-
-```mermaid
-sequenceDiagram
-    participant C as Componente
-    participant FF as FeatureFlagService
-    participant S as Storage
-    participant A as Analytics
-
-    C->>FF: getVariant('restaurant_card_layout')
-    FF->>S: get('exp_restaurant_card_layout')
-
-    alt Variante existe
-        S-->>FF: 'compact'
-        FF->>A: track('ExperimentExposed', {variant: 'compact'})
-        FF-->>C: 'compact'
-    else Variante no existe
-        S-->>FF: null
-        FF->>FF: randomAssign(['compact', 'detailed'])
-        FF->>S: set('exp_restaurant_card_layout', 'detailed')
-        FF->>A: track('ExperimentExposed', {variant: 'detailed'})
-        FF-->>C: 'detailed'
-    end
-
-    C->>C: renderizar variante
-```
-
-### Uso en codigo
-
-```typescript
-const variant = featureFlags.getVariant('restaurant_card_layout')
-
-if (variant === 'compact') {
-  return <RestaurantCardCompact restaurant={restaurant} />
-} else {
-  return <RestaurantCardDetailed restaurant={restaurant} />
-}
-```
-
-### Garantias del sistema
-
-| Garantia | Como se logra |
-|----------|---------------|
-| **Consistencia** | Una vez asignada, la variante se guarda y nunca cambia |
-| **Persistencia** | localStorage (web) / AsyncStorage (mobile) sobreviven cierres de app |
-| **Tracking** | Cada exposicion se trackea para analisis posterior |
-| **Sin sesgo** | Asignacion aleatoria 50/50 (configurable por experimento) |
-
----
-
-## 5. Diagrama de Secuencia: Busqueda con Debounce
+Este diagrama muestra el flujo de busqueda con debounce de 400ms en mobile (similar en web con 300ms).
 
 ```mermaid
 sequenceDiagram
     participant U as Usuario
     participant SB as SearchBar
-    participant D as useDebounce
+    participant DB as useDebounce(400ms)
     participant UR as useRestaurants
-    participant TQ as TanStack Query
+    participant QC as QueryClient
     participant API as Fake API
 
-    U->>SB: Escribe "sus"
-    SB->>D: setQuery("sus")
-    Note over D: Timer 300ms
     U->>SB: Escribe "sush"
-    SB->>D: setQuery("sush")
-    Note over D: Reset timer
+    SB->>DB: setQuery("sush")
+    Note over DB: Espera 400ms...
     U->>SB: Escribe "sushi"
-    SB->>D: setQuery("sushi")
-    Note over D: Timer 300ms
+    SB->>DB: setQuery("sushi")
+    Note over DB: Reinicia timer
+    Note over DB: 400ms sin cambios
 
-    D-->>SB: debouncedQuery = "sushi"
-    SB->>UR: useRestaurants({q: "sushi"})
-    UR->>TQ: useQuery(restaurantKeys.list({q: "sushi"}))
-    TQ->>API: getRestaurants({q: "sushi"})
-    Note over API: Latencia 200-600ms
-    API-->>TQ: {data: [...], meta: {...}}
-    TQ-->>UR: {data, isLoading: false}
-    UR-->>SB: restaurants[]
-    SB->>U: Renderiza resultados
+    DB->>UR: debouncedQuery = "sushi"
+    UR->>QC: queryKey: ['restaurants', 'list', {q: 'sushi'}]
+
+    alt Cache hit
+        QC-->>UR: Datos cacheados
+    else Cache miss
+        QC->>API: fetchRestaurants({q: 'sushi'})
+        Note over API: 200-600ms latencia
+        API-->>QC: PaginatedResponse<Restaurant>
+        QC-->>UR: Datos frescos
+    end
+
+    UR-->>SB: restaurants, totalCount
+    SB->>SB: Renderizar resultados
+
+    UR->>UR: track('SearchPerformed', {query, resultsCount})
+```
+
+### Implementacion del debounce
+
+```typescript
+export function useDebounce<T>(value: T, delay: number): T {
+  const [debouncedValue, setDebouncedValue] = useState(value)
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedValue(value)
+    }, delay)
+
+    return () => clearTimeout(timer)
+  }, [value, delay])
+
+  return debouncedValue
+}
+```
+
+### Flujo en SearchBar (mobile)
+
+```mermaid
+flowchart LR
+    subgraph Input["TextInput"]
+        TI["onChangeText"]
+    end
+
+    subgraph Hook["useDebounce"]
+        SQ["searchQuery"]
+        DQ["debouncedQuery"]
+        TM["setTimeout 400ms"]
+    end
+
+    subgraph Query["useRestaurants"]
+        QK["queryKey con q"]
+        FN["fetchRestaurants"]
+    end
+
+    subgraph UI["Resultados"]
+        FL["FlatList"]
+        ES["EmptyState"]
+    end
+
+    TI --> SQ
+    SQ --> TM
+    TM --> DQ
+    DQ --> QK
+    QK --> FN
+    FN --> FL
+    FN --> ES
+
+    style TM fill:#fff3e0
+    style DQ fill:#c8e6c9
 ```
 
 ---
@@ -341,8 +399,8 @@ sequenceDiagram
 
 | Diagrama | Descripcion |
 |----------|-------------|
-| [Data Flow](#1-data-flow-componente-ui-a-fake-api) | Flujo de datos UI a API |
-| [Tracking](#2-tracking--telemetry-pipeline) | Pipeline de analytics |
-| [Arquitectura](#3-arquitectura-de-capas---web-y-mobile) | Capas del proyecto |
-| [Feature Flags](#4-feature-flags-flow) | Experimentos A/B |
-| [Busqueda](#5-diagrama-de-secuencia-busqueda-con-debounce) | Debounce en accion |
+| [Data Flow](#1-data-flow-useinfinitequery-a-fake-api-web) | Flujo de datos con useInfiniteQuery y cache |
+| [Tracking](#2-tracking-pipeline-con-eventos-reales) | Pipeline de analytics con eventos tipados |
+| [Feature Flags](#3-feature-flags--ab-testing-flow) | Experimentos A/B con persistencia local |
+| [Arquitectura](#4-arquitectura-de-capas---web-y-mobile) | Capas del proyecto web y mobile |
+| [Busqueda](#5-busqueda-con-debounce) | Flujo de busqueda con debounce 400ms |

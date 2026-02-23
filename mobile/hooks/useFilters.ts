@@ -1,6 +1,11 @@
 import { useAtom } from 'jotai'
 import { useCallback } from 'react'
-import { filtersAtom, sortAtom, searchQueryAtom, activeFiltersCountAtom } from '../atoms/filters.atom'
+import {
+  filtersAtom,
+  sortAtom,
+  searchQueryAtom,
+  activeFiltersCountAtom,
+} from '../atoms/filters.atom'
 import { RestaurantFilters, SortCriteria } from '../types/restaurant.types'
 import { analytics } from '../tracking'
 
