@@ -2,10 +2,10 @@ import React, { memo } from 'react'
 import { View, Text, Pressable, StyleSheet } from 'react-native'
 import { Image } from 'expo-image'
 import { Link } from 'expo-router'
-import { Restaurant } from '../types/restaurant.types'
-import { ExperimentVariant } from '../experiments/types'
-import { formatRating, formatDistance, formatPriceRange } from '../lib/format'
-import { analytics } from '../tracking'
+import { Restaurant, CATEGORY_LABELS } from '../../../types/restaurant.types'
+import { ExperimentVariant } from '../../../experiments/types'
+import { formatRating, formatDistance, formatPriceRange } from '../../../lib/format'
+import { analytics } from '../../../tracking'
 
 interface RestaurantCardProps {
   restaurant: Restaurant
@@ -43,7 +43,9 @@ const RestaurantCardCompact = memo(
               </View>
             </View>
             <View style={styles.metaRow}>
-              <Text style={styles.category}>{restaurant.category}</Text>
+              <Text style={styles.category}>
+                {CATEGORY_LABELS[restaurant.category] ?? restaurant.category}
+              </Text>
               <Text style={styles.dot}>-</Text>
               <Text style={styles.price}>{formatPriceRange(restaurant.priceRange)}</Text>
               {showDistance && (

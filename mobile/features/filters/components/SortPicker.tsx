@@ -1,6 +1,6 @@
 import React from 'react'
 import { View, Text, Pressable, StyleSheet, Modal, ScrollView } from 'react-native'
-import { SortCriteria } from '../types/restaurant.types'
+import { SortCriteria, SORT_OPTIONS } from '../../../types/restaurant.types'
 
 interface SortPickerProps {
   visible: boolean
@@ -9,18 +9,14 @@ interface SortPickerProps {
   onSelect: (sort: SortCriteria) => void
 }
 
-interface SortOption {
-  value: SortCriteria
-  label: string
-  description: string
+const SORT_DESCRIPTIONS: Record<SortCriteria, string> = {
+  rating_desc: 'De mayor a menor rating',
+  distance_asc: 'Por distancia',
+  price_asc: 'De mas barato a mas caro',
+  price_desc: 'De mas caro a mas barato',
+  name_asc: 'Orden alfabetico',
+  newest: 'Los mas recientes primero',
 }
-
-const SORT_OPTIONS: SortOption[] = [
-  { value: 'rating_desc', label: 'Mejor calificados', description: 'De mayor a menor rating' },
-  { value: 'distance_asc', label: 'Mas cercanos', description: 'Por distancia' },
-  { value: 'price_asc', label: 'Precio menor', description: 'De mas barato a mas caro' },
-  { value: 'name_asc', label: 'Nombre A-Z', description: 'Orden alfabetico' },
-]
 
 export const SortPicker = ({ visible, onClose, currentSort, onSelect }: SortPickerProps) => {
   const handleSelect = (sort: SortCriteria) => {
@@ -53,7 +49,7 @@ export const SortPicker = ({ visible, onClose, currentSort, onSelect }: SortPick
                 >
                   {option.label}
                 </Text>
-                <Text style={styles.optionDescription}>{option.description}</Text>
+                <Text style={styles.optionDescription}>{SORT_DESCRIPTIONS[option.value]}</Text>
               </View>
               {currentSort === option.value && (
                 <View style={styles.checkmark}>

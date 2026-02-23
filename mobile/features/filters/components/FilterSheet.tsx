@@ -1,8 +1,12 @@
 import React, { useEffect } from 'react'
 import { View, Text, Modal, Pressable, ScrollView, StyleSheet } from 'react-native'
 import { useForm, Controller } from 'react-hook-form'
-import { RestaurantFilters } from '../types/restaurant.types'
-import { getCategories, getAllTags } from '../api/fake-api'
+import {
+  RestaurantFilters,
+  RestaurantCategory,
+  CATEGORY_LABELS,
+} from '../../../types/restaurant.types'
+import { getAllTags } from '../../../api/fake-api'
 
 interface FilterSheetProps {
   visible: boolean
@@ -12,9 +16,9 @@ interface FilterSheetProps {
   onClear: () => void
 }
 
-const PRICE_RANGES = [1, 2, 3, 4]
+const PRICE_RANGES = [1, 2, 3, 4] as const
 const RATING_OPTIONS = [3, 3.5, 4, 4.5]
-const CATEGORIES = getCategories()
+const CATEGORIES = Object.keys(CATEGORY_LABELS) as RestaurantCategory[]
 const ALL_TAGS = getAllTags().slice(0, 12)
 
 export const FilterSheet = ({ visible, onClose, filters, onApply, onClear }: FilterSheetProps) => {
@@ -71,7 +75,7 @@ export const FilterSheet = ({ visible, onClose, filters, onApply, onClear }: Fil
                           value === category && styles.optionChipTextActive,
                         ]}
                       >
-                        {category}
+                        {CATEGORY_LABELS[category]}
                       </Text>
                     </Pressable>
                   ))}

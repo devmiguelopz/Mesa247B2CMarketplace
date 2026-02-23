@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react'
 import { View, TextInput, Pressable, StyleSheet } from 'react-native'
-import { useDebounce } from '../hooks/useDebounce'
+import { useDebounce } from '../../../hooks/useDebounce'
 import { useEffect } from 'react'
 
 interface SearchBarProps {

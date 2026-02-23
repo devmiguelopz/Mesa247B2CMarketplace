@@ -1,23 +1,58 @@
-import React from 'react'
-import { View, StyleSheet } from 'react-native'
+import React, { useEffect, useRef } from 'react'
+import { View, Animated, StyleSheet } from 'react-native'
 
-interface LoadingCardProps {
+interface RestaurantCardSkeletonProps {
   variant?: 'compact' | 'extended'
 }
 
-export const LoadingCard = ({ variant = 'compact' }: LoadingCardProps) => {
+const useShimmer = () => {
+  const opacity = useRef(new Animated.Value(0.4)).current
+
+  useEffect(() => {
+    const animation = Animated.loop(
+      Animated.sequence([
+        Animated.timing(opacity, {
+          toValue: 1,
+          duration: 800,
+          useNativeDriver: true,
+        }),
+        Animated.timing(opacity, {
+          toValue: 0.4,
+          duration: 800,
+          useNativeDriver: true,
+        }),
+      ])
+    )
+    animation.start()
+    return () => animation.stop()
+  }, [opacity])
+
+  return opacity
+}
+
+const ShimmerBlock = ({
+  style,
+  opacity,
+}: {
+  style: Animated.WithAnimatedObject<object>
+  opacity: Animated.Value
+}) => <Animated.View style={[style, { opacity }]} />
+
+export const RestaurantCardSkeleton = ({ variant = 'compact' }: RestaurantCardSkeletonProps) => {
+  const opacity = useShimmer()
+
   if (variant === 'extended') {
     return (
       <View style={styles.cardExtended}>
-        <View style={styles.imageExtended} />
+        <ShimmerBlock style={styles.imageExtended} opacity={opacity} />
         <View style={styles.contentExtended}>
-          <View style={styles.titleLine} />
-          <View style={styles.textLine} />
-          <View style={styles.textLineShort} />
+          <ShimmerBlock style={styles.titleLine} opacity={opacity} />
+          <ShimmerBlock style={styles.textLine} opacity={opacity} />
+          <ShimmerBlock style={styles.textLineShort} opacity={opacity} />
           <View style={styles.tagsRow}>
-            <View style={styles.tagSkeleton} />
-            <View style={styles.tagSkeleton} />
-            <View style={styles.tagSkeleton} />
+            <ShimmerBlock style={styles.tagSkeleton} opacity={opacity} />
+            <ShimmerBlock style={styles.tagSkeleton} opacity={opacity} />
+            <ShimmerBlock style={styles.tagSkeleton} opacity={opacity} />
           </View>
         </View>
       </View>
@@ -26,11 +61,11 @@ export const LoadingCard = ({ variant = 'compact' }: LoadingCardProps) => {
 
   return (
     <View style={styles.cardCompact}>
-      <View style={styles.imageCompact} />
+      <ShimmerBlock style={styles.imageCompact} opacity={opacity} />
       <View style={styles.contentCompact}>
-        <View style={styles.titleLineCompact} />
-        <View style={styles.textLineCompact} />
-        <View style={styles.textLineShortCompact} />
+        <ShimmerBlock style={styles.titleLineCompact} opacity={opacity} />
+        <ShimmerBlock style={styles.textLineCompact} opacity={opacity} />
+        <ShimmerBlock style={styles.textLineShortCompact} opacity={opacity} />
       </View>
     </View>
   )

@@ -1,10 +1,11 @@
-import { useInfiniteQuery } from '@tanstack/react-query'
+import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query'
 import { useEffect, useRef } from 'react'
-import { fetchRestaurants } from '../api/fake-api'
-import { FakeApiParams, PaginatedResponse } from '../api/types'
-import { Restaurant, RestaurantFilters, SortCriteria } from '../types/restaurant.types'
-import { restaurantKeys } from '../lib/query-keys'
-import { analytics } from '../tracking'
+import { fetchRestaurants } from '../../../api/fake-api'
+import { FakeApiParams, PaginatedResponse } from '../../../api/types'
+import { Restaurant, RestaurantFilters, SortCriteria } from '../../../types/restaurant.types'
+import { restaurantKeys } from '../../../lib/query-keys'
+import { analytics } from '../../../tracking'
+import { logger } from '../../../observability'
 
 interface UseRestaurantsParams {
   q?: string
@@ -27,6 +28,7 @@ export const useRestaurants = (params: UseRestaurantsParams = {}) => {
   useEffect(() => {
     if (q && q !== prevQueryRef.current) {
       analytics.track('SearchPerformed', { query: q })
+      logger.info('Search performed', { query: q })
       prevQueryRef.current = q
     }
   }, [q])
@@ -45,7 +47,19 @@ export const useRestaurants = (params: UseRestaurantsParams = {}) => {
       }
       return undefined
     },
+    placeholderData: keepPreviousData,
   })
+
+  useEffect(() => {
+    if (query.isError && query.error) {
+      logger.warn('Failed to fetch restaurants', {
+        error: query.error.message,
+        query: q,
+        filters,
+        sort,
+      })
+    }
+  }, [query.isError, query.error, q, filters, sort])
 
   const restaurants = query.data?.pages.flatMap((page) => page.data) ?? []
   const totalCount = query.data?.pages[0]?.meta.total ?? 0

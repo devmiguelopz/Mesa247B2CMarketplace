@@ -9,8 +9,6 @@ export interface Experiment {
 
 export interface FeatureFlags {
   restaurantCardVariant: ExperimentVariant
-  showDistanceInCard: boolean
-  enableInfiniteScroll: boolean
 }
 
 export interface ExperimentAssignment {

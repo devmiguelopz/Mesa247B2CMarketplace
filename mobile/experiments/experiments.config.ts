@@ -13,6 +13,4 @@ export const STORAGE_KEY_PREFIX = '@mesa247:experiment:'
 
 export const DEFAULT_FEATURE_FLAGS = {
   restaurantCardVariant: 'A' as const,
-  showDistanceInCard: true,
-  enableInfiniteScroll: true,
 }

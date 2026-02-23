@@ -5,9 +5,10 @@ import {
   sortAtom,
   searchQueryAtom,
   activeFiltersCountAtom,
-} from '../atoms/filters.atom'
-import { RestaurantFilters, SortCriteria } from '../types/restaurant.types'
-import { analytics } from '../tracking'
+} from '../../../atoms/filters.atom'
+import { RestaurantFilters, SortCriteria } from '../../../types/restaurant.types'
+import { analytics } from '../../../tracking'
+import { logger } from '../../../observability'
 
 export const useFilters = () => {
   const [filters, setFilters] = useAtom(filtersAtom)
@@ -19,6 +20,7 @@ export const useFilters = () => {
     (newFilters: RestaurantFilters) => {
       setFilters(newFilters)
       analytics.track('FilterApplied', { filters: newFilters })
+      logger.info('Filters applied', { filters: newFilters })
     },
     [setFilters]
   )
@@ -27,6 +29,7 @@ export const useFilters = () => {
     (newSort: SortCriteria) => {
       setSort(newSort)
       analytics.track('SortChanged', { sort: newSort })
+      logger.info('Sort changed', { sort: newSort })
     },
     [setSort]
   )
@@ -39,7 +42,7 @@ export const useFilters = () => {
     <K extends keyof RestaurantFilters>(key: K, value: RestaurantFilters[K]) => {
       setFilters((prev) => {
         const updated = { ...prev, [key]: value }
-        if (value === undefined || value === null || value === '') {
+        if (value === undefined || value === null) {
           delete updated[key]
         }
         return updated
